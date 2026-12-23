@@ -508,8 +508,11 @@ tl_wr(START_OFFSET, 32'h1);
 <td valign="top">
 
 ```systemverilog
-current_op_status = keymgr_pkg::OpDoneFail;
+// predict: reset state + not advance, bit 0 = 1
+void'(ral.err_code.predict(err));
 ...
+// compare on every ERR_CODE read
+err_code = `gmv(ral.err_code);
 `DV_CHECK_EQ(item.d_data[keymgr_pkg::ErrInvalidOp],
              err_code[keymgr_pkg::ErrInvalidOp])
 ```
@@ -593,14 +596,20 @@ if (rd_val != 0) begin
 end
 ```
 
-**OpenTitan scoreboard**: [`keymgr_scoreboard.sv`](https://github.com/lowRISC/opentitan/blob/023bd59e048508f665bb4de133a8c6976066ca13/hw/ip/keymgr/dv/env/keymgr_scoreboard.sv#L504-L512)
+**OpenTitan scoreboard**: the prediction in [`keymgr_scoreboard.sv` L856-858](https://github.com/lowRISC/opentitan/blob/023bd59e048508f665bb4de133a8c6976066ca13/hw/ip/keymgr/dv/env/keymgr_scoreboard.sv#L856-L858), the comparison in [L504-512](https://github.com/lowRISC/opentitan/blob/023bd59e048508f665bb4de133a8c6976066ca13/hw/ip/keymgr/dv/env/keymgr_scoreboard.sv#L504-L512)
 
 ```systemverilog
-// L580-583: in StReset, a non-advance operation fails
-current_op_status = keymgr_pkg::OpDoneFail;
-// L504-512: on every ERR_CODE read, the INVALID_OP bit is checked
+// L894, L908-910: in the reset state, any operation except advance sets INVALID_OP
+err_code[keymgr_pkg::ErrInvalidOp] = get_invalid_op() | get_fault_err();
+
+// L856-858: the expected ERR_CODE is stored in the register model
+bit [TL_DW-1:0] err = get_err_code();
+void'(ral.err_code.predict(err));
+
+// L504-512: on every ERR_CODE read, the real INVALID_OP bit is compared with the expected one
 "err_code": begin
   ...
+  bit [TL_DW-1:0] err_code = `gmv(ral.err_code);
   `DV_CHECK_EQ(item.d_data[keymgr_pkg::ErrInvalidOp],
                err_code[keymgr_pkg::ErrInvalidOp])
 ```
