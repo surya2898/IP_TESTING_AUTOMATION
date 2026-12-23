@@ -1,0 +1,20 @@
+[SCB] NOTE: rx_break_err deasserted (cleared by SW)
+TEST_RESULT: test_001_intent_ai_interrupt_rx_break_err_basic PASS
+TEST_RESULT: test_002_intent_ai_interrupt_rx_timeout_basic PASS
+TEST_RESULT: test_003_intent_ai_interrupt_rx_frame_err_basic PASS
+TEST_RESULT: test_004_intent_ai_interrupt_rx_overflow_basic PASS
+TEST_RESULT: test_005_intent_ai_interrupt_rx_parity_err_basic FAIL reason=intr_state_parity_bit_not_set
+TEST_RESULT: test_006_intent_ai_register_fifo_ctrl_basic PASS
+TEST_RESULT: test_007_intent_ai_register_fifo_status_basic FAIL reason=rxlvl_after_read_mismatch
+TEST_RESULT: test_008_intent_ai_register_timeout_ctrl_basic PASS
+TEST_RESULT: test_009_intent_ai_register_ctrl_basic PASS
+TEST_RESULT: test_010_intent_ai_register_ovrd_basic FAIL reason=bus_error_initial_read
+TEST_RESULT: test_011_intent_ai_register_rdata_basic PASS
+TEST_RESULT: test_012_intent_ai_register_val_basic FAIL reason=read error at reset
+TEST_SUITE_RESULT pass_count=8 fail_count=4
+[SCB] checks=0 errors=0
+TB_RESULT FAIL
+- outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:55: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 2ms; walltime 0.396 s; speed 4.944 ms/s
+- Verilator: cpu 0.396 s on 1 threads; allocated 20 MB

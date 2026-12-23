@@ -1,0 +1,1716 @@
+{
+  "ip_name": "uart",
+  "model": "qwen3.5:9b",
+  "nodes": [
+    {
+      "id": "Intr_State",
+      "properties": {
+        "description": "Interrupt State Register",
+        "length": "4",
+        "offset": "0x0",
+        "reset_default": "0x101",
+        "reset_mask": "0x1ff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_Enable",
+      "properties": {
+        "description": "Interrupt Enable Register",
+        "length": "4",
+        "offset": "0x4",
+        "reset_default": "0x0",
+        "reset_mask": "0x1ff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_Test",
+      "properties": {
+        "description": "Interrupt Test Register",
+        "length": "4",
+        "offset": "0x8",
+        "reset_default": "0x0",
+        "reset_mask": "0x1ff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Alert_Test",
+      "properties": {
+        "description": "Alert Test Register",
+        "length": "4",
+        "offset": "0xc",
+        "reset_default": "0x0",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Ctrl",
+      "properties": {
+        "description": "UART control register",
+        "length": "4",
+        "offset": "0x10",
+        "reset_default": "0x0",
+        "reset_mask": "0xffff03f7"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Status",
+      "properties": {
+        "description": "UART live status register",
+        "length": "4",
+        "offset": "0x14",
+        "reset_default": "0x3c",
+        "reset_mask": "0x3f"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Rdata",
+      "properties": {
+        "description": "UART read data",
+        "length": "4",
+        "offset": "0x18",
+        "reset_default": "0x0",
+        "reset_mask": "0xff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Wdata",
+      "properties": {
+        "description": "UART write data",
+        "length": "4",
+        "offset": "0x1c",
+        "reset_default": "0x0",
+        "reset_mask": "0xff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Fifo_Ctrl",
+      "properties": {
+        "description": "UART FIFO control register",
+        "length": "4",
+        "offset": "0x20",
+        "reset_default": "0x0",
+        "reset_mask": "0xff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Fifo_Status",
+      "properties": {
+        "description": "UART FIFO status register",
+        "length": "4",
+        "offset": "0x24",
+        "reset_default": "0x0",
+        "reset_mask": "0xff00ff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Ovrd",
+      "properties": {
+        "description": "TX pin override control. Gives direct SW control over TX pin state",
+        "length": "4",
+        "offset": "0x28",
+        "reset_default": "0x0",
+        "reset_mask": "0x3"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Val",
+      "properties": {
+        "description": "UART oversampled values",
+        "length": "4",
+        "offset": "0x2c",
+        "reset_default": "0x0",
+        "reset_mask": "0xffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Timeout_Ctrl",
+      "properties": {
+        "description": "UART RX timeout control",
+        "length": "4",
+        "offset": "0x30",
+        "reset_default": "0x0",
+        "reset_mask": "0x80ffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_State_Tx_Watermark",
+      "properties": {
+        "bits": "0",
+        "description": "raised if the transmit FIFO is past the high-water mark.",
+        "reset": "0x1",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_State_Rx_Watermark",
+      "properties": {
+        "bits": "1",
+        "description": "raised if the receive FIFO is past the high-water mark.",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_State_Tx_Done",
+      "properties": {
+        "bits": "2",
+        "description": "raised if the transmit FIFO has emptied and no transmit is ongoing.",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_State_Rx_Overflow",
+      "properties": {
+        "bits": "3",
+        "description": "raised if the receive FIFO has overflowed.",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_State_Rx_Frame_Err",
+      "properties": {
+        "bits": "4",
+        "description": "raised if a framing error has been detected on receive.",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_State_Rx_Break_Err",
+      "properties": {
+        "bits": "5",
+        "description": "raised if break condition has been detected on receive.",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_State_Rx_Timeout",
+      "properties": {
+        "bits": "6",
+        "description": "raised if RX FIFO has characters remaining in the FIFO without being retrieved for the programmed time period.",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_State_Rx_Parity_Err",
+      "properties": {
+        "bits": "7",
+        "description": "raised if the receiver has detected a parity error.",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_State_Tx_Empty",
+      "properties": {
+        "bits": "8",
+        "description": "raised if the transmit FIFO is empty.",
+        "reset": "0x1",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Tx_Watermark",
+      "properties": {
+        "bits": "0",
+        "description": "Enable interrupt when INTR_STATE.tx_watermark is set.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Rx_Watermark",
+      "properties": {
+        "bits": "1",
+        "description": "Enable interrupt when INTR_STATE.rx_watermark is set.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Tx_Done",
+      "properties": {
+        "bits": "2",
+        "description": "Enable interrupt when INTR_STATE.tx_done is set.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Rx_Overflow",
+      "properties": {
+        "bits": "3",
+        "description": "Enable interrupt when INTR_STATE.rx_overflow is set.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Rx_Frame_Err",
+      "properties": {
+        "bits": "4",
+        "description": "Enable interrupt when INTR_STATE.rx_frame_err is set.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Rx_Break_Err",
+      "properties": {
+        "bits": "5",
+        "description": "Enable interrupt when INTR_STATE.rx_break_err is set.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Rx_Timeout",
+      "properties": {
+        "bits": "6",
+        "description": "Enable interrupt when INTR_STATE.rx_timeout is set.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Rx_Parity_Err",
+      "properties": {
+        "bits": "7",
+        "description": "Enable interrupt when INTR_STATE.rx_parity_err is set.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Tx_Empty",
+      "properties": {
+        "bits": "8",
+        "description": "Enable interrupt when INTR_STATE.tx_empty is set.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Tx_Watermark",
+      "properties": {
+        "bits": "0",
+        "description": "Write 1 to force INTR_STATE.tx_watermark to 1.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Rx_Watermark",
+      "properties": {
+        "bits": "1",
+        "description": "Write 1 to force INTR_STATE.rx_watermark to 1.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Tx_Done",
+      "properties": {
+        "bits": "2",
+        "description": "Write 1 to force INTR_STATE.tx_done to 1.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Rx_Overflow",
+      "properties": {
+        "bits": "3",
+        "description": "Write 1 to force INTR_STATE.rx_overflow to 1.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Rx_Frame_Err",
+      "properties": {
+        "bits": "4",
+        "description": "Write 1 to force INTR_STATE.rx_frame_err to 1.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Rx_Break_Err",
+      "properties": {
+        "bits": "5",
+        "description": "Write 1 to force INTR_STATE.rx_break_err to 1.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Rx_Timeout",
+      "properties": {
+        "bits": "6",
+        "description": "Write 1 to force INTR_STATE.rx_timeout to 1.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Rx_Parity_Err",
+      "properties": {
+        "bits": "7",
+        "description": "Write 1 to force INTR_STATE.rx_parity_err to 1.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Tx_Empty",
+      "properties": {
+        "bits": "8",
+        "description": "Write 1 to force INTR_STATE.tx_empty to 1.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Alert_Test_Fatal_Fault",
+      "properties": {
+        "bits": "0",
+        "description": "Write 1 to trigger one alert event of this kind.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Tx",
+      "properties": {
+        "bits": "0",
+        "description": "TX enable",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Rx",
+      "properties": {
+        "bits": "1",
+        "description": "RX enable",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Nf",
+      "properties": {
+        "bits": "2",
+        "description": "RX noise filter enable.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Slpbk",
+      "properties": {
+        "bits": "4",
+        "description": "System loopback enable.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Llpbk",
+      "properties": {
+        "bits": "5",
+        "description": "Line loopback enable.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Parity_En",
+      "properties": {
+        "bits": "6",
+        "description": "If true, parity is enabled in both RX and TX directions.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Parity_Odd",
+      "properties": {
+        "bits": "7",
+        "description": "If PARITY_EN is true, this determines the type, 1 for odd parity, 0 for even.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Rxblvl",
+      "properties": {
+        "bits": "9:8",
+        "description": "Trigger level for RX break detection. Sets the number of character times the line must be low to detect a break.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Nco",
+      "properties": {
+        "bits": "31:16",
+        "description": "BAUD clock rate control.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Status_Txfull",
+      "properties": {
+        "bits": "0",
+        "description": "TX buffer is full",
+        "reset": "x",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Status_Rxfull",
+      "properties": {
+        "bits": "1",
+        "description": "RX buffer is full",
+        "reset": "x",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Status_Txempty",
+      "properties": {
+        "bits": "2",
+        "description": "TX FIFO is empty",
+        "reset": "0x1",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Status_Txidle",
+      "properties": {
+        "bits": "3",
+        "description": "TX FIFO is empty and all bits have been transmitted",
+        "reset": "0x1",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Status_Rxidle",
+      "properties": {
+        "bits": "4",
+        "description": "RX is idle",
+        "reset": "0x1",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Status_Rxempty",
+      "properties": {
+        "bits": "5",
+        "description": "RX FIFO is empty",
+        "reset": "0x1",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Rdata_Rdata",
+      "properties": {
+        "bits": "7:0",
+        "description": "UART read data",
+        "reset": "x",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Wdata_Wdata",
+      "properties": {
+        "bits": "7:0",
+        "description": "UART write data",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fifo_Ctrl_Rxrst",
+      "properties": {
+        "bits": "0",
+        "description": "RX fifo reset. Write 1 to the register resets RX_FIFO. Read returns 0",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fifo_Ctrl_Txrst",
+      "properties": {
+        "bits": "1",
+        "description": "TX fifo reset. Write 1 to the register resets TX_FIFO. Read returns 0",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fifo_Ctrl_Rxilvl",
+      "properties": {
+        "bits": "4:2",
+        "description": "Trigger level for RX interrupts. If the FIFO depth is greater than or equal to the setting, it raises rx_watermark interrupt.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fifo_Ctrl_Txilvl",
+      "properties": {
+        "bits": "7:5",
+        "description": "Trigger level for TX interrupts. If the FIFO depth is less than the setting, it raises tx_watermark interrupt.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fifo_Status_Txlvl",
+      "properties": {
+        "bits": "7:0",
+        "description": "Current fill level of TX fifo",
+        "reset": "x",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fifo_Status_Rxlvl",
+      "properties": {
+        "bits": "23:16",
+        "description": "Current fill level of RX fifo",
+        "reset": "x",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ovrd_Txval",
+      "properties": {
+        "bits": "1",
+        "description": "Write to set the value of the TX pin",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ovrd_Txen",
+      "properties": {
+        "bits": "0",
+        "description": "Enable TX pin override control",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Val_Rx",
+      "properties": {
+        "bits": "15:0",
+        "description": "Last 16 oversampled values of RX. Most recent bit is bit 0, oldest 15.",
+        "reset": "x",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Timeout_Ctrl_En",
+      "properties": {
+        "bits": "31",
+        "description": "Enable RX timeout feature",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Timeout_Ctrl_Val",
+      "properties": {
+        "bits": "23:0",
+        "description": "RX timeout value in UART bit times",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Rxblvl_Break2",
+      "properties": {
+        "description": "2 characters",
+        "value": "0x0"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Ctrl_Rxblvl_Break4",
+      "properties": {
+        "description": "4 characters",
+        "value": "0x1"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Ctrl_Rxblvl_Break8",
+      "properties": {
+        "description": "8 characters",
+        "value": "0x2"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Ctrl_Rxblvl_Break16",
+      "properties": {
+        "description": "16 characters",
+        "value": "0x3"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Txilvl_Txlvl1",
+      "properties": {
+        "description": "1 character",
+        "value": "0x0"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Txilvl_Txlvl2",
+      "properties": {
+        "description": "2 characters",
+        "value": "0x1"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Txilvl_Txlvl4",
+      "properties": {
+        "description": "4 characters",
+        "value": "0x2"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Txilvl_Txlvl8",
+      "properties": {
+        "description": "8 characters",
+        "value": "0x3"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Txilvl_Txlvl16",
+      "properties": {
+        "description": "16 characters",
+        "value": "0x4"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Rxilvl_Rxlvl1",
+      "properties": {
+        "description": "1 character",
+        "value": "0x0"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Rxilvl_Rxlvl2",
+      "properties": {
+        "description": "2 characters",
+        "value": "0x1"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Rxilvl_Rxlvl4",
+      "properties": {
+        "description": "4 characters",
+        "value": "0x2"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Rxilvl_Rxlvl8",
+      "properties": {
+        "description": "8 characters",
+        "value": "0x3"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Rxilvl_Rxlvl16",
+      "properties": {
+        "description": "16 characters",
+        "value": "0x4"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Rxilvl_Rxlvl32",
+      "properties": {
+        "description": "32 characters",
+        "value": "0x5"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Fifo_Ctrl_Rxilvl_Rxlvl62",
+      "properties": {
+        "description": "62 characters",
+        "value": "0x6"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Intr_State_Reserved",
+      "properties": {
+        "bits": "31:9",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Reserved",
+      "properties": {
+        "bits": "31:9",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Reserved",
+      "properties": {
+        "bits": "31:9",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Alert_Test_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Reserved_15:10",
+      "properties": {
+        "bits": "15:10",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_Reserved_3",
+      "properties": {
+        "bits": "3",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Status_Reserved",
+      "properties": {
+        "bits": "31:6",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Rdata_Reserved",
+      "properties": {
+        "bits": "31:8",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Wdata_Reserved",
+      "properties": {
+        "bits": "31:8",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fifo_Ctrl_Reserved",
+      "properties": {
+        "bits": "31:8",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fifo_Status_Reserved_31:24",
+      "properties": {
+        "bits": "31:24",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fifo_Status_Reserved_15:8",
+      "properties": {
+        "bits": "15:8",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ovrd_Reserved",
+      "properties": {
+        "bits": "31:2",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Val_Reserved",
+      "properties": {
+        "bits": "31:16",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Timeout_Ctrl_Reserved",
+      "properties": {
+        "bits": "30:24",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    }
+  ],
+  "relationships": [
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Tx_Watermark",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Rx_Watermark",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Tx_Done",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Rx_Overflow",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Rx_Frame_Err",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Rx_Break_Err",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Rx_Timeout",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Rx_Parity_Err",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Tx_Empty",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Tx_Watermark",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Rx_Watermark",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Tx_Done",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Rx_Overflow",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Rx_Frame_Err",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Rx_Break_Err",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Rx_Timeout",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Rx_Parity_Err",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Tx_Empty",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Tx_Watermark",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Rx_Watermark",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Tx_Done",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Rx_Overflow",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Rx_Frame_Err",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Rx_Break_Err",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Rx_Timeout",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Rx_Parity_Err",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Tx_Empty",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Alert_Test",
+      "source_type": "Register",
+      "target": "Alert_Test_Fatal_Fault",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl",
+      "source_type": "Register",
+      "target": "Ctrl_Tx",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl",
+      "source_type": "Register",
+      "target": "Ctrl_Rx",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl",
+      "source_type": "Register",
+      "target": "Ctrl_Nf",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl",
+      "source_type": "Register",
+      "target": "Ctrl_Slpbk",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl",
+      "source_type": "Register",
+      "target": "Ctrl_Llpbk",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl",
+      "source_type": "Register",
+      "target": "Ctrl_Parity_En",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl",
+      "source_type": "Register",
+      "target": "Ctrl_Parity_Odd",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl",
+      "source_type": "Register",
+      "target": "Ctrl_Rxblvl",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl",
+      "source_type": "Register",
+      "target": "Ctrl_Nco",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Status",
+      "source_type": "Register",
+      "target": "Status_Txfull",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Status",
+      "source_type": "Register",
+      "target": "Status_Rxfull",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Status",
+      "source_type": "Register",
+      "target": "Status_Txempty",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Status",
+      "source_type": "Register",
+      "target": "Status_Txidle",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Status",
+      "source_type": "Register",
+      "target": "Status_Rxidle",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Status",
+      "source_type": "Register",
+      "target": "Status_Rxempty",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Rdata",
+      "source_type": "Register",
+      "target": "Rdata_Rdata",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Wdata",
+      "source_type": "Register",
+      "target": "Wdata_Wdata",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl",
+      "source_type": "Register",
+      "target": "Fifo_Ctrl_Rxrst",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl",
+      "source_type": "Register",
+      "target": "Fifo_Ctrl_Txrst",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl",
+      "source_type": "Register",
+      "target": "Fifo_Ctrl_Rxilvl",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl",
+      "source_type": "Register",
+      "target": "Fifo_Ctrl_Txilvl",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Status",
+      "source_type": "Register",
+      "target": "Fifo_Status_Txlvl",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Status",
+      "source_type": "Register",
+      "target": "Fifo_Status_Rxlvl",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ovrd",
+      "source_type": "Register",
+      "target": "Ovrd_Txval",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ovrd",
+      "source_type": "Register",
+      "target": "Ovrd_Txen",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Val",
+      "source_type": "Register",
+      "target": "Val_Rx",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Timeout_Ctrl",
+      "source_type": "Register",
+      "target": "Timeout_Ctrl_En",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Timeout_Ctrl",
+      "source_type": "Register",
+      "target": "Timeout_Ctrl_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl_Rxblvl",
+      "source_type": "Field",
+      "target": "Ctrl_Rxblvl_Break2",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl_Rxblvl",
+      "source_type": "Field",
+      "target": "Ctrl_Rxblvl_Break4",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl_Rxblvl",
+      "source_type": "Field",
+      "target": "Ctrl_Rxblvl_Break8",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl_Rxblvl",
+      "source_type": "Field",
+      "target": "Ctrl_Rxblvl_Break16",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Txilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Txilvl_Txlvl1",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Txilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Txilvl_Txlvl2",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Txilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Txilvl_Txlvl4",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Txilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Txilvl_Txlvl8",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Txilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Txilvl_Txlvl16",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Rxilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Rxilvl_Rxlvl1",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Rxilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Rxilvl_Rxlvl2",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Rxilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Rxilvl_Rxlvl4",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Rxilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Rxilvl_Rxlvl8",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Rxilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Rxilvl_Rxlvl16",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Rxilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Rxilvl_Rxlvl32",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl_Rxilvl",
+      "source_type": "Field",
+      "target": "Fifo_Ctrl_Rxilvl_Rxlvl62",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Alert_Test",
+      "source_type": "Register",
+      "target": "Alert_Test_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl",
+      "source_type": "Register",
+      "target": "Ctrl_Reserved_15:10",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl",
+      "source_type": "Register",
+      "target": "Ctrl_Reserved_3",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Status",
+      "source_type": "Register",
+      "target": "Status_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Rdata",
+      "source_type": "Register",
+      "target": "Rdata_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Wdata",
+      "source_type": "Register",
+      "target": "Wdata_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Ctrl",
+      "source_type": "Register",
+      "target": "Fifo_Ctrl_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Status",
+      "source_type": "Register",
+      "target": "Fifo_Status_Reserved_31:24",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fifo_Status",
+      "source_type": "Register",
+      "target": "Fifo_Status_Reserved_15:8",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ovrd",
+      "source_type": "Register",
+      "target": "Ovrd_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Val",
+      "source_type": "Register",
+      "target": "Val_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Timeout_Ctrl",
+      "source_type": "Register",
+      "target": "Timeout_Ctrl_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {
+        "description": "INTR_ENABLE enables interrupts based on INTR_STATE fields."
+      },
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_State",
+      "target_type": "Register",
+      "type": "DEPENDS_ON"
+    },
+    {
+      "properties": {
+        "description": "INTR_TEST forces INTR_STATE fields."
+      },
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_State",
+      "target_type": "Register",
+      "type": "DEPENDS_ON"
+    },
+    {
+      "properties": {
+        "description": "FIFO_CTRL TXILVL/RXILVL settings affect INTR_STATE interrupts."
+      },
+      "source": "Fifo_Ctrl",
+      "source_type": "Register",
+      "target": "Intr_State",
+      "target_type": "Register",
+      "type": "DEPENDS_ON"
+    }
+  ],
+  "source_doc": "data/opentitan/hw/ip/uart/doc/registers.md"
+}

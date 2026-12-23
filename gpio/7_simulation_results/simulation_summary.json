@@ -1,0 +1,121 @@
+{
+  "artifact_paths": {
+    "build_log": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/build.log",
+    "coverage_info": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/coverage.info",
+    "coverage_summary_log": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/coverage_summary.log",
+    "sim_log": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/sim.log",
+    "simulation_result": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/simulation_result.json"
+  },
+  "build_passed": true,
+  "coverage": {
+    "branch_percent": 59.8,
+    "enabled": true,
+    "expression_percent": 48.4,
+    "fsm_arc_percent": 0.0,
+    "fsm_state_percent": 0.0,
+    "line_percent": 77.1,
+    "notes": [],
+    "toggle_percent": 57.5
+  },
+  "coverage_note": "Coverage is reported for the full simulation run across all generated tests, not per individual test case.",
+  "coverage_scope": "suite_combined",
+  "failed_test_count": 4,
+  "failed_tests": [
+    {
+      "failure_reasons": [
+        "reset_read_error"
+      ],
+      "name": "test_008_intent_ai_register_data_in_basic",
+      "reason": "reset_read_error"
+    },
+    {
+      "failure_reasons": [
+        "readback_mismatch"
+      ],
+      "name": "test_010_intent_ai_register_direct_out_basic",
+      "reason": "readback_mismatch"
+    },
+    {
+      "failure_reasons": [
+        "tlul_error"
+      ],
+      "name": "test_011_intent_ai_register_hw_straps_data_in_basic",
+      "reason": "tlul_error"
+    },
+    {
+      "failure_reasons": [
+        "direct_out_write_err"
+      ],
+      "name": "test_015_intent_ai_register_masked_out_upper_basic",
+      "reason": "direct_out_write_err"
+    }
+  ],
+  "overall_passed": false,
+  "passed_test_count": 5,
+  "simulation_passed": false,
+  "test_count": 9,
+  "tests": [
+    {
+      "failure_reasons": [],
+      "name": "test_002_intent_ai_register_hw_straps_data_in_valid_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_003_intent_ai_register_intr_ctrl_en_falling_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [
+        "reset_read_error"
+      ],
+      "name": "test_008_intent_ai_register_data_in_basic",
+      "reason": "reset_read_error",
+      "status": "fail"
+    },
+    {
+      "failure_reasons": [
+        "readback_mismatch"
+      ],
+      "name": "test_010_intent_ai_register_direct_out_basic",
+      "reason": "readback_mismatch",
+      "status": "fail"
+    },
+    {
+      "failure_reasons": [
+        "tlul_error"
+      ],
+      "name": "test_011_intent_ai_register_hw_straps_data_in_basic",
+      "reason": "tlul_error",
+      "status": "fail"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_012_intent_ai_register_masked_oe_lower_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_013_intent_ai_register_masked_oe_upper_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_014_intent_ai_register_masked_out_lower_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [
+        "direct_out_write_err"
+      ],
+      "name": "test_015_intent_ai_register_masked_out_upper_basic",
+      "reason": "direct_out_write_err",
+      "status": "fail"
+    }
+  ]
+}

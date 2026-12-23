@@ -1,0 +1,694 @@
+{
+  "ip_name": "keymgr",
+  "model": "qwen3.5:9b",
+  "nodes": [
+    {
+      "id": "Keymgr",
+      "properties": {},
+      "type": "Module"
+    },
+    {
+      "id": "Clk_I",
+      "properties": {},
+      "type": "Clock"
+    },
+    {
+      "id": "Clk_Edn_I",
+      "properties": {},
+      "type": "Clock"
+    },
+    {
+      "id": "Tl",
+      "properties": {
+        "bus_device_interface": "TL-UL"
+      },
+      "type": "Interface"
+    },
+    {
+      "id": "Edn",
+      "properties": {
+        "act": "req",
+        "package::struct": "edn_pkg::edn",
+        "type": "req_rsp",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Aes_Key",
+      "properties": {
+        "act": "req",
+        "package::struct": "keymgr_pkg::hw_key_req",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Kmac_Key",
+      "properties": {
+        "act": "req",
+        "package::struct": "keymgr_pkg::hw_key_req",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Otbn_Key",
+      "properties": {
+        "act": "req",
+        "package::struct": "keymgr_pkg::otbn_key_req",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Kmac_Data",
+      "properties": {
+        "act": "req",
+        "package::struct": "kmac_pkg::app",
+        "type": "req_rsp",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Otp_Key",
+      "properties": {
+        "act": "rcv",
+        "package::struct": "otp_ctrl_pkg::otp_keymgr_key",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Otp_Device_Id",
+      "properties": {
+        "act": "rcv",
+        "package::struct": "otp_ctrl_pkg::otp_device_id",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Flash",
+      "properties": {
+        "act": "rcv",
+        "package::struct": "flash_ctrl_pkg::keymgr_flash",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Lc_Keymgr_En",
+      "properties": {
+        "act": "rcv",
+        "package::struct": "lc_ctrl_pkg::lc_tx",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Lc_Keymgr_Div",
+      "properties": {
+        "act": "rcv",
+        "package::struct": "lc_ctrl_pkg::lc_keymgr_div",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Rom_Digest",
+      "properties": {
+        "act": "rcv",
+        "package::struct": "rom_ctrl_pkg::keymgr_data",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Kmac_En_Masking",
+      "properties": {
+        "act": "rcv",
+        "package::struct": "logic",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Op_Done",
+      "properties": {
+        "description": "Operation complete",
+        "type": "Event"
+      },
+      "type": "Interrupt"
+    },
+    {
+      "id": "Recov_Operation_Err",
+      "properties": {
+        "description": "Alert for key manager operation errors. These errors could have been caused by software"
+      },
+      "type": "Alert"
+    },
+    {
+      "id": "Fatal_Fault_Err",
+      "properties": {
+        "description": "Alert for key manager faults. These errors cannot be caused by software"
+      },
+      "type": "Alert"
+    },
+    {
+      "id": "Keymgr.Bus.Integrity",
+      "properties": {
+        "description": "End-to-end bus integrity scheme."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Config.Shadow",
+      "properties": {
+        "description": "Various critical registers are shadowed: including operation control, reseed interval, and key max version (creator, owner intermediate, owner)."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Op.Config.Regwen",
+      "properties": {
+        "description": "Various controls locked during the duration of an operation: including operation start, operation control, sideload clear, salt and key version."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Reseed.Config.Regwen",
+      "properties": {
+        "description": "Reseed interval is software lockable."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Sw_Binding.Config.Regwen",
+      "properties": {
+        "description": "Software binding is lockable by software in each stage. When keymgr successfully advances, the lock is released to allow the next stage the freedom to program."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Max_Key_Ver.Config.Regwen",
+      "properties": {
+        "description": "Max key version is software lockable."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Lc_Ctrl.Intersig.Mubi",
+      "properties": {
+        "description": "Life cycle control signal is multibit"
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Constants.Consistency",
+      "properties": {
+        "description": "Basic consistency checks (all 0's or all 1's) for keymgr diversification constants"
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Intersig.Consistency",
+      "properties": {
+        "description": "Basic consistency checks (all 0's or all 1's) for otp diversification inputs"
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Hw.Key.Sw_Noaccess",
+      "properties": {
+        "description": "Sideload keys are not directly accessible by software."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Output_Keys.Ctrl.Redun",
+      "properties": {
+        "description": "Software and sideload keys are redundantly controlled. Each generate operation creates a valid and a data enable (software and sideload specific). In order for a key to be populated into the software register, both the software valid and the software data enable must be asserted. The same is true for sideload. This makes it more difficult for an attack to fault a sideload key into the software key slot. An attacker would need to fault both the software valid and the software data enable. During a sideload operation, if an attacker manages to fault the valid but not the data enable, the software key is populated with random data. If an attacker manages to fault the data enable but not the valid, then the software key retains its previous value."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Ctrl.Fsm.Sparse",
+      "properties": {
+        "description": "Main control fsm is sparsely encoded."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Data.Fsm.Sparse",
+      "properties": {
+        "description": "Control data fsm (for redundant data control) is sparsely encoded."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Ctrl.Fsm.Local_Esc",
+      "properties": {
+        "description": "Main control fsm locally escalates based on any detected fault in keymgr. When a fault is detected (sync or async) the fsm transitions to invalid state to prevent further legal operations from executing."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Ctrl.Fsm.Consistency",
+      "properties": {
+        "description": "Main and operational fsm transitions are consistent with software commands."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Ctrl.Fsm.Global_Esc",
+      "properties": {
+        "description": "When the system globally escalates, the main control fsm also transitions to invalid state to prevent further legal operations from executing."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Ctrl.Ctr.Redun",
+      "properties": {
+        "description": "Primary count is duplicated."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Kmac_If.Fsm.Sparse",
+      "properties": {
+        "description": "kmac interface fsm is sparsely encoded."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Kmac_If.Ctr.Redun",
+      "properties": {
+        "description": "Primary count uses cross count."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Kmac_If_Cmd.Ctrl.Consistency",
+      "properties": {
+        "description": "One hot check for kmac interface commands. Also, command enable (adv_en, id_en, gen_en) is checked for consistency throughout the operation."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Kmac_If_Done.Ctrl.Consistency",
+      "properties": {
+        "description": "Spurious kmac done check."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Reseed.Ctr.Redun",
+      "properties": {
+        "description": "Primary count is duplicated."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Side_Load_Sel.Ctrl.Consistency",
+      "properties": {
+        "description": "Sideload key slot select is checked for consistency. When a key slot is valid when it should not be, an error is triggered. The reverse case is not checked, since an invalid key cannot be used anyways."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Sideload_Ctrl.Fsm.Sparse",
+      "properties": {
+        "description": "Sideload control fsm is sparsely encoded."
+      },
+      "type": "Countermeasure"
+    },
+    {
+      "id": "Keymgr.Ctrl.Key.Integrity",
+      "properties": {
+        "description": "Internal secret key is protected with ECC."
+      },
+      "type": "Countermeasure"
+    }
+  ],
+  "relationships": [
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Clk_I",
+      "target_type": "Clock",
+      "type": "USES"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Clk_Edn_I",
+      "target_type": "Clock",
+      "type": "USES"
+    },
+    {
+      "properties": {
+        "bus_device_interface": "TL-UL"
+      },
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Tl",
+      "target_type": "Interface",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Edn",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Aes_Key",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Kmac_Key",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Otbn_Key",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Kmac_Data",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Otp_Key",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Otp_Device_Id",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Flash",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Lc_Keymgr_En",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Lc_Keymgr_Div",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Rom_Digest",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Kmac_En_Masking",
+      "target_type": "Signal",
+      "type": "CONNECTS_TO"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Op_Done",
+      "target_type": "Interrupt",
+      "type": "TRIGGERS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Recov_Operation_Err",
+      "target_type": "Alert",
+      "type": "EMITS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Fatal_Fault_Err",
+      "target_type": "Alert",
+      "type": "EMITS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Bus.Integrity",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Config.Shadow",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Op.Config.Regwen",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Reseed.Config.Regwen",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Sw_Binding.Config.Regwen",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Max_Key_Ver.Config.Regwen",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Lc_Ctrl.Intersig.Mubi",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Constants.Consistency",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Intersig.Consistency",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Hw.Key.Sw_Noaccess",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Output_Keys.Ctrl.Redun",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Ctrl.Fsm.Sparse",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Data.Fsm.Sparse",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Ctrl.Fsm.Local_Esc",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Ctrl.Fsm.Consistency",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Ctrl.Fsm.Global_Esc",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Ctrl.Ctr.Redun",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Kmac_If.Fsm.Sparse",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Kmac_If.Ctr.Redun",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Kmac_If_Cmd.Ctrl.Consistency",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Kmac_If_Done.Ctrl.Consistency",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Reseed.Ctr.Redun",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Side_Load_Sel.Ctrl.Consistency",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Sideload_Ctrl.Fsm.Sparse",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    },
+    {
+      "properties": {},
+      "source": "Keymgr",
+      "source_type": "Module",
+      "target": "Keymgr.Ctrl.Key.Integrity",
+      "target_type": "Countermeasure",
+      "type": "HAS"
+    }
+  ],
+  "source_doc": "data/opentitan/hw/ip/keymgr/doc/interfaces.md"
+}

@@ -1,0 +1,513 @@
+{
+  "intent_count": 9,
+  "intents": [
+    {
+      "coverage_goals": [
+        "Cover the transition of HW_STRAPS_DATA_IN_VALID bit from 0 to 1 triggered by strap_en_i assertion after reset.",
+        "Verify correct sampling and storage of GPIO input data into HW_STRAPS_DATA_IN register when GpioAsHwStrapsEn is enabled.",
+        "Confirm reserved bits in HW_STRAPS_DATA_IN_VALID register remain unchanged."
+      ],
+      "expected_checks": [
+        "HW_STRAPS_DATA_IN_VALID register bit 0 (Hw_Straps_Data_In_Valid) is 0 after reset and before strap_en_i assertion.",
+        "After strap_en_i is asserted high for one cycle, HW_STRAPS_DATA_IN_VALID bit 0 is set to 1 indicating valid sampled data.",
+        "HW_STRAPS_DATA_IN register bits [31:0] contain the GPIO input data sampled at the first strap_en_i high cycle after reset.",
+        "Reserved bits [31:1] of HW_STRAPS_DATA_IN_VALID register remain at reset value 0."
+      ],
+      "feature": "HW_STRAPS_DATA_IN_VALID",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise gpio register behavior for HW_STRAPS_DATA_IN_VALID by enabling GpioAsHwStrapsEn, asserting strap_en_i after reset, and verifying sampled data validity indication.",
+      "knowledge_graph_facts": {
+        "anchor": "Hw_Straps_Data_In_Valid",
+        "edge_count": 4,
+        "facts": "Relationships:\n  (Hw_Straps_Data_In) -[HAS_FIELD]-> (Hw_Straps_Data_In_Hw_Straps_Data_In)\n  (Hw_Straps_Data_In_Valid) -[DEPENDS_ON]-> (Hw_Straps_Data_In)\n      description: \"Indicates whether the data in HW_STRAPS_DATA_IN is valid.\"\n  (Hw_Straps_Data_In_Valid) -[HAS_FIELD]-> (Hw_Straps_Data_In_Valid_Hw_Straps_Data_In_Valid)\n  (Hw_Straps_Data_In_Valid) -[HAS_FIELD]-> (Hw_Straps_Data_In_Valid_Reserved)\n\nNodes:\n  Hw_Straps_Data_In (Register): length=4, offset=0x44, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO input data that was sampled as straps at most once after the block came out of reset. The behavior of this register depends on the GpioAsHwStrapsEn parameter. - If the parameter is false then the register reads as zero. - If the parameter is true then GPIO input data is sampled after reset on the first cycle where the strap_en_i input is high. The sampled data is then stored in this register.\"\n  Hw_Straps_Data_In_Hw_Straps_Data_In (Field): bits=31:0, reset=0x0, type=ro\n  Hw_Straps_Data_In_Valid (Register): length=4, offset=0x40, reset_default=0x0, reset_mask=0x1\n      \"Indicates whether the data in HW_STRAPS_DATA_IN is valid.\"\n  Hw_Straps_Data_In_Valid_Hw_Straps_Data_In_Valid (Field): bits=0, reset=0x0, type=ro\n  Hw_Straps_Data_In_Valid_Reserved (Field): bits=31:1\n      \"Reserved\"",
+        "graph": "registers",
+        "node_count": 5
+      },
+      "name": "intent_ai_register_hw_straps_data_in_valid_basic",
+      "observability": [
+        "Observe HW_STRAPS_DATA_IN_VALID register bit 0 to detect valid data indication.",
+        "Monitor HW_STRAPS_DATA_IN register readback to verify sampled GPIO input data.",
+        "Check strap_en_i input signal assertion timing relative to reset deassertion.",
+        "Confirm reserved bits in HW_STRAPS_DATA_IN_VALID register remain at zero."
+      ],
+      "preconditions": [
+        "gpio module is instantiated and powered.",
+        "Reset (rst_ni) is deasserted to allow normal operation.",
+        "GpioAsHwStrapsEn parameter is set to true to enable HW_STRAPS_DATA_IN sampling behavior."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "After reset deassertion, drive strap_en_i input high for one cycle to trigger sampling of GPIO input data into HW_STRAPS_DATA_IN register.",
+        "Ensure GPIO input signals have known values during strap_en_i assertion to produce deterministic sampled data.",
+        "Read HW_STRAPS_DATA_IN_VALID register and verify the Hw_Straps_Data_In_Valid bit is set to 1 indicating valid sampled data.",
+        "Read HW_STRAPS_DATA_IN register and verify it contains the GPIO input data sampled at the time strap_en_i was asserted."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover the INTR_CTRL_EN_FALLING register bits for enabling falling edge interrupts.",
+        "Cover the INTR_ENABLE register bits for enabling interrupts on GPIO inputs.",
+        "Cover gpio interrupt triggering on falling edge events as controlled by both INTR_CTRL_EN_FALLING and INTR_ENABLE registers.",
+        "Cover the setting of INTR_STATE register bits upon falling edge interrupt events."
+      ],
+      "expected_checks": [
+        "Verify that the INTR_CTRL_EN_FALLING register bits correctly reflect the configured falling edge interrupt enable state.",
+        "Verify that the INTR_ENABLE register bits are set to enable interrupts on the tested GPIO inputs.",
+        "Verify that a falling edge on a GPIO input with both INTR_ENABLE[i] and INTR_CTRL_EN_FALLING[i] set to 1 triggers the corresponding gpio interrupt output signal.",
+        "Verify that the corresponding bit in the INTR_STATE register is set (rw1c) upon the falling edge event.",
+        "Verify no unexpected errors or invalid states occur during the test."
+      ],
+      "feature": "INTR_CTRL_EN_FALLING",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise gpio register behavior for INTR_CTRL_EN_FALLING derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Intr_Ctrl_En_Falling",
+        "edge_count": 5,
+        "facts": "Relationships:\n  (Intr_Ctrl_En_Falling) -[HAS_FIELD]-> (Intr_Ctrl_En_Falling_Intr_Ctrl_En_Falling)\n  (Intr_Ctrl_En_Falling) -[DEPENDS_ON]-> (Intr_Enable)\n      description: \"If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_FALLING[i] enables falling-edge interrupt detection on GPIO[i].\"\n  (Intr_Enable) -[HAS_FIELD]-> (Intr_Enable_Gpio)\n  (Intr_Enable) -[DEPENDS_ON]-> (Intr_State)\n      description: \"Enable interrupt when corresponding bit in INTR_STATE.gpio is set.\"\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Gpio)\n\nNodes:\n  Intr_Ctrl_En_Falling (Register): length=4, offset=0x30, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO interrupt enable for GPIO, falling edge. If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_FALLING[i] enables falling-edge interrupt detection on GPIO[i].\"\n  Intr_Ctrl_En_Falling_Intr_Ctrl_En_Falling (Field): bits=31:0, reset=0x0, type=rw\n  Intr_Enable (Register): length=4, offset=0x4, reset_default=0x0, reset_mask=0xffffffff\n      \"Interrupt Enable Register\"\n  Intr_Enable_Gpio (Field): bits=31:0, reset=0x0, type=rw\n      \"Enable interrupt when corresponding bit in INTR_STATE.gpio is set.\"\n  Intr_State (Register): length=4, offset=0x0, reset_default=0x0, reset_mask=0xffffffff\n      \"Interrupt State Register\"\n  Intr_State_Gpio (Field): bits=31:0, reset=0x0, type=rw1c\n      \"raised if any of GPIO pin detects configured interrupt mode\"",
+        "graph": "registers",
+        "node_count": 6
+      },
+      "name": "intent_ai_register_intr_ctrl_en_falling_basic",
+      "observability": [
+        "Monitor the INTR_CTRL_EN_FALLING register readback values.",
+        "Monitor the INTR_ENABLE register readback values.",
+        "Monitor gpio input signals driven to cause falling edges.",
+        "Monitor gpio interrupt output signals for correct assertion on falling edges.",
+        "Monitor the INTR_STATE register bits for correct setting upon falling edge events."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset is deasserted.",
+        "The gpio is configured into a mode that enables observation of INTR_CTRL_EN_FALLING behavior.",
+        "The corresponding bits in the INTR_ENABLE register are set to 1 for the GPIO inputs under test to enable interrupt generation."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure the INTR_ENABLE register bits to enable interrupts on selected GPIO inputs.",
+        "Configure the INTR_CTRL_EN_FALLING register bits to enable falling edge interrupt detection on the same selected GPIO inputs.",
+        "Drive gpio input signals from high to low to trigger falling edge events on the enabled inputs.",
+        "Observe the gpio interrupt output signals corresponding to the falling edge events."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover the 32-bit DATA_IN register at offset 0x10 with reset default 0x0.",
+        "Cover the read-only DATA_IN field bits 31:0 reflecting gpio input data."
+      ],
+      "expected_checks": [
+        "Verify that the 32-bit DATA_IN field (bits 31:0) in the DATA_IN register accurately reflects the driven input stimulus.",
+        "Confirm that the DATA_IN register value matches the gpio input pins state with no unexpected errors or invalid states.",
+        "Ensure the DATA_IN register reset value is 0x0 after reset."
+      ],
+      "feature": "DATA_IN",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise gpio register behavior for DATA_IN derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Data_In",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Data_In) -[HAS_FIELD]-> (Data_In_Data_In)\n\nNodes:\n  Data_In (Register): length=4, offset=0x10, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO Input data read value\"\n  Data_In_Data_In (Field): bits=31:0, reset=x, type=ro",
+        "graph": "registers",
+        "node_count": 2
+      },
+      "name": "intent_ai_register_data_in_basic",
+      "observability": [
+        "Observe the 32-bit DATA_IN register output at offset 0x10 for correctness.",
+        "Monitor gpio input pins and internal signals related to DATA_IN for stability and consistency."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset to a known state.",
+        "The gpio is configured into a mode that makes DATA_IN observable."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure gpio into a mode that makes DATA_IN observable when applicable.",
+        "Drive representative stimulus through the gpio input pins corresponding to DATA_IN bits.",
+        "Read the DATA_IN register at offset 0x10 to capture the input data."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover the 32-bit Direct_Out_Direct_Out field within the DIRECT_OUT register at offset 0x14.",
+        "Cover register reset behavior with reset_default 0x0 and reset_mask 0xffffffff."
+      ],
+      "expected_checks": [
+        "Verify that writes to the 32-bit Direct_Out_Direct_Out field of the DIRECT_OUT register update the gpio output signals accordingly.",
+        "Verify that reading the DIRECT_OUT register returns the last written 32-bit value in the Direct_Out_Direct_Out field.",
+        "Confirm no unexpected errors or invalid states occur during DIRECT_OUT register access."
+      ],
+      "feature": "DIRECT_OUT",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise gpio register behavior for DIRECT_OUT derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Direct_Out",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Direct_Out) -[HAS_FIELD]-> (Direct_Out_Direct_Out)\n\nNodes:\n  Direct_Out (Register): length=4, offset=0x14, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO direct output data write value\"\n  Direct_Out_Direct_Out (Field): bits=31:0, reset=x, type=rw",
+        "graph": "registers",
+        "node_count": 2
+      },
+      "name": "intent_ai_register_direct_out_basic",
+      "observability": [
+        "Monitor gpio output signals corresponding to each bit of the Direct_Out_Direct_Out field in the DIRECT_OUT register.",
+        "Monitor register readback values for the full 32-bit DIRECT_OUT register.",
+        "Observe for absence of error or invalid state indications during test."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset to a known state.",
+        "The gpio is configured into a mode that enables observation of DIRECT_OUT register behavior."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure gpio into a mode that makes DIRECT_OUT observable when applicable.",
+        "Write 32-bit values to the DIRECT_OUT register at offset 0x14 using the Direct_Out_Direct_Out field.",
+        "Read back the DIRECT_OUT register after each write."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover the HW_STRAPS_DATA_IN register read operation reflecting latched strap inputs.",
+        "Cover the sampling event triggered by the first strap_en_i high cycle after reset.",
+        "Cover the behavior of sampled_straps_o output reflecting the latched strap inputs.",
+        "Cover the immutability of HW_STRAPS_DATA_IN register value after initial sampling.",
+        "Cover the HW_STRAPS_DATA_IN_VALID signal assertion timing and conditions."
+      ],
+      "expected_checks": [
+        "Verify that sampled_straps_o output matches the cio_gpio_i input values sampled at the first cycle when strap_en_i is high after reset.",
+        "Verify that the HW_STRAPS_DATA_IN register read via TLUL matches the sampled_straps_o output and reflects the latched strap inputs.",
+        "Confirm that HW_STRAPS_DATA_IN register reads zero if GpioAsHwStrapsEn parameter is false (not applicable here since precondition enables it).",
+        "Confirm that HW_STRAPS_DATA_IN register value does not change after the initial sampling cycle even if cio_gpio_i or strap_en_i change.",
+        "Confirm that the HW_STRAPS_DATA_IN_VALID signal indicates valid strap data only after the first strap_en_i high cycle post-reset.",
+        "Confirm no unexpected errors or invalid states occur during strap sampling and register read."
+      ],
+      "feature": "HW_STRAPS_DATA_IN",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise gpio register behavior for HW_STRAPS_DATA_IN derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Hw_Straps_Data_In",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Hw_Straps_Data_In) -[HAS_FIELD]-> (Hw_Straps_Data_In_Hw_Straps_Data_In)\n\nNodes:\n  Hw_Straps_Data_In (Register): length=4, offset=0x44, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO input data that was sampled as straps at most once after the block came out of reset. The behavior of this register depends on the GpioAsHwStrapsEn parameter. - If the parameter is false then the register reads as zero. - If the parameter is true then GPIO input data is sampled after reset on the first cycle where the strap_en_i input is high. The sampled data is then stored in this register.\"\n  Hw_Straps_Data_In_Hw_Straps_Data_In (Field): bits=31:0, reset=0x0, type=ro",
+        "graph": "registers",
+        "node_count": 2
+      },
+      "name": "intent_ai_register_hw_straps_data_in_basic",
+      "observability": [
+        "Observe sampled_straps_o output signals to verify strap input sampling latched at first strap_en_i high cycle after reset.",
+        "Observe HW_STRAPS_DATA_IN register read data via TLUL interface to confirm latched strap inputs.",
+        "Observe HW_STRAPS_DATA_IN_VALID signal status indicating valid strap data after sampling.",
+        "Monitor for absence of error signals or invalid states during test."
+      ],
+      "preconditions": [
+        "The gpio module is instantiated with GpioAsHwStrapsEn parameter enabled (value 1).",
+        "The device is in reset de-asserted state (rst_ni is high).",
+        "The strap_en_i input is enabled to allow HW_STRAPS_DATA_IN sampling."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Ensure the device has just come out of reset and rst_ni is high.",
+        "Drive representative strap input signals on cio_gpio_i to simulate hardware strap inputs.",
+        "Set strap_en_i input high for the first cycle after reset de-assertion to trigger sampling of GPIO inputs as straps.",
+        "Observe the sampled_straps_o output to verify it reflects the sampled strap inputs latched at the first strap_en_i high cycle.",
+        "Read the HW_STRAPS_DATA_IN register via the TLUL interface to confirm it matches the sampled strap inputs latched at sampling."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover masked write functionality of MASKED_OE_LOWER register fields: Mask and Data.",
+        "Cover read-back behavior of MASKED_OE_LOWER register showing zero upper bits and DATA_OE lower bits.",
+        "Register extracted from documentation/spec metadata."
+      ],
+      "expected_checks": [
+        "Verify that writing MASKED_OE_LOWER updates DATA_OE[i] only for bits where mask[i] == 1.",
+        "Confirm that bits in DATA_OE[i] remain unchanged where mask[i] == 0 after write.",
+        "Verify that reading MASKED_OE_LOWER returns upper 16 bits as zero and lower 16 bits as current DATA_OE[15:0].",
+        "Confirm no unexpected errors or invalid states occur during MASKED_OE_LOWER register operations."
+      ],
+      "feature": "MASKED_OE_LOWER",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise gpio register behavior for MASKED_OE_LOWER derived from local source evidence, verifying masked write functionality and read-back behavior.",
+      "knowledge_graph_facts": {
+        "anchor": "Masked_Oe_Lower",
+        "edge_count": 2,
+        "facts": "Relationships:\n  (Masked_Oe_Lower) -[HAS_FIELD]-> (Masked_Oe_Lower_Data)\n  (Masked_Oe_Lower) -[HAS_FIELD]-> (Masked_Oe_Lower_Mask)\n\nNodes:\n  Masked_Oe_Lower (Register): length=4, offset=0x24, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO write Output Enable lower with mask. Masked write for DATA_OE[15:0], the register that controls output mode for GPIO pins [15:0]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OE[15:0] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OE[15:0].\"\n  Masked_Oe_Lower_Data (Field): bits=15:0, reset=x, type=rw\n      \"Write OE value[15:0]. Value to write into DATA_OE[i], valid in the presence of mask[i]==1\"\n  Masked_Oe_Lower_Mask (Field): bits=31:16, reset=x, type=rw\n      \"Write OE mask[15:0]. A value of 1 in mask[i] allows the updating of DATA_OE[i], 0 <= i <= 15\"",
+        "graph": "registers",
+        "node_count": 3
+      },
+      "name": "intent_ai_register_masked_oe_lower_basic",
+      "observability": [
+        "Observe MASKED_OE_LOWER register outputs and internal gpio signals related to DATA_OE[15:0] output enable lower bits.",
+        "Monitor for absence of unexpected errors or invalid states during stimulus application."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset to a known good state.",
+        "The gpio is configured into a mode that enables observation of MASKED_OE_LOWER register behavior."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure gpio into a mode that makes MASKED_OE_LOWER observable when applicable.",
+        "Write to MASKED_OE_LOWER register with specific mask bits set in upper 16 bits and corresponding OE values in lower 16 bits.",
+        "Write to MASKED_OE_LOWER register with mask bits cleared to verify no change in corresponding DATA_OE bits.",
+        "Read back MASKED_OE_LOWER register and verify upper 16 bits are zero and lower 16 bits reflect current DATA_OE[15:0] values."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived register MASKED_OE_UPPER including both Mask and Data fields.",
+        "Cover masked write behavior affecting DATA_OE[31:16] output enable signals.",
+        "Register extracted from documentation/spec metadata."
+      ],
+      "expected_checks": [
+        "Verify that writes to MASKED_OE_UPPER update DATA_OE[31:16] bits only where the corresponding Mask bits (31:16) are set to 1.",
+        "Verify that reads from MASKED_OE_UPPER return upper 16 bits as zero and lower 16 bits as the current DATA_OE[31:16] values.",
+        "Verify that the gpio output enable signals DATA_OE[31:16] reflect the masked write behavior correctly.",
+        "Verify no unexpected errors or invalid states occur during MASKED_OE_UPPER register accesses."
+      ],
+      "feature": "MASKED_OE_UPPER",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise gpio register behavior for MASKED_OE_UPPER derived from local source evidence, verifying masked write functionality and read-back behavior.",
+      "knowledge_graph_facts": {
+        "anchor": "Masked_Oe_Upper",
+        "edge_count": 2,
+        "facts": "Relationships:\n  (Masked_Oe_Upper) -[HAS_FIELD]-> (Masked_Oe_Upper_Data)\n  (Masked_Oe_Upper) -[HAS_FIELD]-> (Masked_Oe_Upper_Mask)\n\nNodes:\n  Masked_Oe_Upper (Register): length=4, offset=0x28, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO write Output Enable upper with mask. Masked write for DATA_OE[31:16], the register that controls output mode for GPIO pins [31:16]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OE[31:16] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OE[31:16].\"\n  Masked_Oe_Upper_Data (Field): bits=15:0, reset=x, type=rw\n      \"Write OE value[31:16]. Value to write into DATA_OE[i], valid in the presence of mask[i]==1\"\n  Masked_Oe_Upper_Mask (Field): bits=31:16, reset=x, type=rw\n      \"Write OE mask[31:16]. A value of 1 in mask[i] allows the updating of DATA_OE[i], 16 <= i <= 31\"",
+        "graph": "registers",
+        "node_count": 3
+      },
+      "name": "intent_ai_register_masked_oe_upper_basic",
+      "observability": [
+        "Monitor MASKED_OE_UPPER register read and write transactions, specifically verifying upper 16 bits read as zero.",
+        "Observe gpio output enable signals DATA_OE[31:16] driven by MASKED_OE_UPPER masked writes.",
+        "Check for absence of error or invalid state signals during test."
+      ],
+      "preconditions": [
+        "The gpio module is instantiated and powered with clk_i and rst_ni properly driven.",
+        "The gpio is configured into a mode that enables observation and control of the MASKED_OE_UPPER register."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure gpio into a mode that makes MASKED_OE_UPPER observable when applicable.",
+        "Write representative values to the MASKED_OE_UPPER register, setting both Mask (bits 31:16) and Data (bits 15:0) fields with various combinations.",
+        "Read back the MASKED_OE_UPPER register and verify that the upper 16 bits (Mask field) read back as zero and the lower 16 bits (Data field) reflect the current DATA_OE[31:16] output enable state.",
+        "Drive gpio inputs and observe the effect on DATA_OE[31:16] output enable signals, confirming that only bits with corresponding mask bits set to 1 are updated."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived register MASKED_OUT_LOWER.",
+        "Cover behavior of MASK field controlling selective update of DATA_OUT[15:0].",
+        "Cover readback behavior of MASKED_OUT_LOWER register with upper 16 bits zero and lower 16 bits reflecting DATA_OUT[15:0]."
+      ],
+      "expected_checks": [
+        "Verify that writing MASKED_OUT_LOWER updates only those DATA_OUT[15:0] bits where the corresponding MASK bit in upper 16 bits is set to 1.",
+        "Confirm that bits in DATA_OUT[15:0] with MASK bit set to 0 remain unchanged after write.",
+        "Check that reading MASKED_OUT_LOWER returns upper 16 bits as zero and lower 16 bits as current DATA_OUT[15:0].",
+        "Confirm no unexpected errors or invalid states occur during MASKED_OUT_LOWER register accesses."
+      ],
+      "feature": "MASKED_OUT_LOWER",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise gpio register behavior for MASKED_OUT_LOWER derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Masked_Out_Lower",
+        "edge_count": 2,
+        "facts": "Relationships:\n  (Masked_Out_Lower) -[HAS_FIELD]-> (Masked_Out_Lower_Data)\n  (Masked_Out_Lower) -[HAS_FIELD]-> (Masked_Out_Lower_Mask)\n\nNodes:\n  Masked_Out_Lower (Register): length=4, offset=0x18, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO write data lower with mask. Masked write for DATA_OUT[15:0]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OUT[15:0] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OUT[15:0].\"\n  Masked_Out_Lower_Data (Field): bits=15:0, reset=x, type=rw\n      \"Write data value[15:0]. Value to write into DATA_OUT[i], valid in the presence of mask[i]==1\"\n  Masked_Out_Lower_Mask (Field): bits=31:16, reset=x, type=wo\n      \"Write data mask[15:0]. A value of 1 in mask[i] allows the updating of DATA_OUT[i], 0 <= i <= 15\"",
+        "graph": "registers",
+        "node_count": 3
+      },
+      "name": "intent_ai_register_masked_out_lower_basic",
+      "observability": [
+        "Monitor MASKED_OUT_LOWER register readback values, verifying upper 16 bits are zero and lower 16 bits match DATA_OUT[15:0].",
+        "Observe gpio DATA_OUT[15:0] signals to confirm updates correspond to MASK bits set in write operations.",
+        "Check internal gpio register states and outputs as visible through RTL signals or debug interfaces."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset to a known good state.",
+        "The gpio is configured into a mode that enables observation of MASKED_OUT_LOWER register behavior."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure gpio registers and controls to enable MASKED_OUT_LOWER visibility.",
+        "Drive representative input signals to gpio that affect MASKED_OUT_LOWER register bits.",
+        "Perform write operations on MASKED_OUT_LOWER register by setting the upper 16 bits (MASK) to selectively enable updates to DATA_OUT[15:0] bits and writing corresponding lower 16 bits (DATA) to update those bits.",
+        "Perform read operations on MASKED_OUT_LOWER register and verify that the upper 16 bits read back as zero and the lower 16 bits reflect the current DATA_OUT[15:0] values."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover MASKED_OUT_UPPER register write and readback behavior including mask and data fields.",
+        "Cover scenarios where mask bits selectively enable or disable updates to DATA_OUT[31:16]."
+      ],
+      "expected_checks": [
+        "MASKED_OUT_UPPER register write updates DATA_OUT[31:16] only where corresponding mask bits are 1.",
+        "Readback of MASKED_OUT_UPPER returns upper 16 bits as zero and lower 16 bits as current DATA_OUT[31:16].",
+        "Bits in DATA_OUT[31:16] corresponding to mask bits set to 0 remain unchanged after write.",
+        "No unexpected errors or invalid states occur during register access.",
+        "Register behavior is stable and consistent with documented mask and data field behavior."
+      ],
+      "feature": "MASKED_OUT_UPPER",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise gpio register behavior for MASKED_OUT_UPPER derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Masked_Out_Upper",
+        "edge_count": 2,
+        "facts": "Relationships:\n  (Masked_Out_Upper) -[HAS_FIELD]-> (Masked_Out_Upper_Data)\n  (Masked_Out_Upper) -[HAS_FIELD]-> (Masked_Out_Upper_Mask)\n\nNodes:\n  Masked_Out_Upper (Register): length=4, offset=0x1c, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO write data upper with mask. Masked write for DATA_OUT[31:16]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OUT[31:16] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OUT[31:16].\"\n  Masked_Out_Upper_Data (Field): bits=15:0, reset=x, type=rw\n      \"Write data value[31:16]. Value to write into DATA_OUT[i], valid in the presence of mask[i]==1\"\n  Masked_Out_Upper_Mask (Field): bits=31:16, reset=x, type=wo\n      \"Write data mask[31:16]. A value of 1 in mask[i] allows the updating of DATA_OUT[i], 16 <= i <= 31\"",
+        "graph": "registers",
+        "node_count": 3
+      },
+      "name": "intent_ai_register_masked_out_upper_basic",
+      "observability": [
+        "Readback of MASKED_OUT_UPPER register values via TLUL interface confirming upper 16 bits zero and lower 16 bits reflect DATA_OUT[31:16].",
+        "Monitoring DATA_OUT[31:16] signal or register state to confirm masked updates occur only where mask bits are set.",
+        "Monitoring gpio internal state to confirm no error or invalid state transitions."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset to a known good state.",
+        "The gpio registers are accessible via the TLUL interface.",
+        "No error or invalid state is present in gpio prior to test start."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Write a 32-bit value to MASKED_OUT_UPPER register via TLUL where upper 16 bits represent the mask and lower 16 bits represent the data to write to DATA_OUT[31:16].",
+        "Use mask bits set to 1 to enable updating corresponding DATA_OUT bits and mask bits set to 0 to prevent updating those bits.",
+        "Read back MASKED_OUT_UPPER register via TLUL and verify that upper 16 bits read back as zero and lower 16 bits reflect the current DATA_OUT[31:16] value.",
+        "Repeat writes with different mask and data combinations to cover masked and unmasked bit updates."
+      ]
+    }
+  ],
+  "ip_name": "gpio",
+  "kg_facts_count": 9,
+  "review_notes": [
+    "Review each intent for functional correctness, source traceability, and readiness for downstream SystemVerilog test case generation.",
+    "This artifact is a planning deliverable; no simulation result or verification signoff is claimed."
+  ]
+}

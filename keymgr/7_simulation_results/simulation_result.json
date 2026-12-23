@@ -1,0 +1,154 @@
+{
+  "build": {
+    "command": [
+      "verilator",
+      "--binary",
+      "-sv",
+      "--timing",
+      "--top-module",
+      "tb_top",
+      "-Wno-fatal",
+      "-Wno-DECLFILENAME",
+      "-Wno-UNUSEDSIGNAL",
+      "-Wno-UNDRIVEN",
+      "-Wno-WIDTH",
+      "--Mdir",
+      "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/obj_dir",
+      "--coverage",
+      "-f",
+      "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/verilator_filelist.f"
+    ],
+    "log_path": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/build.log",
+    "passed": true,
+    "returncode": 0
+  },
+  "build_passed": true,
+  "coverage": {
+    "branch_percent": 69.0,
+    "coverage_dat": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/coverage.dat",
+    "coverage_info": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/coverage.info",
+    "coverage_summary_log": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/coverage_summary.log",
+    "enabled": true,
+    "expression_percent": 57.3,
+    "fsm_arc_percent": 0.0,
+    "fsm_state_percent": 0.0,
+    "line_percent": 70.8,
+    "notes": [],
+    "toggle_percent": 61.2
+  },
+  "failed_test_count": 5,
+  "failure_reasons": [
+    "test_002_intent_ai_register_control_shadowed_basic: CFG_REGWEN_EN cleared unexpectedly",
+    "test_006_intent_ai_data_path_aes_key_basic: fault_status set",
+    "test_007_intent_ai_data_path_edn_basic: intr_op_done_timeout",
+    "test_009_intent_ai_data_path_kmac_data_basic: intr_op_done_o not asserted",
+    "test_010_intent_ai_data_path_kmac_en_masking_basic: mask0 no kmac request observed"
+  ],
+  "notes": [],
+  "overall_passed": false,
+  "passed_test_count": 5,
+  "run": {
+    "command": [
+      "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/obj_dir/Vtb_top"
+    ],
+    "log_path": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/sim.log",
+    "passed": true,
+    "returncode": 0
+  },
+  "sim_dir": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage",
+  "simulation_passed": false,
+  "tb_dir": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified",
+  "test_count": 10,
+  "tests": [
+    {
+      "end_line": 1,
+      "failure_reasons": [],
+      "name": "test_001_intent_ai_register_cfg_regwen_basic",
+      "reason": null,
+      "start_line": 1,
+      "status": "pass"
+    },
+    {
+      "end_line": 2,
+      "failure_reasons": [
+        "CFG_REGWEN_EN cleared unexpectedly"
+      ],
+      "name": "test_002_intent_ai_register_control_shadowed_basic",
+      "reason": "CFG_REGWEN_EN cleared unexpectedly",
+      "start_line": 2,
+      "status": "fail"
+    },
+    {
+      "end_line": 3,
+      "failure_reasons": [],
+      "name": "test_003_intent_ai_register_debug_basic",
+      "reason": null,
+      "start_line": 3,
+      "status": "pass"
+    },
+    {
+      "end_line": 4,
+      "failure_reasons": [],
+      "name": "test_004_intent_ai_register_err_code_basic",
+      "reason": null,
+      "start_line": 4,
+      "status": "pass"
+    },
+    {
+      "end_line": 5,
+      "failure_reasons": [],
+      "name": "test_005_intent_ai_register_fault_status_basic",
+      "reason": null,
+      "start_line": 5,
+      "status": "pass"
+    },
+    {
+      "end_line": 6,
+      "failure_reasons": [
+        "fault_status set"
+      ],
+      "name": "test_006_intent_ai_data_path_aes_key_basic",
+      "reason": "fault_status set",
+      "start_line": 6,
+      "status": "fail"
+    },
+    {
+      "end_line": 8,
+      "failure_reasons": [
+        "intr_op_done_timeout"
+      ],
+      "name": "test_007_intent_ai_data_path_edn_basic",
+      "reason": "intr_op_done_timeout",
+      "start_line": 8,
+      "status": "fail"
+    },
+    {
+      "end_line": 9,
+      "failure_reasons": [],
+      "name": "test_008_intent_ai_data_path_flash_basic",
+      "reason": null,
+      "start_line": 9,
+      "status": "pass"
+    },
+    {
+      "end_line": 10,
+      "failure_reasons": [
+        "intr_op_done_o not asserted"
+      ],
+      "name": "test_009_intent_ai_data_path_kmac_data_basic",
+      "reason": "intr_op_done_o not asserted",
+      "start_line": 10,
+      "status": "fail"
+    },
+    {
+      "end_line": 11,
+      "failure_reasons": [
+        "mask0 no kmac request observed"
+      ],
+      "name": "test_010_intent_ai_data_path_kmac_en_masking_basic",
+      "reason": "mask0 no kmac request observed",
+      "start_line": 11,
+      "status": "fail"
+    }
+  ]
+}

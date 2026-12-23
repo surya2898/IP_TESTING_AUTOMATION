@@ -1,0 +1,136 @@
+{
+  "artifact_paths": {
+    "build_log": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/build.log",
+    "coverage_info": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/coverage.info",
+    "coverage_summary_log": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/coverage_summary.log",
+    "sim_log": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/sim.log",
+    "simulation_result": "outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/sim_run_coverage/simulation_result.json"
+  },
+  "build_passed": true,
+  "coverage": {
+    "branch_percent": 69.0,
+    "enabled": true,
+    "expression_percent": 57.3,
+    "fsm_arc_percent": 0.0,
+    "fsm_state_percent": 0.0,
+    "line_percent": 70.8,
+    "notes": [],
+    "toggle_percent": 61.2
+  },
+  "coverage_note": "Coverage is reported for the full simulation run across all generated tests, not per individual test case.",
+  "coverage_scope": "suite_combined",
+  "failed_test_count": 5,
+  "failed_tests": [
+    {
+      "failure_reasons": [
+        "CFG_REGWEN_EN cleared unexpectedly"
+      ],
+      "name": "test_002_intent_ai_register_control_shadowed_basic",
+      "reason": "CFG_REGWEN_EN cleared unexpectedly"
+    },
+    {
+      "failure_reasons": [
+        "fault_status set"
+      ],
+      "name": "test_006_intent_ai_data_path_aes_key_basic",
+      "reason": "fault_status set"
+    },
+    {
+      "failure_reasons": [
+        "intr_op_done_timeout"
+      ],
+      "name": "test_007_intent_ai_data_path_edn_basic",
+      "reason": "intr_op_done_timeout"
+    },
+    {
+      "failure_reasons": [
+        "intr_op_done_o not asserted"
+      ],
+      "name": "test_009_intent_ai_data_path_kmac_data_basic",
+      "reason": "intr_op_done_o not asserted"
+    },
+    {
+      "failure_reasons": [
+        "mask0 no kmac request observed"
+      ],
+      "name": "test_010_intent_ai_data_path_kmac_en_masking_basic",
+      "reason": "mask0 no kmac request observed"
+    }
+  ],
+  "overall_passed": false,
+  "passed_test_count": 5,
+  "simulation_passed": false,
+  "test_count": 10,
+  "tests": [
+    {
+      "failure_reasons": [],
+      "name": "test_001_intent_ai_register_cfg_regwen_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [
+        "CFG_REGWEN_EN cleared unexpectedly"
+      ],
+      "name": "test_002_intent_ai_register_control_shadowed_basic",
+      "reason": "CFG_REGWEN_EN cleared unexpectedly",
+      "status": "fail"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_003_intent_ai_register_debug_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_004_intent_ai_register_err_code_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_005_intent_ai_register_fault_status_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [
+        "fault_status set"
+      ],
+      "name": "test_006_intent_ai_data_path_aes_key_basic",
+      "reason": "fault_status set",
+      "status": "fail"
+    },
+    {
+      "failure_reasons": [
+        "intr_op_done_timeout"
+      ],
+      "name": "test_007_intent_ai_data_path_edn_basic",
+      "reason": "intr_op_done_timeout",
+      "status": "fail"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_008_intent_ai_data_path_flash_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [
+        "intr_op_done_o not asserted"
+      ],
+      "name": "test_009_intent_ai_data_path_kmac_data_basic",
+      "reason": "intr_op_done_o not asserted",
+      "status": "fail"
+    },
+    {
+      "failure_reasons": [
+        "mask0 no kmac request observed"
+      ],
+      "name": "test_010_intent_ai_data_path_kmac_en_masking_basic",
+      "reason": "mask0 no kmac request observed",
+      "status": "fail"
+    }
+  ]
+}

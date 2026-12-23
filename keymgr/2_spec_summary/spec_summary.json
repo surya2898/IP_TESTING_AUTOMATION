@@ -1,0 +1,415 @@
+{
+  "assumptions": [
+    "This deterministic extracted summary uses local docs, HJSON metadata, and keyword extraction.",
+    "No simulation or formal verification has been run.",
+    "Optional gated spec enrichment can clarify this summary when PIPELINE_SPEC_ENRICH_PROVIDER is set."
+  ],
+  "base_generation_mode": "deterministic_extracted",
+  "beginner_summary": "Key Manager implements the hardware component of the identities and root keys strategy of OpenTitan. It shields confidential assets from direct software access and provides an interface for software to use derived keys and identity outputs. The key derivation functionality interfaces with the KMAC Accelerator. Key Manager provides AES Accelerator, OTBN, and KMAC Accelerator with confidential keys over sideload interfaces that are not accessible from software. It supports the Open Profile for DICE and enforces version-controlled identity and key generation, one-way key and identity state hidden from software, and key generation for both software consumption and hardware sideload.",
+  "clocks_resets": [
+    "clk_i",
+    "rst_ni",
+    "clk_edn_i",
+    "rst_edn_ni"
+  ],
+  "confidence": "medium",
+  "data_paths": [
+    "edn",
+    "aes_key",
+    "kmac_key",
+    "otbn_key",
+    "kmac_data",
+    "otp_key",
+    "otp_device_id",
+    "flash",
+    "lc_keymgr_en",
+    "lc_keymgr_div",
+    "rom_digest",
+    "kmac_en_masking"
+  ],
+  "enrichment": {
+    "accepted_claims": [
+      {
+        "field": "beginner_summary",
+        "reason": "valid_citations_present",
+        "value": "Key Manager implements the hardware component of the identities and root keys strategy of OpenTitan. It shields confidential assets from direct software access and provides an interface for software to use derived keys and identity outputs. The key derivation functionality interfaces with the KMAC Accelerator. Key Manager provides AES Accelerator, OTBN, and KMAC Accelerator with confidential keys over sideload interfaces that are not accessible from software. It supports the Open Profile for DICE and enforces version-controlled identity and key generation, one-way key and identity state hidden from software, and key generation for both software consumption and hardware sideload."
+      }
+    ],
+    "attempted": true,
+    "model_used": "gpt-4.1-mini",
+    "note": "LLM enrichment is accepted only for citation-backed narrative fields; structural fields remain deterministic.",
+    "provider": "openai",
+    "rejected_claims": [
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "one-way key and identity (working) state hidden from software"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "version controlled identity and key generation"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "support for DICE open profile"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "software binding inputs for sealing and attestation"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "software lockable controls for reseed interval and max key versions"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "end-to-end bus integrity scheme"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "shadowed critical registers"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "hardware sideload interfaces for confidential keys"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "edn (req_rsp)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "aes_key (uni req)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "kmac_key (uni req)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "otbn_key (uni req)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "kmac_data (req_rsp)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "otp_key (uni rcv)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "otp_device_id (uni rcv)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "flash (uni rcv)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "lc_keymgr_en (uni rcv)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "lc_keymgr_div (uni rcv)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "rom_digest (uni rcv)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "kmac_en_masking (uni rcv)"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "SEALING_SW_BINDING_0"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "SEALING_SW_BINDING_1"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "SEALING_SW_BINDING_2"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "SEALING_SW_BINDING_3"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "SEALING_SW_BINDING_4"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "SEALING_SW_BINDING_5"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "SEALING_SW_BINDING_6"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "SEALING_SW_BINDING_7"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "ATTEST_SW_BINDING_0"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "ATTEST_SW_BINDING_1"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "ATTEST_SW_BINDING_2"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "ATTEST_SW_BINDING_3"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "ATTEST_SW_BINDING_4"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "ATTEST_SW_BINDING_5"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "ATTEST_SW_BINDING_6"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "ATTEST_SW_BINDING_7"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "Salt_0"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "Salt_1"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "Salt_2"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "Salt_3"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "Salt_4"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "Salt_5"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "Salt_6"
+      }
+    ],
+    "status": "accepted"
+  },
+  "features": [
+    "alert",
+    "control",
+    "error",
+    "register",
+    "reset",
+    "status",
+    "trigger",
+    "KEYMGR.SIDELOAD.KMAC",
+    "KEYMGR.SIDELOAD.AES",
+    "KEYMGR.SIDELOAD.OTBN",
+    "KEYMGR.DERIVE.ATTESTATION",
+    "KEYMGR.DERIVE.SEALING",
+    "KEYMGR.GENERATE.OUTPUT",
+    "KEYMGR.GENERATE.IDENTITY",
+    "KEYMGR.KEY_VERSIONING",
+    "interrupt",
+    "clock"
+  ],
+  "generation_mode": "openai_enriched",
+  "interfaces": [
+    "tlul",
+    "device"
+  ],
+  "interrupts": [
+    "op_done"
+  ],
+  "ip_name": "keymgr",
+  "model_used": "gpt-4.1-mini",
+  "purpose": "Managing identities and root keys; shielding confidential assets from software; providing a key derivation interface for software",
+  "registers": [
+    "CFG_REGWEN",
+    "START",
+    "CONTROL_SHADOWED",
+    "SIDELOAD_CLEAR",
+    "RESEED_INTERVAL_REGWEN",
+    "RESEED_INTERVAL_SHADOWED",
+    "SW_BINDING_REGWEN",
+    "MAX_CREATOR_KEY_VER_REGWEN",
+    "MAX_CREATOR_KEY_VER_SHADOWED",
+    "MAX_OWNER_INT_KEY_VER_REGWEN",
+    "MAX_OWNER_INT_KEY_VER_SHADOWED",
+    "MAX_OWNER_KEY_VER_REGWEN",
+    "MAX_OWNER_KEY_VER_SHADOWED",
+    "WORKING_STATE",
+    "OP_STATUS",
+    "ERR_CODE",
+    "FAULT_STATUS",
+    "DEBUG"
+  ],
+  "source_citations": [
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/keymgr/README.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/keymgr/doc/programmers_guide.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/keymgr/doc/registers.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/keymgr/doc/theory_of_operation.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/keymgr/doc/checklist.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/keymgr/syn/keymgr_gtech_syn_cfg.hjson",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/keymgr/syn/keymgr_syn_cfg.hjson",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/keymgr/data/keymgr_testplan.hjson",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/keymgr/data/keymgr_sec_cm_testplan.hjson",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/keymgr/README.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/keymgr/doc/programmers_guide.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/keymgr/doc/registers.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/keymgr/doc/theory_of_operation.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/keymgr/data/keymgr_testplan.hjson",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/keymgr/doc/checklist.md",
+      "section": null
+    }
+  ],
+  "source_inventory": {
+    "has_docs": true,
+    "has_official_testplan": false,
+    "has_rtl": true,
+    "path": "outputs/runs/keymgr_sonnetbase2/source_inventory.json",
+    "source_mode": "ignored"
+  }
+}

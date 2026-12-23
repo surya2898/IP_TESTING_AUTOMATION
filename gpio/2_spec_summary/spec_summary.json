@@ -1,0 +1,275 @@
+{
+  "assumptions": [
+    "This deterministic extracted summary uses local docs, HJSON metadata, and keyword extraction.",
+    "No simulation or formal verification has been run.",
+    "Optional gated spec enrichment can clarify this summary when PIPELINE_SPEC_ENRICH_PROVIDER is set."
+  ],
+  "base_generation_mode": "deterministic_extracted",
+  "beginner_summary": "The GPIO Controller enables software to flexibly communicate with up to 32 general-purpose I/O pins. It supports two output modes: direct write for simultaneous control of all pins, and masked writes to modify subsets of pins without read-modify-write cycles. Inputs can be read individually, and interrupts can be configured per pin for rising edge, falling edge, or active high/low levels. A configurable noise filter ensures input stability by requiring signals to be stable for 16 clock cycles before registering changes or triggering interrupts.",
+  "clocks_resets": [
+    "clk_i",
+    "rst_ni"
+  ],
+  "confidence": "medium",
+  "data_paths": [
+    "strap_en",
+    "sampled_straps",
+    "racl_policies",
+    "racl_error"
+  ],
+  "enrichment": {
+    "accepted_claims": [
+      {
+        "field": "beginner_summary",
+        "reason": "valid_citations_present",
+        "value": "The GPIO Controller enables software to flexibly communicate with up to 32 general-purpose I/O pins. It supports two output modes: direct write for simultaneous control of all pins, and masked writes to modify subsets of pins without read-modify-write cycles. Inputs can be read individually, and interrupts can be configured per pin for rising edge, falling edge, or active high/low levels. A configurable noise filter ensures input stability by requiring signals to be stable for 16 clock cycles before registering changes or triggering interrupts."
+      }
+    ],
+    "attempted": true,
+    "model_used": "gpt-4.1-mini",
+    "note": "LLM enrichment is accepted only for citation-backed narrative fields; structural fields remain deterministic.",
+    "provider": "openai",
+    "rejected_claims": [
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "32 GPIO ports"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "Configurable interrupt modes per GPIO pin (rising edge, falling edge, level high, level low)"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "Two output update modes: direct write and masked write"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "Independent noise filter control per input pin"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "Hardware straps sampling logic for GPIO inputs at cold boot"
+      },
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "End-to-end bus integrity scheme"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "gpio[31:0] inout pins"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "strap_en signal (input)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "sampled_straps signal (output)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "racl_policies signal (input)"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "racl_error signal (output)"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "INTR_STATE"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "INTR_ENABLE"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "INTR_TEST"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "ALERT_TEST"
+      },
+      {
+        "field": "interrupts",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "gpio[31:0] - raised if any GPIO pin detects configured interrupt mode"
+      },
+      {
+        "field": "data_paths",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "DATA_OUT register for GPIO outputs"
+      },
+      {
+        "field": "data_paths",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "DATA_OE register for output enable"
+      },
+      {
+        "field": "data_paths",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "DATA_IN register for GPIO inputs"
+      }
+    ],
+    "status": "accepted"
+  },
+  "features": [
+    "alert",
+    "control",
+    "error",
+    "interrupt",
+    "register",
+    "reset",
+    "trigger",
+    "GPIO.IN.INTR_CTRL",
+    "GPIO.IN.FILTER",
+    "GPIO.OUT.MASK",
+    "clock"
+  ],
+  "generation_mode": "openai_enriched",
+  "interfaces": [
+    "tlul",
+    "device"
+  ],
+  "interrupts": [
+    "gpio"
+  ],
+  "ip_name": "gpio",
+  "model_used": "gpt-4.1-mini",
+  "purpose": "General-purpose I/O pin control interface for software",
+  "registers": [
+    "DATA_IN",
+    "DIRECT_OUT",
+    "MASKED_OUT_LOWER",
+    "MASKED_OUT_UPPER",
+    "DIRECT_OE",
+    "MASKED_OE_LOWER",
+    "MASKED_OE_UPPER",
+    "INTR_CTRL_EN_RISING",
+    "INTR_CTRL_EN_FALLING",
+    "INTR_CTRL_EN_LVLHIGH",
+    "INTR_CTRL_EN_LVLLOW",
+    "CTRL_EN_INPUT_FILTER",
+    "HW_STRAPS_DATA_IN_VALID",
+    "HW_STRAPS_DATA_IN"
+  ],
+  "source_citations": [
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio.hjson",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/README.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/programmers_guide.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/registers.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/theory_of_operation.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/top_earlgrey_gpio.ipconfig.hjson",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/checklist.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio_testplan.hjson",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio_sec_cm_testplan.hjson",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio.hjson",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/README.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/programmers_guide.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/registers.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/theory_of_operation.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/checklist.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/top_earlgrey_gpio.ipconfig.hjson",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/data/gpio_testplan.hjson",
+      "section": null
+    }
+  ],
+  "source_inventory": {
+    "has_docs": true,
+    "has_official_testplan": false,
+    "has_rtl": true,
+    "path": "outputs/runs/gpio_20261218_140124/source_inventory.json",
+    "source_mode": "ignored"
+  }
+}

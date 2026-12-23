@@ -1,0 +1,167 @@
+{
+  "build": {
+    "command": [
+      "verilator",
+      "--binary",
+      "-sv",
+      "--timing",
+      "--top-module",
+      "tb_top",
+      "-Wno-fatal",
+      "-Wno-DECLFILENAME",
+      "-Wno-UNUSEDSIGNAL",
+      "-Wno-UNDRIVEN",
+      "-Wno-WIDTH",
+      "--Mdir",
+      "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/obj_dir",
+      "--coverage",
+      "-f",
+      "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/verilator_filelist.f"
+    ],
+    "log_path": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/build.log",
+    "passed": true,
+    "returncode": 0
+  },
+  "build_passed": true,
+  "coverage": {
+    "branch_percent": 68.8,
+    "coverage_dat": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/coverage.dat",
+    "coverage_info": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/coverage.info",
+    "coverage_summary_log": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/coverage_summary.log",
+    "enabled": true,
+    "expression_percent": 57.2,
+    "fsm_arc_percent": 0.0,
+    "fsm_state_percent": 0.0,
+    "line_percent": 81.5,
+    "notes": [],
+    "toggle_percent": 60.6
+  },
+  "failed_test_count": 4,
+  "failure_reasons": [
+    "test_005_intent_ai_interrupt_rx_parity_err_basic: intr_state_parity_bit_not_set",
+    "test_007_intent_ai_register_fifo_status_basic: rxlvl_after_read_mismatch",
+    "test_010_intent_ai_register_ovrd_basic: bus_error_initial_read",
+    "test_012_intent_ai_register_val_basic: read error at reset"
+  ],
+  "notes": [],
+  "overall_passed": false,
+  "passed_test_count": 8,
+  "run": {
+    "command": [
+      "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/obj_dir/Vtb_top"
+    ],
+    "log_path": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/sim.log",
+    "passed": true,
+    "returncode": 0
+  },
+  "sim_dir": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run",
+  "simulation_passed": false,
+  "tb_dir": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb",
+  "test_count": 12,
+  "tests": [
+    {
+      "end_line": 2,
+      "failure_reasons": [],
+      "name": "test_001_intent_ai_interrupt_rx_break_err_basic",
+      "reason": null,
+      "start_line": 2,
+      "status": "pass"
+    },
+    {
+      "end_line": 3,
+      "failure_reasons": [],
+      "name": "test_002_intent_ai_interrupt_rx_timeout_basic",
+      "reason": null,
+      "start_line": 3,
+      "status": "pass"
+    },
+    {
+      "end_line": 4,
+      "failure_reasons": [],
+      "name": "test_003_intent_ai_interrupt_rx_frame_err_basic",
+      "reason": null,
+      "start_line": 4,
+      "status": "pass"
+    },
+    {
+      "end_line": 5,
+      "failure_reasons": [],
+      "name": "test_004_intent_ai_interrupt_rx_overflow_basic",
+      "reason": null,
+      "start_line": 5,
+      "status": "pass"
+    },
+    {
+      "end_line": 6,
+      "failure_reasons": [
+        "intr_state_parity_bit_not_set"
+      ],
+      "name": "test_005_intent_ai_interrupt_rx_parity_err_basic",
+      "reason": "intr_state_parity_bit_not_set",
+      "start_line": 6,
+      "status": "fail"
+    },
+    {
+      "end_line": 7,
+      "failure_reasons": [],
+      "name": "test_006_intent_ai_register_fifo_ctrl_basic",
+      "reason": null,
+      "start_line": 7,
+      "status": "pass"
+    },
+    {
+      "end_line": 8,
+      "failure_reasons": [
+        "rxlvl_after_read_mismatch"
+      ],
+      "name": "test_007_intent_ai_register_fifo_status_basic",
+      "reason": "rxlvl_after_read_mismatch",
+      "start_line": 8,
+      "status": "fail"
+    },
+    {
+      "end_line": 9,
+      "failure_reasons": [],
+      "name": "test_008_intent_ai_register_timeout_ctrl_basic",
+      "reason": null,
+      "start_line": 9,
+      "status": "pass"
+    },
+    {
+      "end_line": 10,
+      "failure_reasons": [],
+      "name": "test_009_intent_ai_register_ctrl_basic",
+      "reason": null,
+      "start_line": 10,
+      "status": "pass"
+    },
+    {
+      "end_line": 11,
+      "failure_reasons": [
+        "bus_error_initial_read"
+      ],
+      "name": "test_010_intent_ai_register_ovrd_basic",
+      "reason": "bus_error_initial_read",
+      "start_line": 11,
+      "status": "fail"
+    },
+    {
+      "end_line": 12,
+      "failure_reasons": [],
+      "name": "test_011_intent_ai_register_rdata_basic",
+      "reason": null,
+      "start_line": 12,
+      "status": "pass"
+    },
+    {
+      "end_line": 13,
+      "failure_reasons": [
+        "read error at reset"
+      ],
+      "name": "test_012_intent_ai_register_val_basic",
+      "reason": "read error at reset",
+      "start_line": 13,
+      "status": "fail"
+    }
+  ]
+}

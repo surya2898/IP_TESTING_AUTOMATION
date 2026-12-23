@@ -1,0 +1,1614 @@
+{
+  "assumptions": [
+    "DUT exposes a register bus; generated TB should include a bus driver/BFM or a compile-safe interface stub before behavioral tests are attempted.",
+    "Future generated tests should target the IP DUT module while using all indexed RTL files as implementation context."
+  ],
+  "clock_ports": [
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "input",
+      "name": "clk_i",
+      "role": "clock",
+      "width": "1"
+    }
+  ],
+  "driven_input_ports": [
+    {
+      "active_low": null,
+      "data_type": "tlul_pkg::tl_h2d_t",
+      "direction": "input",
+      "name": "tl_i",
+      "role": "input",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": "prim_alert_pkg::alert_rx_t [NumAlerts-1:0]",
+      "direction": "input",
+      "name": "alert_rx_i",
+      "role": "input",
+      "width": "[NumAlerts-1:0]"
+    },
+    {
+      "active_low": null,
+      "data_type": "top_racl_pkg::racl_policy_vec_t",
+      "direction": "input",
+      "name": "racl_policies_i",
+      "role": "input",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "input",
+      "name": "cio_rx_i",
+      "role": "input",
+      "width": "1"
+    }
+  ],
+  "dut_file": "data/opentitan/hw/ip/uart/rtl/uart.sv",
+  "dut_module": "uart",
+  "dut_module_header": "module uart import uart_reg_pkg::*; #( parameter logic [NumAlerts-1:0] AlertAsyncOn = {NumAlerts{1'b1}}, parameter int unsigned AlertSkewCycles = 1, parameter bit EnableRacl = 1'b0, parameter bit RaclErrorRsp = EnableRacl, parameter top_racl_pkg::racl_policy_sel_t RaclPolicySelVec[NumRegs] = '{NumRegs{0}} ) ( input clk_i, input rst_ni, input tlul_pkg::tl_h2d_t tl_i, output tlul_pkg::tl_d2h_t tl_o, input prim_alert_pkg::alert_rx_t [NumAlerts-1:0] alert_rx_i, output prim_alert_pkg::alert_tx_t [NumAlerts-1:0] alert_tx_o, input top_racl_pkg::racl_policy_vec_t racl_policies_i, output top_racl_pkg::racl_error_log_t racl_error_o, output logic lsio_trigger_o, input cio_rx_i, output logic cio_tx_o, output logic cio_tx_en_o, output logic intr_tx_watermark_o , output logic intr_tx_empty_o , output logic intr_rx_watermark_o , output logic intr_tx_done_o , output logic intr_rx_overflow_o , output logic intr_rx_frame_err_o , output logic intr_rx_break_err_o , output logic intr_rx_timeout_o , output logic intr_rx_parity_err_o );",
+  "dut_parameters": [
+    {
+      "name": "EnableRacl",
+      "value": "1'b0"
+    },
+    {
+      "name": "RaclErrorRsp",
+      "value": "EnableRacl"
+    }
+  ],
+  "enrichment": {
+    "accepted": true,
+    "accepted_claims": [
+      "test_001_intent_ai_interrupt_rx_break_err_basic.driver_sequence: Apply stable clock on clk_i and deassert reset on rst_ni before starting the test.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.driver_sequence: Use the tlul_register_bus interface to write to the CTRL register to enable the rx_break_err interrupt bit as per UART configuration.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.driver_sequence: Drive a break condition on the cio_rx_i input pin to trigger the rx_break_err interrupt event.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.driver_sequence: Continue driving cio_rx_i to maintain the break condition as needed to observe interrupt assertion.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.driver_sequence: Do not drive intr_rx_break_err_o as it is an output from the DUT; monitor it instead.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.driver_sequence: After observing the interrupt assertion, clear the interrupt by writing to the appropriate register via tlul_register_bus or by resetting the DUT.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.monitor_points: Observe intr_rx_break_err_o output signal through the interrupts interface group's monitor starting after the break condition is driven on cio_rx_i, capturing changes on the signal until it is cleared or test timeout.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.monitor_points: Monitor the CTRL register via the tlul_register_bus interface group's monitor from the write enabling the rx_break_err interrupt until test completion to verify configuration.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.monitor_points: Monitor cio_rx_i input pin activity through the external_pins interface group's monitor continuously during the break condition stimulus.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.scoreboard_checks: Check that intr_rx_break_err_o is asserted immediately upon detection of the break condition on cio_rx_i.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.scoreboard_checks: Verify that intr_rx_break_err_o remains asserted until cleared by software via register write or by hardware reset.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.scoreboard_checks: Confirm no other unexpected interrupt signals or error states are asserted during the rx_break_err event.",
+      "test_001_intent_ai_interrupt_rx_break_err_basic.target_signals: cio_rx_i",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.driver_sequence: Generate stable clock on clk_i and apply reset on rst_ni before starting the test.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.driver_sequence: Use the tlul_register_bus interface to write to TIMEOUT_CTRL register to configure the rx timeout parameters as required.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.driver_sequence: Use the tlul_register_bus interface to write to interrupt enable register (part of CTRL or related register) to enable the rx_timeout interrupt.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.driver_sequence: Drive cio_rx_i input to send data to fill the RX FIFO.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.driver_sequence: Stop reading from RX FIFO to allow characters to remain in the FIFO.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.driver_sequence: Wait for a duration exceeding the configured rx timeout period without any read operations on RX FIFO.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.driver_sequence: Continue monitoring until the rx_timeout interrupt is asserted and status register reflects the event.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.monitor_points: Observe intr_rx_timeout_o output through the interrupts group monitor from the assertion of rx_timeout interrupt until it is cleared or test ends.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.monitor_points: Monitor STATUS register via tlul_register_bus response channel after configuration writes and during rx_timeout event to capture status changes.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.monitor_points: Monitor intr_rx_overflow_o, intr_rx_frame_err_o, intr_rx_break_err_o, intr_rx_parity_err_o outputs through interrupts group continuously to detect unexpected errors during the test.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.scoreboard_checks: Check that intr_rx_timeout_o output signal is asserted indicating the rx_timeout interrupt.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.scoreboard_checks: Read STATUS register via tlul_register_bus and verify it reflects the rx_timeout event.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.scoreboard_checks: Verify no unexpected error interrupts (such as intr_rx_overflow_o, intr_rx_frame_err_o, intr_rx_break_err_o, intr_rx_parity_err_o) are asserted during the rx_timeout event.",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.target_signals: cio_rx_i",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.target_registers: TIMEOUT_CTRL",
+      "test_002_intent_ai_interrupt_rx_timeout_basic.target_registers: CTRL",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.driver_sequence: Apply reset and stable clock via clock_reset interface group.",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.driver_sequence: Use tlul_register_bus interface group to write to CTRL and interrupt enable registers to enable rx_frame_err interrupt generation as per UART configuration.",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.driver_sequence: Drive cio_rx_i input with a UART frame that lacks a stop bit to cause a framing error, using external_pins interface group.",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.driver_sequence: Continue driving the erroneous frame until the DUT detects the framing error and asserts the interrupt.",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.monitor_points: Observe intr_rx_frame_err_o interrupt output through interrupts interface group from the first assertion of the interrupt signal until it is cleared or test ends.",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.monitor_points: Monitor STATUS register reads and changes via tlul_register_bus interface group after enabling interrupts and during error injection until error is reported.",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.monitor_points: Monitor cio_rx_i input and cio_tx_o, cio_tx_en_o outputs via external_pins interface group continuously during frame error injection to detect protocol behavior.",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.scoreboard_checks: Check that intr_rx_frame_err_o output signal is asserted on the interrupt interface group upon detection of the framing error.",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.scoreboard_checks: Read STATUS register via tlul_register_bus interface group and verify it reflects the framing error condition.",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.scoreboard_checks: Verify no other interrupt outputs or error signals are asserted unexpectedly during the rx_frame_err event.",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.target_signals: cio_rx_i",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.target_signals: cio_tx_o",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.target_signals: cio_tx_en_o",
+      "test_003_intent_ai_interrupt_rx_frame_err_basic.target_registers: CTRL",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.driver_sequence: Apply reset using rst_ni input and stable clock clk_i before starting the test.",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.driver_sequence: Use the tlul_register_bus interface to write to FIFO_CTRL and interrupt enable bits in CTRL register to enable RX overflow interrupt.",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.driver_sequence: Drive cio_rx_i input with a continuous stream of data bytes exceeding the RX FIFO capacity to cause overflow.",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.driver_sequence: Maintain other inputs stable as needed to keep UART in normal operating mode.",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.monitor_points: Observe intr_rx_overflow_o interrupt output through the interrupts interface group monitor from the first RX FIFO overflow event until the interrupt is cleared or test ends.",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.monitor_points: Monitor STATUS register via tlul_register_bus interface group after enabling RX overflow interrupt until overflow condition is detected and cleared.",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.monitor_points: Continuously watch other interrupt outputs in the interrupts interface group to detect any unexpected error signals during the overflow condition.",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.scoreboard_checks: Check that intr_rx_overflow_o output from the interrupts interface group is asserted immediately when RX FIFO overflows.",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.scoreboard_checks: Verify via tlul_register_bus reads that the STATUS register reflects the RX overflow condition appropriately.",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.scoreboard_checks: Confirm no unexpected error interrupts (such as intr_rx_frame_err_o, intr_rx_parity_err_o) are asserted during overflow.",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.scoreboard_checks: Ensure no invalid states occur by monitoring STATUS register and interrupt outputs continuously during overflow.",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.target_signals: cio_rx_i",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.target_registers: CTRL",
+      "test_004_intent_ai_interrupt_rx_overflow_basic.target_registers: FIFO_CTRL",
+      "test_005_intent_ai_interrupt_rx_parity_err_basic.driver_sequence: Apply reset and stable clock via clock_reset interface group.",
+      "test_005_intent_ai_interrupt_rx_parity_err_basic.driver_sequence: Use tlul_register_bus interface group to write to CTRL register to enable parity checking and enable rx_parity_err interrupt bit.",
+      "test_005_intent_ai_interrupt_rx_parity_err_basic.driver_sequence: Drive a data frame with incorrect parity bit on cio_rx_i input pin to induce parity error.",
+      "test_005_intent_ai_interrupt_rx_parity_err_basic.driver_sequence: Continue driving clock and monitor outputs.",
+      "test_005_intent_ai_interrupt_rx_parity_err_basic.monitor_points: Observe intr_rx_parity_err_o output signal through interrupts interface group from the first parity error frame reception, capturing on signal assertion until cleared or test end.",
+      "test_005_intent_ai_interrupt_rx_parity_err_basic.monitor_points: Monitor other interrupt outputs through interrupts interface group continuously to verify no concurrent assertions with intr_rx_parity_err_o.",
+      "test_005_intent_ai_interrupt_rx_parity_err_basic.monitor_points: Monitor STATUS register read responses via tlul_register_bus interface group after parity error interrupt assertion to capture rx_parity_err status bit.",
+      "test_005_intent_ai_interrupt_rx_parity_err_basic.scoreboard_checks: Check that intr_rx_parity_err_o asserts immediately upon receiving a frame with parity error via interrupts interface group.",
+      "test_005_intent_ai_interrupt_rx_parity_err_basic.scoreboard_checks: Verify no other interrupt outputs assert concurrently with intr_rx_parity_err_o during this event.",
+      "test_005_intent_ai_interrupt_rx_parity_err_basic.scoreboard_checks: Read STATUS register via tlul_register_bus interface group and check that the bit corresponding to rx_parity_err is set when intr_rx_parity_err_o asserts.",
+      "test_005_intent_ai_interrupt_rx_parity_err_basic.target_signals: cio_rx_i",
+      "test_006_intent_ai_register_fifo_ctrl_basic.driver_sequence: Apply reset and stable clock via clock_reset interface group.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.driver_sequence: Use tlul_register_bus interface group to write FIFO_CTRL register Rxilvl field with each valid value: 1, 2, 4, 8, 16, 32, 62 characters.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.driver_sequence: Write FIFO_CTRL Txilvl field with each valid value: 1, 2, 4, 8, 16 characters.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.driver_sequence: Write 1 to FIFO_CTRL Rxrst bit to reset RX FIFO, then read back FIFO_CTRL to verify Rxrst bit reads 0.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.driver_sequence: Write 1 to FIFO_CTRL Txrst bit to reset TX FIFO, then read back FIFO_CTRL to verify Txrst bit reads 0.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.driver_sequence: Drive cio_rx_i input to cause RX FIFO depth to cross each Rxilvl setting, monitoring for intr_rx_watermark_o interrupt assertion.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.driver_sequence: Drive cio_tx_o and cio_tx_en_o outputs and related stimulus to cause TX FIFO depth to cross each Txilvl setting, monitoring for intr_tx_watermark_o interrupt assertion.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.monitor_points: Observe FIFO_CTRL register reads and writes through tlul_register_bus monitor starting after reset completion.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.monitor_points: Monitor intr_rx_watermark_o interrupt output through interrupts group from the first RX FIFO depth crossing event.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.monitor_points: Monitor intr_tx_watermark_o interrupt output through interrupts group from the first TX FIFO depth crossing event.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.monitor_points: Observe cio_rx_i input and cio_tx_o, cio_tx_en_o outputs through external_pins group continuously during FIFO depth stimulus.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.monitor_points: Monitor intr_rx_overflow_o, intr_rx_frame_err_o, intr_rx_break_err_o, intr_rx_timeout_o, intr_rx_parity_err_o interrupts through interrupts group to detect unexpected errors during test.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.scoreboard_checks: Check that FIFO_CTRL register readback matches written Rxilvl and Txilvl values correctly.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.scoreboard_checks: Verify that after writing 1 to Rxrst and Txrst bits, readback returns 0 for these bits indicating reset completion.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.scoreboard_checks: Confirm intr_rx_watermark_o interrupt is asserted when RX FIFO depth is greater than or equal to the Rxilvl setting.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.scoreboard_checks: Confirm intr_tx_watermark_o interrupt is asserted when TX FIFO depth is less than the Txilvl setting.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.scoreboard_checks: Ensure no unexpected error or invalid state is observed during FIFO_CTRL register operations and FIFO resets.",
+      "test_006_intent_ai_register_fifo_ctrl_basic.target_signals: cio_rx_i",
+      "test_006_intent_ai_register_fifo_ctrl_basic.target_signals: cio_tx_o",
+      "test_006_intent_ai_register_fifo_ctrl_basic.target_signals: cio_tx_en_o",
+      "test_006_intent_ai_register_fifo_ctrl_basic.target_signals: intr_rx_watermark_o",
+      "test_006_intent_ai_register_fifo_ctrl_basic.target_signals: intr_tx_watermark_o",
+      "test_006_intent_ai_register_fifo_ctrl_basic.target_signals: intr_rx_overflow_o",
+      "test_006_intent_ai_register_fifo_ctrl_basic.target_signals: intr_rx_frame_err_o",
+      "test_006_intent_ai_register_fifo_ctrl_basic.target_signals: intr_rx_break_err_o",
+      "test_006_intent_ai_register_fifo_ctrl_basic.target_signals: intr_rx_timeout_o",
+      "test_006_intent_ai_register_fifo_ctrl_basic.target_signals: intr_rx_parity_err_o",
+      "test_006_intent_ai_register_fifo_ctrl_basic.target_registers: INTR_STATE",
+      "test_007_intent_ai_register_fifo_status_basic.driver_sequence: Apply stable clock on clk_i and deassert reset on rst_ni to initialize uart to known state.",
+      "test_007_intent_ai_register_fifo_status_basic.driver_sequence: Use tlul_register_bus interface to write to FIFO_CTRL or CTRL registers to enable FIFO operation mode.",
+      "test_007_intent_ai_register_fifo_status_basic.driver_sequence: Drive data into the uart transmit FIFO by writing to WDATA register via tlul_register_bus to increase FIFO_STATUS_Txlvl.",
+      "test_007_intent_ai_register_fifo_status_basic.driver_sequence: Read FIFO_STATUS register via tlul_register_bus to capture FIFO_STATUS_Txlvl reflecting TX FIFO occupancy.",
+      "test_007_intent_ai_register_fifo_status_basic.driver_sequence: Drive data into the uart receive FIFO by stimulating cio_rx_i input pin with valid data bits to increase FIFO_STATUS_Rxlvl.",
+      "test_007_intent_ai_register_fifo_status_basic.driver_sequence: Read FIFO_STATUS register again via tlul_register_bus to capture FIFO_STATUS_Rxlvl reflecting RX FIFO occupancy.",
+      "test_007_intent_ai_register_fifo_status_basic.driver_sequence: Verify reserved fields FIFO_STATUS_Reserved_15:8 and FIFO_STATUS_Reserved_31:24 remain zero or unchanged by reading FIFO_STATUS register fields.",
+      "test_007_intent_ai_register_fifo_status_basic.driver_sequence: Repeat FIFO operations and register reads as needed to confirm consistent FIFO_STATUS updates without errors.",
+      "test_007_intent_ai_register_fifo_status_basic.monitor_points: Observe FIFO_STATUS register reads through tlul_register_bus monitor starting after enabling FIFO operation in driver sequence.",
+      "test_007_intent_ai_register_fifo_status_basic.monitor_points: Monitor cio_rx_i input pin activity through external_pins interface from the start of receive FIFO stimulus to detect RX FIFO fill.",
+      "test_007_intent_ai_register_fifo_status_basic.monitor_points: Monitor tl_o response channel of tlul_register_bus interface continuously during register reads to capture FIFO_STATUS register values.",
+      "test_007_intent_ai_register_fifo_status_basic.scoreboard_checks: Check that FIFO_STATUS_Txlvl field (bits 7:0) matches the expected TX FIFO fill level after writes.",
+      "test_007_intent_ai_register_fifo_status_basic.scoreboard_checks: Check that FIFO_STATUS_Rxlvl field (bits 23:16) matches the expected RX FIFO fill level after receive FIFO stimulus.",
+      "test_007_intent_ai_register_fifo_status_basic.scoreboard_checks: Verify that reserved fields FIFO_STATUS_Reserved_15:8 and FIFO_STATUS_Reserved_31:24 read as zero or unchanged.",
+      "test_007_intent_ai_register_fifo_status_basic.scoreboard_checks: Confirm no unexpected error or invalid state is reported during FIFO_STATUS register accesses.",
+      "test_007_intent_ai_register_fifo_status_basic.scoreboard_checks: Ensure FIFO_STATUS updates consistently with FIFO operations reflecting correct FIFO occupancy.",
+      "test_007_intent_ai_register_fifo_status_basic.target_signals: cio_rx_i",
+      "test_007_intent_ai_register_fifo_status_basic.target_registers: FIFO_CTRL",
+      "test_007_intent_ai_register_fifo_status_basic.target_registers: WDATA",
+      "test_007_intent_ai_register_fifo_status_basic.target_registers: CTRL",
+      "test_008_intent_ai_register_timeout_ctrl_basic.driver_sequence: Apply stable clock on clk_i and deassert reset on rst_ni before starting the test.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.driver_sequence: Use the tlul_register_bus interface to write to the TIMEOUT_CTRL register at offset 0x30.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.driver_sequence: Write a value with Timeout_Ctrl_En (bit 31) set to 1 and Timeout_Ctrl_Val (bits 23:0) set to representative RX timeout values, ensuring Timeout_Ctrl_Reserved (bits 30:24) bits are not modified (remain at reset value 0).",
+      "test_008_intent_ai_register_timeout_ctrl_basic.driver_sequence: Read back the TIMEOUT_CTRL register via tlul_register_bus to verify that Timeout_Ctrl_En and Timeout_Ctrl_Val fields retain the written values and Timeout_Ctrl_Reserved bits remain unchanged.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.driver_sequence: Drive uart operation to trigger RX timeout behavior by stimulating RX activity and then idling to cause timeout according to Timeout_Ctrl_Val setting.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.driver_sequence: Monitor uart registers and outputs during RX timeout event to observe expected behavior.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.monitor_points: Observe TIMEOUT_CTRL register reads and writes through the tlul_register_bus monitor starting after the initial write to TIMEOUT_CTRL.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.monitor_points: Monitor uart RX timeout behavior via relevant uart status registers and interrupt outputs from the interrupts interface group starting after RX timeout is enabled.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.monitor_points: Watch for any error signals or alerts related to RX timeout through the interrupts and alerts interface groups from enabling Timeout_Ctrl_En until test completion.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.scoreboard_checks: Check that the TIMEOUT_CTRL register readback matches the written values for Timeout_Ctrl_En and Timeout_Ctrl_Val fields.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.scoreboard_checks: Verify that Timeout_Ctrl_Reserved bits remain at reset value after writes.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.scoreboard_checks: Confirm no unexpected errors or invalid states occur during TIMEOUT_CTRL register access and uart operation.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.scoreboard_checks: Validate that uart behavior matches expected RX timeout behavior when Timeout_Ctrl_En is enabled and Timeout_Ctrl_Val is set.",
+      "test_008_intent_ai_register_timeout_ctrl_basic.target_signals: clk_i",
+      "test_008_intent_ai_register_timeout_ctrl_basic.target_signals: rst_ni",
+      "test_008_intent_ai_register_timeout_ctrl_basic.target_signals: tl_i",
+      "test_008_intent_ai_register_timeout_ctrl_basic.target_signals: tl_o",
+      "test_008_intent_ai_register_timeout_ctrl_basic.target_signals: intr_rx_timeout_o",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: Apply reset and stable clock via clock_reset interface group.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: Use tlul_register_bus interface group to write to CTRL register at offset 0x10.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: Write initial known value to CTRL register with all writable fields cleared.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: Sequentially write each writable field of CTRL register with valid values:",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: - Set Ctrl_Tx (bit 0) to 0 and 1 to verify TX enable field.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: - Set Ctrl_Rx (bit 1) to 0 and 1 to verify RX enable field.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: - Set Ctrl_Nf (bit 2) to 0 and 1 to verify RX noise filter enable.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: - Skip reserved bit 3; do not write to it.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: - Set Ctrl_Slpbk (bit 4) to 0 and 1 to verify system loopback enable.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: - Set Ctrl_Llpbk (bit 5) to 0 and 1 to verify line loopback enable.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: - Set Ctrl_Parity_En (bit 6) to 0 and 1 to verify parity enable.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: - Set Ctrl_Parity_Odd (bit 7) to 0 and 1 to verify parity odd.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: - For Ctrl_Rxblvl (bits 9:8), write each enumerated value 0x0 (Break2), 0x1 (Break4), 0x2 (Break8), 0x3 (Break16) sequentially.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: - Skip reserved bits 15:10; do not write to them.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: - Set Ctrl_Nco (bits 31:16) with representative BAUD clock rate control values.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: After each write, read back CTRL register via tlul_register_bus and verify fields reflect written values correctly.",
+      "test_009_intent_ai_register_ctrl_basic.driver_sequence: Verify reserved bits 3 and 15:10 remain unchanged or zero as per reset mask.",
+      "test_009_intent_ai_register_ctrl_basic.monitor_points: Observe CTRL register read responses via tlul_register_bus monitor starting after each write step to verify correct field values.",
+      "test_009_intent_ai_register_ctrl_basic.monitor_points: Monitor tlul_register_bus response channel continuously during register accesses for error indications.",
+      "test_009_intent_ai_register_ctrl_basic.monitor_points: Monitor interrupt outputs via interrupts interface group from test start to detect unexpected error signals.",
+      "test_009_intent_ai_register_ctrl_basic.scoreboard_checks: Verify CTRL register readback matches each written value for all writable fields.",
+      "test_009_intent_ai_register_ctrl_basic.scoreboard_checks: Check reserved bits 3 and 15:10 remain unchanged or zero after writes.",
+      "test_009_intent_ai_register_ctrl_basic.scoreboard_checks: Confirm no error or invalid state is reported during CTRL register accesses.",
+      "test_009_intent_ai_register_ctrl_basic.scoreboard_checks: Ensure CTRL register behavior is stable and consistent with specification.",
+      "test_009_intent_ai_register_ctrl_basic.target_signals: clk_i",
+      "test_009_intent_ai_register_ctrl_basic.target_signals: rst_ni",
+      "test_009_intent_ai_register_ctrl_basic.target_signals: tl_i",
+      "test_009_intent_ai_register_ctrl_basic.target_signals: tl_o",
+      "test_010_intent_ai_register_ovrd_basic.driver_sequence: Apply reset and stable clock using clock_reset interface group.",
+      "test_010_intent_ai_register_ovrd_basic.driver_sequence: Initialize tlul_register_bus inputs to idle or default states before register accesses.",
+      "test_010_intent_ai_register_ovrd_basic.driver_sequence: Write 0 to Ovrd_Txen field in OVRD register via tlul_register_bus to disable TX pin override.",
+      "test_010_intent_ai_register_ovrd_basic.driver_sequence: Read back OVRD register via tlul_register_bus and verify Ovrd_Txen=0 and Ovrd_Txval=0, and reserved bits 31:2 remain 0.",
+      "test_010_intent_ai_register_ovrd_basic.driver_sequence: Write 1 to Ovrd_Txen field in OVRD register via tlul_register_bus to enable TX pin override control.",
+      "test_010_intent_ai_register_ovrd_basic.driver_sequence: Write 0 to Ovrd_Txval field in OVRD register via tlul_register_bus to set TX pin output low while override enabled.",
+      "test_010_intent_ai_register_ovrd_basic.driver_sequence: Read back OVRD register and verify Ovrd_Txen=1, Ovrd_Txval=0, and reserved bits 31:2 remain 0.",
+      "test_010_intent_ai_register_ovrd_basic.driver_sequence: Write 1 to Ovrd_Txval field in OVRD register via tlul_register_bus to set TX pin output high while override enabled.",
+      "test_010_intent_ai_register_ovrd_basic.driver_sequence: Read back OVRD register and verify Ovrd_Txen=1, Ovrd_Txval=1, and reserved bits 31:2 remain 0.",
+      "test_010_intent_ai_register_ovrd_basic.driver_sequence: Throughout, monitor for no unexpected errors or invalid states.",
+      "test_010_intent_ai_register_ovrd_basic.monitor_points: Observe OVRD register reads and writes through tlul_register_bus monitor starting after reset is released.",
+      "test_010_intent_ai_register_ovrd_basic.monitor_points: Monitor cio_tx_o and cio_tx_en_o signals through external_pins monitor continuously during override enable and value changes.",
+      "test_010_intent_ai_register_ovrd_basic.monitor_points: Watch for any error responses or error signals on tlul_register_bus monitor during register accesses.",
+      "test_010_intent_ai_register_ovrd_basic.monitor_points: Observe intr_tx_empty_o and intr_tx_done_o interrupts through interrupts monitor from first register write to end of test to detect unexpected errors.",
+      "test_010_intent_ai_register_ovrd_basic.scoreboard_checks: Check that Ovrd_Txen field in OVRD register holds the written enable/disable values correctly after each write.",
+      "test_010_intent_ai_register_ovrd_basic.scoreboard_checks: Check that Ovrd_Txval field in OVRD register holds the written TX pin output value correctly when Ovrd_Txen is enabled.",
+      "test_010_intent_ai_register_ovrd_basic.scoreboard_checks: Verify reserved bits 31:2 in OVRD register remain at reset default 0 and do not change on writes.",
+      "test_010_intent_ai_register_ovrd_basic.scoreboard_checks: Confirm no access-control or protocol errors occur during OVRD register accesses.",
+      "test_010_intent_ai_register_ovrd_basic.scoreboard_checks: Verify that the uart TX pin output (cio_tx_o and cio_tx_en_o) behavior corresponds to Ovrd_Txen and Ovrd_Txval settings.",
+      "test_010_intent_ai_register_ovrd_basic.target_signals: cio_tx_o",
+      "test_010_intent_ai_register_ovrd_basic.target_signals: cio_tx_en_o",
+      "test_011_intent_ai_register_rdata_basic.driver_sequence: Apply stable clock on clk_i and deassert reset on rst_ni before starting the test.",
+      "test_011_intent_ai_register_rdata_basic.driver_sequence: Use the tlul_register_bus interface to write to UART control registers (e.g., CTRL) to enable reception and configure UART mode so that RDATA register updates with received data.",
+      "test_011_intent_ai_register_rdata_basic.driver_sequence: Drive representative UART data on the cio_rx_i input pin to simulate reception of data bytes.",
+      "test_011_intent_ai_register_rdata_basic.driver_sequence: Perform read transactions on the tlul_register_bus interface to read the RDATA register at offset 0x18 repeatedly to observe the received data reflected in bits [7:0].",
+      "test_011_intent_ai_register_rdata_basic.monitor_points: Observe the RDATA register read responses on the tlul_register_bus monitor starting after the UART reception is enabled and data is driven on cio_rx_i, capturing values on each read response until the test completes.",
+      "test_011_intent_ai_register_rdata_basic.monitor_points: Monitor the cio_rx_i input pin activity continuously from the start of data driving to verify correct stimulus application.",
+      "test_011_intent_ai_register_rdata_basic.monitor_points: Monitor error-related interrupt outputs and status registers via the interrupts and tlul_register_bus monitors respectively from UART enablement until test completion to detect unexpected errors.",
+      "test_011_intent_ai_register_rdata_basic.scoreboard_checks: Check that bits [7:0] of the RDATA register read from offset 0x18 match the driven UART receive data correctly according to UART specification.",
+      "test_011_intent_ai_register_rdata_basic.scoreboard_checks: Verify that bits [31:8] of the RDATA register read return zero, confirming reserved bits remain cleared.",
+      "test_011_intent_ai_register_rdata_basic.scoreboard_checks: Ensure no unexpected error or invalid state is reported during RDATA register accesses, monitoring error-related interrupts and status registers.",
+      "test_011_intent_ai_register_rdata_basic.target_signals: clk_i",
+      "test_011_intent_ai_register_rdata_basic.target_signals: rst_ni",
+      "test_011_intent_ai_register_rdata_basic.target_signals: cio_rx_i",
+      "test_011_intent_ai_register_rdata_basic.target_signals: tl_i",
+      "test_011_intent_ai_register_rdata_basic.target_signals: tl_o",
+      "test_011_intent_ai_register_rdata_basic.target_signals: intr_rx_overflow_o",
+      "test_011_intent_ai_register_rdata_basic.target_signals: intr_rx_frame_err_o",
+      "test_011_intent_ai_register_rdata_basic.target_signals: intr_rx_break_err_o",
+      "test_011_intent_ai_register_rdata_basic.target_signals: intr_rx_timeout_o",
+      "test_011_intent_ai_register_rdata_basic.target_signals: intr_rx_parity_err_o",
+      "test_011_intent_ai_register_rdata_basic.target_registers: CTRL",
+      "test_011_intent_ai_register_rdata_basic.target_registers: STATUS",
+      "test_012_intent_ai_register_val_basic.driver_sequence: Apply reset and stable clock via clock_reset interface group.",
+      "test_012_intent_ai_register_val_basic.driver_sequence: Configure UART registers via tlul_register_bus interface group to enable RX oversampling mode required for VAL register updates.",
+      "test_012_intent_ai_register_val_basic.driver_sequence: Drive a known bit pattern on cio_rx_i input pin through external_pins interface group to produce predictable oversampled RX bits.",
+      "test_012_intent_ai_register_val_basic.driver_sequence: Wait for the DUT to process the RX input and update the VAL register accordingly.",
+      "test_012_intent_ai_register_val_basic.driver_sequence: Read the VAL register at offset 0x2c via tlul_register_bus interface group to capture the last 16 oversampled RX bits.",
+      "test_012_intent_ai_register_val_basic.monitor_points: Observe VAL register read responses through tlul_register_bus monitor starting after the read command in the driver sequence.",
+      "test_012_intent_ai_register_val_basic.monitor_points: Monitor cio_rx_i input activity through external_pins monitor from the start of driving the known bit pattern until VAL register read completes.",
+      "test_012_intent_ai_register_val_basic.scoreboard_checks: Check that bits 15:0 (Val_Rx field) of the VAL register reflect the last 16 oversampled RX bits with bit 0 as the most recent.",
+      "test_012_intent_ai_register_val_basic.scoreboard_checks: Verify bits 31:16 (Val_Reserved field) of the VAL register remain at reset value 0 and are not modified.",
+      "test_012_intent_ai_register_val_basic.scoreboard_checks: Ensure no error or invalid state is observed during VAL register reads.",
+      "test_012_intent_ai_register_val_basic.target_signals: cio_rx_i"
+    ],
+    "attempted": true,
+    "error": null,
+    "model_used": "gpt-4.1-mini",
+    "provider": "openai",
+    "rejected_claims": [],
+    "task_calls": [
+      {
+        "accepted": 12,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 10529,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_001_intent_ai_interrupt_rx_break_err_basic",
+        "usage": {
+          "input_tokens": 4158,
+          "output_tokens": 366,
+          "total_tokens": 4524
+        }
+      },
+      {
+        "accepted": 13,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 10732,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_002_intent_ai_interrupt_rx_timeout_basic",
+        "usage": {
+          "input_tokens": 4182,
+          "output_tokens": 390,
+          "total_tokens": 4572
+        }
+      },
+      {
+        "accepted": 10,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 10591,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_003_intent_ai_interrupt_rx_frame_err_basic",
+        "usage": {
+          "input_tokens": 4169,
+          "output_tokens": 326,
+          "total_tokens": 4495
+        }
+      },
+      {
+        "accepted": 11,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 10547,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_004_intent_ai_interrupt_rx_overflow_basic",
+        "usage": {
+          "input_tokens": 4145,
+          "output_tokens": 328,
+          "total_tokens": 4473
+        }
+      },
+      {
+        "accepted": 10,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 10654,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_005_intent_ai_interrupt_rx_parity_err_basic",
+        "usage": {
+          "input_tokens": 4192,
+          "output_tokens": 301,
+          "total_tokens": 4493
+        }
+      },
+      {
+        "accepted": 17,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 11356,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_006_intent_ai_register_fifo_ctrl_basic",
+        "usage": {
+          "input_tokens": 6028,
+          "output_tokens": 601,
+          "total_tokens": 6629
+        }
+      },
+      {
+        "accepted": 16,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 11294,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_007_intent_ai_register_fifo_status_basic",
+        "usage": {
+          "input_tokens": 4477,
+          "output_tokens": 460,
+          "total_tokens": 4937
+        }
+      },
+      {
+        "accepted": 13,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 11091,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_008_intent_ai_register_timeout_ctrl_basic",
+        "usage": {
+          "input_tokens": 4404,
+          "output_tokens": 458,
+          "total_tokens": 4862
+        }
+      },
+      {
+        "accepted": 24,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 11281,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_009_intent_ai_register_ctrl_basic",
+        "usage": {
+          "input_tokens": 5027,
+          "output_tokens": 586,
+          "total_tokens": 5613
+        }
+      },
+      {
+        "accepted": 19,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 10903,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_010_intent_ai_register_ovrd_basic",
+        "usage": {
+          "input_tokens": 4427,
+          "output_tokens": 577,
+          "total_tokens": 5004
+        }
+      },
+      {
+        "accepted": 10,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 10469,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_011_intent_ai_register_rdata_basic",
+        "usage": {
+          "input_tokens": 4211,
+          "output_tokens": 425,
+          "total_tokens": 4636
+        }
+      },
+      {
+        "accepted": 10,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 10536,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_012_intent_ai_register_val_basic",
+        "usage": {
+          "input_tokens": 4249,
+          "output_tokens": 300,
+          "total_tokens": 4549
+        }
+      }
+    ]
+  },
+  "generation_mode": "deterministic_plan_openai_enriched",
+  "include_dirs": [
+    "data/opentitan/hw/ip/prim/rtl",
+    "data/opentitan/hw/ip/uart/rtl"
+  ],
+  "inout_ports": [],
+  "interface_groups": [
+    {
+      "driver_strategy": "Generate stable clock and apply reset before each test.",
+      "kind": "clock_reset",
+      "monitor_strategy": "Check outputs settle after reset.",
+      "name": "clock_reset",
+      "ports": [
+        "clk_i",
+        "rst_ni"
+      ],
+      "purpose": "Drive clock and reset sequencing."
+    },
+    {
+      "driver_strategy": "Use a TL-UL register driver or a compile-safe stub until a bus functional model is available.",
+      "kind": "register_bus",
+      "monitor_strategy": "Observe response channel and register-visible status effects.",
+      "name": "tlul_register_bus",
+      "ports": [
+        "tl_i",
+        "tl_o"
+      ],
+      "purpose": "Access memory-mapped configuration and status registers."
+    },
+    {
+      "driver_strategy": null,
+      "kind": "alert",
+      "monitor_strategy": null,
+      "name": "alerts",
+      "ports": [
+        "alert_rx_i",
+        "alert_tx_o"
+      ],
+      "purpose": "Observe alert handshakes and alert outputs."
+    },
+    {
+      "driver_strategy": null,
+      "kind": "access_control",
+      "monitor_strategy": null,
+      "name": "racl",
+      "ports": [
+        "racl_policies_i",
+        "racl_error_o"
+      ],
+      "purpose": "Drive or tie off RACL policy inputs and observe access-control errors."
+    },
+    {
+      "driver_strategy": null,
+      "kind": "interrupt",
+      "monitor_strategy": null,
+      "name": "interrupts",
+      "ports": [
+        "intr_tx_watermark_o",
+        "intr_tx_empty_o",
+        "intr_rx_watermark_o",
+        "intr_tx_done_o",
+        "intr_rx_overflow_o",
+        "intr_rx_frame_err_o",
+        "intr_rx_break_err_o",
+        "intr_rx_timeout_o",
+        "intr_rx_parity_err_o"
+      ],
+      "purpose": "Observe interrupt outputs for each enabled event."
+    },
+    {
+      "driver_strategy": null,
+      "kind": "protocol_pins",
+      "monitor_strategy": null,
+      "name": "external_pins",
+      "ports": [
+        "cio_rx_i",
+        "cio_tx_o",
+        "cio_tx_en_o"
+      ],
+      "purpose": "Drive and monitor external protocol pins."
+    },
+    {
+      "driver_strategy": null,
+      "kind": "trigger",
+      "monitor_strategy": null,
+      "name": "lsio_trigger",
+      "ports": [
+        "lsio_trigger_o"
+      ],
+      "purpose": "Observe low-speed IO trigger output."
+    }
+  ],
+  "interrupt_outputs": [
+    "intr_tx_watermark_o",
+    "intr_tx_empty_o",
+    "intr_rx_watermark_o",
+    "intr_tx_done_o",
+    "intr_rx_overflow_o",
+    "intr_rx_frame_err_o",
+    "intr_rx_break_err_o",
+    "intr_rx_timeout_o",
+    "intr_rx_parity_err_o"
+  ],
+  "ip_name": "uart",
+  "ip_rtl_files": [
+    "data/opentitan/hw/ip/uart/rtl/uart_reg_pkg.sv",
+    "data/opentitan/hw/ip/uart/rtl/uart.sv",
+    "data/opentitan/hw/ip/uart/rtl/uart_core.sv",
+    "data/opentitan/hw/ip/uart/rtl/uart_reg_top.sv",
+    "data/opentitan/hw/ip/uart/rtl/uart_rx.sv",
+    "data/opentitan/hw/ip/uart/rtl/uart_tx.sv"
+  ],
+  "observed_output_ports": [
+    {
+      "active_low": null,
+      "data_type": "tlul_pkg::tl_d2h_t",
+      "direction": "output",
+      "name": "tl_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": "prim_alert_pkg::alert_tx_t [NumAlerts-1:0]",
+      "direction": "output",
+      "name": "alert_tx_o",
+      "role": "output",
+      "width": "[NumAlerts-1:0]"
+    },
+    {
+      "active_low": null,
+      "data_type": "top_racl_pkg::racl_error_log_t",
+      "direction": "output",
+      "name": "racl_error_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "lsio_trigger_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "cio_tx_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "cio_tx_en_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "intr_tx_watermark_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "intr_tx_empty_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "intr_rx_watermark_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "intr_tx_done_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "intr_rx_overflow_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "intr_rx_frame_err_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "intr_rx_break_err_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "intr_rx_timeout_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "intr_rx_parity_err_o",
+      "role": "output",
+      "width": "1"
+    }
+  ],
+  "package_imports": [
+    "prim_alert_pkg",
+    "prim_mubi_pkg",
+    "prim_subreg_pkg",
+    "tlul_pkg",
+    "top_pkg",
+    "top_racl_pkg",
+    "uart_reg_pkg"
+  ],
+  "package_sources": {
+    "prim_alert_pkg": "data/opentitan/hw/ip/prim/rtl/prim_alert_pkg.sv",
+    "prim_mubi_pkg": "data/opentitan/hw/ip/prim/rtl/prim_mubi_pkg.sv",
+    "tlul_pkg": "data/opentitan/hw/ip/tlul/rtl/tlul_pkg.sv",
+    "top_pkg": "data/opentitan/hw/top_earlgrey/rtl/top_pkg.sv",
+    "top_racl_pkg": "data/opentitan/hw/top_earlgrey/rtl/autogen/top_racl_pkg.sv",
+    "uart_reg_pkg": "data/opentitan/hw/ip/uart/rtl/uart_reg_pkg.sv"
+  },
+  "port_type_definitions": {
+    "prim_alert_pkg::alert_rx_t": "typedef struct packed { logic ping_p; logic ping_n; logic ack_p; logic ack_n; } alert_rx_t;",
+    "prim_alert_pkg::alert_tx_t": "typedef struct packed { logic alert_p; logic alert_n; } alert_tx_t;",
+    "prim_mubi_pkg::mubi4_t": "typedef enum logic [MuBi4Width-1:0] { MuBi4True = 4'h6, MuBi4False = 4'h9 } mubi4_t;  // params: MuBi4Width=4",
+    "tlul_pkg::tl_a_op_e": "typedef enum logic [2:0] { PutFullData = 3'h 0, PutPartialData = 3'h 1, Get = 3'h 4 } tl_a_op_e;",
+    "tlul_pkg::tl_a_user_t": "typedef struct packed { logic [RsvdWidth-1:0] rsvd; prim_mubi_pkg::mubi4_t instr_type; logic [H2DCmdIntgWidth-1:0] cmd_intg; logic [DataIntgWidth-1:0] data_intg; } tl_a_user_t;  // params: RsvdWidth=top_pkg::TL_AUW - prim_mubi_pkg::MuBi4Width - H2DCmdIntgWidth - DataIntgWidth, H2DCmdIntgWidth=7, DataIntgWidth=7",
+    "tlul_pkg::tl_d2h_t": "typedef struct packed { logic d_valid; tl_d_op_e d_opcode; logic [2:0] d_param; logic [top_pkg::TL_SZW-1:0] d_size; logic [top_pkg::TL_AIW-1:0] d_source; logic [top_pkg::TL_DIW-1:0] d_sink; logic [top_pkg::TL_DW-1:0] d_data; tl_d_user_t d_user; logic d_error; logic a_ready; } tl_d2h_t;  // params: top_pkg::TL_SZW=$clog2($clog2(TL_DBW)+1), top_pkg::TL_AIW=8, top_pkg::TL_DIW=1, top_pkg::TL_DW=32",
+    "tlul_pkg::tl_d_op_e": "typedef enum logic [2:0] { AccessAck = 3'h 0, AccessAckData = 3'h 1 } tl_d_op_e;",
+    "tlul_pkg::tl_d_user_t": "typedef struct packed { logic [D2HRspIntgWidth-1:0] rsp_intg; logic [DataIntgWidth-1:0] data_intg; } tl_d_user_t;  // params: D2HRspIntgWidth=7, DataIntgWidth=7",
+    "tlul_pkg::tl_h2d_t": "typedef struct packed { logic a_valid; tl_a_op_e a_opcode; logic [2:0] a_param; logic [top_pkg::TL_SZW-1:0] a_size; logic [top_pkg::TL_AIW-1:0] a_source; logic [top_pkg::TL_AW-1:0] a_address; logic [top_pkg::TL_DBW-1:0] a_mask; logic [top_pkg::TL_DW-1:0] a_data; tl_a_user_t a_user; logic d_ready; } tl_h2d_t;  // params: top_pkg::TL_SZW=$clog2($clog2(TL_DBW)+1), top_pkg::TL_AIW=8, top_pkg::TL_AW=32, top_pkg::TL_DBW=(TL_DW>>3), top_pkg::TL_DW=32",
+    "top_racl_pkg::ctn_uid_t": "typedef logic [NrCtnUidBits-1:0] ctn_uid_t;  // params: NrCtnUidBits=1",
+    "top_racl_pkg::racl_error_log_t": "typedef struct packed { logic valid; logic overflow; racl_role_t racl_role; ctn_uid_t ctn_uid; logic read_access; logic [top_pkg::TL_AW-1:0] request_address; } racl_error_log_t;  // params: top_pkg::TL_AW=32",
+    "top_racl_pkg::racl_policy_t": "typedef struct packed { racl_role_vec_t write_perm; racl_role_vec_t read_perm; } racl_policy_t;",
+    "top_racl_pkg::racl_policy_vec_t": "typedef racl_policy_t [NrRaclPolicies-1:0] racl_policy_vec_t;  // params: NrRaclPolicies=1",
+    "top_racl_pkg::racl_role_t": "typedef logic [NrRaclBits-1:0] racl_role_t;  // params: NrRaclBits=1",
+    "top_racl_pkg::racl_role_vec_t": "typedef logic [(2**NrRaclBits)-1:0] racl_role_vec_t;  // params: NrRaclBits=1"
+  },
+  "register_names": [
+    "CTRL",
+    "STATUS",
+    "RDATA",
+    "WDATA",
+    "FIFO_CTRL",
+    "FIFO_STATUS",
+    "OVRD",
+    "VAL",
+    "TIMEOUT_CTRL"
+  ],
+  "reset_ports": [
+    {
+      "active_low": true,
+      "data_type": null,
+      "direction": "input",
+      "name": "rst_ni",
+      "role": "reset",
+      "width": "1"
+    }
+  ],
+  "source_artifacts_used": [
+    "outputs/runs/uart_20261217_103348/file_index.json",
+    "outputs/runs/uart_20261217_103348/rtl_summary.json",
+    "outputs/runs/uart_20261217_103348/enriched_from_kg.json",
+    "outputs/runs/uart_20261217_103348/test_intent.json",
+    "outputs/runs/uart_20261217_103348/ai_testplan.json",
+    "outputs/runs/uart_20261217_103348/spec_summary_enriched.json"
+  ],
+  "tb_architecture": [
+    "tb_pkg.sv defines shared constants, simple transaction structs, and utility tasks.",
+    "driver.sv drives clock/reset, register-bus transactions, and external protocol pins according to interface_groups.",
+    "monitor.sv observes DUT outputs, interrupts, and protocol pins.",
+    "scoreboard.sv checks expected interrupt/status/protocol effects for each test task.",
+    "test_cases.sv implements one task per test_tasks entry using deterministic task names.",
+    "tb_top.sv instantiates the DUT, connects all ports, starts clock/reset, and runs selected tests."
+  ],
+  "test_tasks": [
+    {
+      "coverage_goals": [
+        "Cover the rx_break_err interrupt event triggered by a break condition on the receive line.",
+        "Cover assertion and deassertion behavior of intr_rx_break_err_o output signal."
+      ],
+      "description": "Exercise uart interrupt behavior for rx_break_err derived from local source evidence.",
+      "driver_sequence": [
+        "Apply stable clock on clk_i and deassert reset on rst_ni before starting the test.",
+        "Use the tlul_register_bus interface to write to the CTRL register to enable the rx_break_err interrupt bit as per UART configuration.",
+        "Drive a break condition on the cio_rx_i input pin to trigger the rx_break_err interrupt event.",
+        "Continue driving cio_rx_i to maintain the break condition as needed to observe interrupt assertion.",
+        "Do not drive intr_rx_break_err_o as it is an output from the DUT; monitor it instead.",
+        "After observing the interrupt assertion, clear the interrupt by writing to the appropriate register via tlul_register_bus or by resetting the DUT."
+      ],
+      "expected_checks": [
+        "Verify that the intr_rx_break_err_o interrupt signal is asserted immediately upon detection of the break condition on the receive line.",
+        "Verify that intr_rx_break_err_o remains asserted until the interrupt is cleared by software or hardware reset.",
+        "Verify no unexpected errors or invalid states occur during the rx_break_err interrupt event."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "rx_break_err",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Rx_Break_Err",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Uart) -[HAS_INTERRUPT]-> (Rx_Break_Err)\n\nNodes:\n  Rx_Break_Err (Interrupt): type=Event\n      ports: intr_rx_break_err_o (output, logic)\n      \"raised if break condition has been detected on receive.\"\n  Uart (Module)",
+        "graph": "interfaces",
+        "node_count": 2
+      },
+      "monitor_points": [
+        "Observe intr_rx_break_err_o output signal through the interrupts interface group's monitor starting after the break condition is driven on cio_rx_i, capturing changes on the signal until it is cleared or test timeout.",
+        "Monitor the CTRL register via the tlul_register_bus interface group's monitor from the write enabling the rx_break_err interrupt until test completion to verify configuration.",
+        "Monitor cio_rx_i input pin activity through the external_pins interface group's monitor continuously during the break condition stimulus."
+      ],
+      "preconditions": [
+        "UART is powered on and reset is deasserted.",
+        "UART is configured to enable rx_break_err interrupt generation."
+      ],
+      "priority": "P0",
+      "scoreboard_checks": [
+        "Check that intr_rx_break_err_o is asserted immediately upon detection of the break condition on cio_rx_i.",
+        "Verify that intr_rx_break_err_o remains asserted until cleared by software via register write or by hardware reset.",
+        "Confirm no other unexpected interrupt signals or error states are asserted during the rx_break_err event."
+      ],
+      "source_intent": "intent_ai_interrupt_rx_break_err_basic",
+      "stimulus_steps": [
+        "Configure uart CTRL register to enable rx_break_err interrupt.",
+        "Drive a break condition on the uart receive line (cio_rx_i) to trigger rx_break_err.",
+        "Observe uart interrupt output signals for rx_break_err indication."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "CTRL"
+      ],
+      "target_signals": [
+        "intr_rx_break_err_o",
+        "cio_rx_i"
+      ],
+      "task_name": "test_001_intent_ai_interrupt_rx_break_err_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover the rx_timeout interrupt generation path as derived from source evidence.",
+        "Verify interrupt signal assertion and status register update for rx_timeout."
+      ],
+      "description": "Exercise uart interrupt behavior for rx_timeout derived from local source evidence.",
+      "driver_sequence": [
+        "Generate stable clock on clk_i and apply reset on rst_ni before starting the test.",
+        "Use the tlul_register_bus interface to write to TIMEOUT_CTRL register to configure the rx timeout parameters as required.",
+        "Use the tlul_register_bus interface to write to interrupt enable register (part of CTRL or related register) to enable the rx_timeout interrupt.",
+        "Drive cio_rx_i input to send data to fill the RX FIFO.",
+        "Stop reading from RX FIFO to allow characters to remain in the FIFO.",
+        "Wait for a duration exceeding the configured rx timeout period without any read operations on RX FIFO.",
+        "Continue monitoring until the rx_timeout interrupt is asserted and status register reflects the event."
+      ],
+      "expected_checks": [
+        "UART intr_rx_timeout_o output signal is asserted upon rx timeout condition.",
+        "UART status register reflects the rx_timeout event.",
+        "No unexpected errors or invalid states occur during the rx_timeout event."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "rx_timeout",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Rx_Timeout",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Uart) -[HAS_INTERRUPT]-> (Rx_Timeout)\n\nNodes:\n  Rx_Timeout (Interrupt): type=Event\n      ports: intr_rx_timeout_o (output, logic)\n      \"raised if RX FIFO has characters remaining in the FIFO without being retrieved for the programmed time period.\"\n  Uart (Module)",
+        "graph": "interfaces",
+        "node_count": 2
+      },
+      "monitor_points": [
+        "Observe intr_rx_timeout_o output through the interrupts group monitor from the assertion of rx_timeout interrupt until it is cleared or test ends.",
+        "Monitor STATUS register via tlul_register_bus response channel after configuration writes and during rx_timeout event to capture status changes.",
+        "Monitor intr_rx_overflow_o, intr_rx_frame_err_o, intr_rx_break_err_o, intr_rx_parity_err_o outputs through interrupts group continuously to detect unexpected errors during the test."
+      ],
+      "preconditions": [
+        "UART is powered and reset to a known good state.",
+        "UART interrupt for rx_timeout is enabled in the interrupt enable register.",
+        "UART is configured in a mode that allows rx_timeout interrupt generation (e.g., appropriate TIMEOUT_CTRL register settings).",
+        "RX FIFO contains characters that have not been retrieved."
+      ],
+      "priority": "P0",
+      "scoreboard_checks": [
+        "Check that intr_rx_timeout_o output signal is asserted indicating the rx_timeout interrupt.",
+        "Read STATUS register via tlul_register_bus and verify it reflects the rx_timeout event.",
+        "Verify no unexpected error interrupts (such as intr_rx_overflow_o, intr_rx_frame_err_o, intr_rx_break_err_o, intr_rx_parity_err_o) are asserted during the rx_timeout event."
+      ],
+      "source_intent": "intent_ai_interrupt_rx_timeout_basic",
+      "stimulus_steps": [
+        "Configure UART registers to enable rx_timeout interrupt and set timeout parameters.",
+        "Drive UART receive line with data to fill RX FIFO.",
+        "Stop retrieving characters from RX FIFO and maintain no read operations for a duration exceeding the configured rx timeout period.",
+        "Observe UART interrupt signals and status registers for rx_timeout indication."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "STATUS",
+        "TIMEOUT_CTRL",
+        "CTRL"
+      ],
+      "target_signals": [
+        "intr_rx_timeout_o",
+        "cio_rx_i"
+      ],
+      "task_name": "test_002_intent_ai_interrupt_rx_timeout_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover the rx_frame_err interrupt event as defined by the UART module.",
+        "Cover assertion of intr_rx_frame_err_o output signal on framing error detection."
+      ],
+      "description": "Exercise uart interrupt behavior for rx_frame_err derived from local source evidence.",
+      "driver_sequence": [
+        "Apply reset and stable clock via clock_reset interface group.",
+        "Use tlul_register_bus interface group to write to CTRL and interrupt enable registers to enable rx_frame_err interrupt generation as per UART configuration.",
+        "Drive cio_rx_i input with a UART frame that lacks a stop bit to cause a framing error, using external_pins interface group.",
+        "Continue driving the erroneous frame until the DUT detects the framing error and asserts the interrupt."
+      ],
+      "expected_checks": [
+        "Verify that the intr_rx_frame_err_o output signal is asserted upon reception of the framing error.",
+        "Verify that the UART status register reflects the framing error condition.",
+        "Verify that no unexpected errors or invalid states occur during the rx_frame_err event."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "rx_frame_err",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Rx_Frame_Err",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Uart) -[HAS_INTERRUPT]-> (Rx_Frame_Err)\n\nNodes:\n  Rx_Frame_Err (Interrupt): type=Event\n      ports: intr_rx_frame_err_o (output, logic)\n      \"raised if a framing error has been detected on receive.\"\n  Uart (Module)",
+        "graph": "interfaces",
+        "node_count": 2
+      },
+      "monitor_points": [
+        "Observe intr_rx_frame_err_o interrupt output through interrupts interface group from the first assertion of the interrupt signal until it is cleared or test ends.",
+        "Monitor STATUS register reads and changes via tlul_register_bus interface group after enabling interrupts and during error injection until error is reported.",
+        "Monitor cio_rx_i input and cio_tx_o, cio_tx_en_o outputs via external_pins interface group continuously during frame error injection to detect protocol behavior."
+      ],
+      "preconditions": [
+        "UART is powered on and reset is deasserted.",
+        "UART is configured in a mode that enables detection and interrupt generation for rx_frame_err.",
+        "Interrupts for rx_frame_err are enabled in the UART interrupt enable register."
+      ],
+      "priority": "P0",
+      "scoreboard_checks": [
+        "Check that intr_rx_frame_err_o output signal is asserted on the interrupt interface group upon detection of the framing error.",
+        "Read STATUS register via tlul_register_bus interface group and verify it reflects the framing error condition.",
+        "Verify no other interrupt outputs or error signals are asserted unexpectedly during the rx_frame_err event."
+      ],
+      "source_intent": "intent_ai_interrupt_rx_frame_err_basic",
+      "stimulus_steps": [
+        "Configure UART control registers to enable rx_frame_err interrupt generation.",
+        "Drive UART receiver input with a frame that will cause a framing error (e.g., missing stop bit).",
+        "Observe the UART interrupt output signal intr_rx_frame_err_o for assertion."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "STATUS",
+        "CTRL"
+      ],
+      "target_signals": [
+        "intr_rx_frame_err_o",
+        "cio_rx_i",
+        "cio_tx_o",
+        "cio_tx_en_o"
+      ],
+      "task_name": "test_003_intent_ai_interrupt_rx_frame_err_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived interrupt rx_overflow.",
+        "Interrupt extracted from documentation/spec metadata."
+      ],
+      "description": "Exercise uart interrupt behavior for rx_overflow derived from local source evidence.",
+      "driver_sequence": [
+        "Apply reset using rst_ni input and stable clock clk_i before starting the test.",
+        "Use the tlul_register_bus interface to write to FIFO_CTRL and interrupt enable bits in CTRL register to enable RX overflow interrupt.",
+        "Drive cio_rx_i input with a continuous stream of data bytes exceeding the RX FIFO capacity to cause overflow.",
+        "Maintain other inputs stable as needed to keep UART in normal operating mode."
+      ],
+      "expected_checks": [
+        "Verify that the intr_rx_overflow_o interrupt signal is asserted immediately when the RX FIFO overflows.",
+        "Verify that no unexpected errors or invalid states occur during the overflow condition.",
+        "Verify that the UART status register reflects the RX overflow condition appropriately."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "rx_overflow",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Rx_Overflow",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Uart) -[HAS_INTERRUPT]-> (Rx_Overflow)\n\nNodes:\n  Rx_Overflow (Interrupt): type=Event\n      ports: intr_rx_overflow_o (output, logic)\n      \"raised if the receive FIFO has overflowed.\"\n  Uart (Module)",
+        "graph": "interfaces",
+        "node_count": 2
+      },
+      "monitor_points": [
+        "Observe intr_rx_overflow_o interrupt output through the interrupts interface group monitor from the first RX FIFO overflow event until the interrupt is cleared or test ends.",
+        "Monitor STATUS register via tlul_register_bus interface group after enabling RX overflow interrupt until overflow condition is detected and cleared.",
+        "Continuously watch other interrupt outputs in the interrupts interface group to detect any unexpected error signals during the overflow condition."
+      ],
+      "preconditions": [
+        "UART is reset and in a known idle state.",
+        "UART RX FIFO is configured with a limited depth to allow overflow.",
+        "RX overflow interrupt is enabled in the UART interrupt enable register."
+      ],
+      "priority": "P0",
+      "scoreboard_checks": [
+        "Check that intr_rx_overflow_o output from the interrupts interface group is asserted immediately when RX FIFO overflows.",
+        "Verify via tlul_register_bus reads that the STATUS register reflects the RX overflow condition appropriately.",
+        "Confirm no unexpected error interrupts (such as intr_rx_frame_err_o, intr_rx_parity_err_o) are asserted during overflow.",
+        "Ensure no invalid states occur by monitoring STATUS register and interrupt outputs continuously during overflow."
+      ],
+      "source_intent": "intent_ai_interrupt_rx_overflow_basic",
+      "stimulus_steps": [
+        "Configure UART into a mode that enables RX overflow interrupt generation.",
+        "Drive UART RX input with a continuous stream of data bytes exceeding the RX FIFO capacity to cause overflow.",
+        "Monitor the UART interrupt output signal intr_rx_overflow_o for assertion indicating RX FIFO overflow."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "STATUS",
+        "CTRL",
+        "FIFO_CTRL"
+      ],
+      "target_signals": [
+        "intr_rx_overflow_o",
+        "cio_rx_i"
+      ],
+      "task_name": "test_004_intent_ai_interrupt_rx_overflow_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover the uart rx_parity_err interrupt event as defined by the intr_rx_parity_err_o output signal.",
+        "Verify interrupt generation aligns with parity error detection in the receiver."
+      ],
+      "description": "Exercise uart interrupt behavior for rx_parity_err derived from local source evidence.",
+      "driver_sequence": [
+        "Apply reset and stable clock via clock_reset interface group.",
+        "Use tlul_register_bus interface group to write to CTRL register to enable parity checking and enable rx_parity_err interrupt bit.",
+        "Drive a data frame with incorrect parity bit on cio_rx_i input pin to induce parity error.",
+        "Continue driving clock and monitor outputs."
+      ],
+      "expected_checks": [
+        "The uart intr_rx_parity_err_o output signal asserts immediately upon receiving a frame with a parity error.",
+        "No other interrupt outputs assert concurrently with intr_rx_parity_err_o during this event.",
+        "The uart interrupt status register bit corresponding to rx_parity_err is set when intr_rx_parity_err_o asserts."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "rx_parity_err",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Rx_Parity_Err",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Uart) -[HAS_INTERRUPT]-> (Rx_Parity_Err)\n\nNodes:\n  Rx_Parity_Err (Interrupt): type=Event\n      ports: intr_rx_parity_err_o (output, logic)\n      \"raised if the receiver has detected a parity error.\"\n  Uart (Module)",
+        "graph": "interfaces",
+        "node_count": 2
+      },
+      "monitor_points": [
+        "Observe intr_rx_parity_err_o output signal through interrupts interface group from the first parity error frame reception, capturing on signal assertion until cleared or test end.",
+        "Monitor other interrupt outputs through interrupts interface group continuously to verify no concurrent assertions with intr_rx_parity_err_o.",
+        "Monitor STATUS register read responses via tlul_register_bus interface group after parity error interrupt assertion to capture rx_parity_err status bit."
+      ],
+      "preconditions": [
+        "UART is powered and reset is deasserted.",
+        "UART parity checking is enabled in the CTRL register.",
+        "UART is configured to generate interrupts on rx_parity_err."
+      ],
+      "priority": "P0",
+      "scoreboard_checks": [
+        "Check that intr_rx_parity_err_o asserts immediately upon receiving a frame with parity error via interrupts interface group.",
+        "Verify no other interrupt outputs assert concurrently with intr_rx_parity_err_o during this event.",
+        "Read STATUS register via tlul_register_bus interface group and check that the bit corresponding to rx_parity_err is set when intr_rx_parity_err_o asserts."
+      ],
+      "source_intent": "intent_ai_interrupt_rx_parity_err_basic",
+      "stimulus_steps": [
+        "Configure uart CTRL register to enable parity checking and rx_parity_err interrupt.",
+        "Drive a data frame with an incorrect parity bit into the uart rx input to induce a parity error.",
+        "Observe uart intr_rx_parity_err_o output signal for assertion indicating parity error detection."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "CTRL",
+        "STATUS"
+      ],
+      "target_signals": [
+        "intr_rx_parity_err_o",
+        "cio_rx_i"
+      ],
+      "task_name": "test_005_intent_ai_interrupt_rx_parity_err_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover all enumerated values of FIFO_CTRL.Rxilvl field: 0x0 to 0x6 representing 1 to 62 characters.",
+        "Cover all enumerated values of FIFO_CTRL.Txilvl field: 0x0 to 0x4 representing 1 to 16 characters.",
+        "Cover write and readback of FIFO_CTRL Rxrst and Txrst bits.",
+        "Cover INTR_STATE Rx_Watermark and Tx_Watermark interrupt behavior dependent on FIFO_CTRL settings."
+      ],
+      "description": "Exercise uart register behavior for FIFO_CTRL derived from local source evidence.",
+      "driver_sequence": [
+        "Apply reset and stable clock via clock_reset interface group.",
+        "Use tlul_register_bus interface group to write FIFO_CTRL register Rxilvl field with each valid value: 1, 2, 4, 8, 16, 32, 62 characters.",
+        "Write FIFO_CTRL Txilvl field with each valid value: 1, 2, 4, 8, 16 characters.",
+        "Write 1 to FIFO_CTRL Rxrst bit to reset RX FIFO, then read back FIFO_CTRL to verify Rxrst bit reads 0.",
+        "Write 1 to FIFO_CTRL Txrst bit to reset TX FIFO, then read back FIFO_CTRL to verify Txrst bit reads 0.",
+        "Drive cio_rx_i input to cause RX FIFO depth to cross each Rxilvl setting, monitoring for intr_rx_watermark_o interrupt assertion.",
+        "Drive cio_tx_o and cio_tx_en_o outputs and related stimulus to cause TX FIFO depth to cross each Txilvl setting, monitoring for intr_tx_watermark_o interrupt assertion."
+      ],
+      "expected_checks": [
+        "FIFO_CTRL register accepts and reflects written Rxilvl and Txilvl values correctly on read.",
+        "Writing 1 to Rxrst and Txrst bits resets respective FIFOs and reads return 0 for these bits.",
+        "INTR_STATE.Rx_Watermark interrupt is raised when RX FIFO depth is greater than or equal to the Rxilvl setting.",
+        "INTR_STATE.Tx_Watermark interrupt is raised when TX FIFO depth is less than the Txilvl setting.",
+        "No unexpected error or invalid state occurs during FIFO_CTRL register operations."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "FIFO_CTRL",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Fifo_Ctrl",
+        "edge_count": 28,
+        "facts": "Relationships:\n  (Fifo_Ctrl) -[HAS_FIELD]-> (Fifo_Ctrl_Reserved)\n  (Fifo_Ctrl) -[HAS_FIELD]-> (Fifo_Ctrl_Rxilvl)\n  (Fifo_Ctrl) -[HAS_FIELD]-> (Fifo_Ctrl_Rxrst)\n  (Fifo_Ctrl) -[HAS_FIELD]-> (Fifo_Ctrl_Txilvl)\n  (Fifo_Ctrl) -[HAS_FIELD]-> (Fifo_Ctrl_Txrst)\n  (Fifo_Ctrl) -[DEPENDS_ON]-> (Intr_State)\n      description: \"FIFO_CTRL TXILVL/RXILVL settings affect INTR_STATE interrupts.\"\n  (Fifo_Ctrl_Rxilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Rxilvl_Rxlvl1)\n  (Fifo_Ctrl_Rxilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Rxilvl_Rxlvl16)\n  (Fifo_Ctrl_Rxilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Rxilvl_Rxlvl2)\n  (Fifo_Ctrl_Rxilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Rxilvl_Rxlvl32)\n  (Fifo_Ctrl_Rxilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Rxilvl_Rxlvl4)\n  (Fifo_Ctrl_Rxilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Rxilvl_Rxlvl62)\n  (Fifo_Ctrl_Rxilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Rxilvl_Rxlvl8)\n  (Fifo_Ctrl_Txilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Txilvl_Txlvl1)\n  (Fifo_Ctrl_Txilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Txilvl_Txlvl16)\n  (Fifo_Ctrl_Txilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Txilvl_Txlvl2)\n  (Fifo_Ctrl_Txilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Txilvl_Txlvl4)\n  (Fifo_Ctrl_Txilvl) -[HAS_VALUE]-> (Fifo_Ctrl_Txilvl_Txlvl8)\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Reserved)\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Rx_Break_Err)\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Rx_Frame_Err)\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Rx_Overflow)\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Rx_Parity_Err)\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Rx_Timeout)\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Rx_Watermark)\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Tx_Done)\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Tx_Empty)\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Tx_Watermark)\n\nNodes:\n  Fifo_Ctrl (Register): length=4, offset=0x20, reset_default=0x0, reset_mask=0xff\n      \"UART FIFO control register\"\n  Fifo_Ctrl_Reserved (Field): bits=31:8\n      \"Reserved\"\n  Fifo_Ctrl_Rxilvl (Field): bits=4:2, reset=0x0, type=rw\n      \"Trigger level for RX interrupts. If the FIFO depth is greater than or equal to the setting, it raises rx_watermark interrupt.\"\n  Fifo_Ctrl_Rxilvl_Rxlvl1 (Value): value=0x0\n      \"1 character\"\n  Fifo_Ctrl_Rxilvl_Rxlvl16 (Value): value=0x4\n      \"16 characters\"\n  Fifo_Ctrl_Rxilvl_Rxlvl2 (Value): value=0x1\n      \"2 characters\"\n  Fifo_Ctrl_Rxilvl_Rxlvl32 (Value): value=0x5\n      \"32 characters\"\n  Fifo_Ctrl_Rxilvl_Rxlvl4 (Value): value=0x2\n      \"4 characters\"\n  Fifo_Ctrl_Rxilvl_Rxlvl62 (Value): value=0x6\n      \"62 characters\"\n  Fifo_Ctrl_Rxilvl_Rxlvl8 (Value): value=0x3\n      \"8 characters\"\n  Fifo_Ctrl_Rxrst (Field): bits=0, reset=0x0, type=wo\n      \"RX fifo reset. Write 1 to the register resets RX_FIFO. Read returns 0\"\n  Fifo_Ctrl_Txilvl (Field): bits=7:5, reset=0x0, type=rw\n      \"Trigger level for TX interrupts. If the FIFO depth is less than the setting, it raises tx_watermark interrupt.\"\n  Fifo_Ctrl_Txilvl_Txlvl1 (Value): value=0x0\n      \"1 character\"\n  Fifo_Ctrl_Txilvl_Txlvl16 (Value): value=0x4\n      \"16 characters\"\n  Fifo_Ctrl_Txilvl_Txlvl2 (Value): value=0x1\n      \"2 characters\"\n  Fifo_Ctrl_Txilvl_Txlvl4 (Value): value=0x2\n      \"4 characters\"\n  Fifo_Ctrl_Txilvl_Txlvl8 (Value): value=0x3\n      \"8 characters\"\n  Fifo_Ctrl_Txrst (Field): bits=1, reset=0x0, type=wo\n      \"TX fifo reset. Write 1 to the register resets TX_FIFO. Read returns 0\"\n  Intr_State (Register): length=4, offset=0x0, reset_default=0x101, reset_mask=0x1ff\n      \"Interrupt State Register\"\n  Intr_State_Reserved (Field): bits=31:9\n      \"Reserved\"\n  Intr_State_Rx_Break_Err (Field): bits=5, reset=0x0, type=rw1c\n      \"raised if break condition has been detected on receive.\"\n  Intr_State_Rx_Frame_Err (Field): bits=4, reset=0x0, type=rw1c\n      \"raised if a framing error has been detected on receive.\"\n  Intr_State_Rx_Overflow (Field): bits=3, reset=0x0, type=rw1c\n      \"raised if the receive FIFO has overflowed.\"\n  Intr_State_Rx_Parity_Err (Field): bits=7, reset=0x0, type=rw1c\n      \"raised if the receiver has detected a parity error.\"\n  Intr_State_Rx_Timeout (Field): bits=6, reset=0x0, type=rw1c\n      \"raised if RX FIFO has characters remaining in the FIFO without being retrieved for the programmed time period.\"\n  Intr_State_Rx_Watermark (Field): bits=1, reset=0x0, type=ro\n      \"raised if the receive FIFO is past the high-water mark.\"\n  Intr_State_Tx_Done (Field): bits=2, reset=0x0, type=rw1c\n      \"raised if the transmit FIFO has emptied and no transmit is ongoing.\"\n  Intr_State_Tx_Empty (Field): bits=8, reset=0x1, type=ro\n      \"raised if the transmit FIFO is empty.\"\n  Intr_State_Tx_Watermark (Field): bits=0, reset=0x1, type=ro\n      \"raised if the transmit FIFO is past the high-water mark.\"",
+        "graph": "registers",
+        "node_count": 29
+      },
+      "monitor_points": [
+        "Observe FIFO_CTRL register reads and writes through tlul_register_bus monitor starting after reset completion.",
+        "Monitor intr_rx_watermark_o interrupt output through interrupts group from the first RX FIFO depth crossing event.",
+        "Monitor intr_tx_watermark_o interrupt output through interrupts group from the first TX FIFO depth crossing event.",
+        "Observe cio_rx_i input and cio_tx_o, cio_tx_en_o outputs through external_pins group continuously during FIFO depth stimulus.",
+        "Monitor intr_rx_overflow_o, intr_rx_frame_err_o, intr_rx_break_err_o, intr_rx_timeout_o, intr_rx_parity_err_o interrupts through interrupts group to detect unexpected errors during test."
+      ],
+      "preconditions": [
+        "uart is powered and reset to a known state.",
+        "Access to uart registers including FIFO_CTRL and INTR_STATE is available."
+      ],
+      "priority": "P1",
+      "scoreboard_checks": [
+        "Check that FIFO_CTRL register readback matches written Rxilvl and Txilvl values correctly.",
+        "Verify that after writing 1 to Rxrst and Txrst bits, readback returns 0 for these bits indicating reset completion.",
+        "Confirm intr_rx_watermark_o interrupt is asserted when RX FIFO depth is greater than or equal to the Rxilvl setting.",
+        "Confirm intr_tx_watermark_o interrupt is asserted when TX FIFO depth is less than the Txilvl setting.",
+        "Ensure no unexpected error or invalid state is observed during FIFO_CTRL register operations and FIFO resets."
+      ],
+      "source_intent": "intent_ai_register_fifo_ctrl_basic",
+      "stimulus_steps": [
+        "Configure uart into a mode that makes FIFO_CTRL observable when applicable.",
+        "Write each valid RX interrupt trigger level value to FIFO_CTRL.Rxilvl field: 1, 2, 4, 8, 16, 32, 62 characters.",
+        "Write each valid TX interrupt trigger level value to FIFO_CTRL.Txilvl field: 1, 2, 4, 8, 16 characters.",
+        "Write 1 to FIFO_CTRL.Rxrst bit to reset RX FIFO and verify read returns 0.",
+        "Write 1 to FIFO_CTRL.Txrst bit to reset TX FIFO and verify read returns 0.",
+        "Drive stimulus to cause RX FIFO depth to cross each Rxilvl setting and observe INTR_STATE.Rx_Watermark interrupt.",
+        "Drive stimulus to cause TX FIFO depth to cross each Txilvl setting and observe INTR_STATE.Tx_Watermark interrupt."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "FIFO_CTRL",
+        "INTR_STATE"
+      ],
+      "target_signals": [
+        "cio_rx_i",
+        "cio_tx_o",
+        "cio_tx_en_o",
+        "intr_rx_watermark_o",
+        "intr_tx_watermark_o",
+        "intr_rx_overflow_o",
+        "intr_rx_frame_err_o",
+        "intr_rx_break_err_o",
+        "intr_rx_timeout_o",
+        "intr_rx_parity_err_o"
+      ],
+      "task_name": "test_006_intent_ai_register_fifo_ctrl_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived register FIFO_STATUS including fields Rxlvl and Txlvl.",
+        "Cover reserved fields 15:8 and 31:24 to verify they do not affect FIFO_STATUS behavior.",
+        "Register extracted from documentation/spec metadata."
+      ],
+      "description": "Exercise uart register behavior for FIFO_STATUS derived from local source evidence by configuring uart, driving FIFO operations, and verifying FIFO_STATUS updates.",
+      "driver_sequence": [
+        "Apply stable clock on clk_i and deassert reset on rst_ni to initialize uart to known state.",
+        "Use tlul_register_bus interface to write to FIFO_CTRL or CTRL registers to enable FIFO operation mode.",
+        "Drive data into the uart transmit FIFO by writing to WDATA register via tlul_register_bus to increase FIFO_STATUS_Txlvl.",
+        "Read FIFO_STATUS register via tlul_register_bus to capture FIFO_STATUS_Txlvl reflecting TX FIFO occupancy.",
+        "Drive data into the uart receive FIFO by stimulating cio_rx_i input pin with valid data bits to increase FIFO_STATUS_Rxlvl.",
+        "Read FIFO_STATUS register again via tlul_register_bus to capture FIFO_STATUS_Rxlvl reflecting RX FIFO occupancy.",
+        "Verify reserved fields FIFO_STATUS_Reserved_15:8 and FIFO_STATUS_Reserved_31:24 remain zero or unchanged by reading FIFO_STATUS register fields.",
+        "Repeat FIFO operations and register reads as needed to confirm consistent FIFO_STATUS updates without errors."
+      ],
+      "expected_checks": [
+        "FIFO_STATUS_Txlvl field (bits 7:0) reflects correct TX FIFO occupancy after writes.",
+        "FIFO_STATUS_Rxlvl field (bits 23:16) reflects correct RX FIFO occupancy after receive FIFO writes.",
+        "Reserved fields FIFO_STATUS_Reserved_15:8 and FIFO_STATUS_Reserved_31:24 read as zero or unchanged.",
+        "FIFO_STATUS updates consistently with FIFO operations without unexpected errors or invalid states.",
+        "No unexpected error or invalid state is observed during FIFO_STATUS register accesses."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "FIFO_STATUS",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Fifo_Status",
+        "edge_count": 4,
+        "facts": "Relationships:\n  (Fifo_Status) -[HAS_FIELD]-> (Fifo_Status_Reserved_15:8)\n  (Fifo_Status) -[HAS_FIELD]-> (Fifo_Status_Reserved_31:24)\n  (Fifo_Status) -[HAS_FIELD]-> (Fifo_Status_Rxlvl)\n  (Fifo_Status) -[HAS_FIELD]-> (Fifo_Status_Txlvl)\n\nNodes:\n  Fifo_Status (Register): length=4, offset=0x24, reset_default=0x0, reset_mask=0xff00ff\n      \"UART FIFO status register\"\n  Fifo_Status_Reserved_15:8 (Field): bits=15:8\n      \"Reserved\"\n  Fifo_Status_Reserved_31:24 (Field): bits=31:24\n      \"Reserved\"\n  Fifo_Status_Rxlvl (Field): bits=23:16, reset=x, type=ro\n      \"Current fill level of RX fifo\"\n  Fifo_Status_Txlvl (Field): bits=7:0, reset=x, type=ro\n      \"Current fill level of TX fifo\"",
+        "graph": "registers",
+        "node_count": 5
+      },
+      "monitor_points": [
+        "Observe FIFO_STATUS register reads through tlul_register_bus monitor starting after enabling FIFO operation in driver sequence.",
+        "Monitor cio_rx_i input pin activity through external_pins interface from the start of receive FIFO stimulus to detect RX FIFO fill.",
+        "Monitor tl_o response channel of tlul_register_bus interface continuously during register reads to capture FIFO_STATUS register values."
+      ],
+      "preconditions": [
+        "uart is powered and reset to a known state.",
+        "Access to uart registers including FIFO_STATUS is available."
+      ],
+      "priority": "P1",
+      "scoreboard_checks": [
+        "Check that FIFO_STATUS_Txlvl field (bits 7:0) matches the expected TX FIFO fill level after writes.",
+        "Check that FIFO_STATUS_Rxlvl field (bits 23:16) matches the expected RX FIFO fill level after receive FIFO stimulus.",
+        "Verify that reserved fields FIFO_STATUS_Reserved_15:8 and FIFO_STATUS_Reserved_31:24 read as zero or unchanged.",
+        "Confirm no unexpected error or invalid state is reported during FIFO_STATUS register accesses.",
+        "Ensure FIFO_STATUS updates consistently with FIFO operations reflecting correct FIFO occupancy."
+      ],
+      "source_intent": "intent_ai_register_fifo_status_basic",
+      "stimulus_steps": [
+        "Configure uart into a mode that enables FIFO operation and makes FIFO_STATUS observable.",
+        "Write data into the uart transmit FIFO to change FIFO_STATUS_Txlvl accordingly.",
+        "Read FIFO_STATUS register after writes to verify FIFO_STATUS_Txlvl field reflects TX FIFO occupancy.",
+        "Drive data into the uart receive FIFO to change FIFO_STATUS_Rxlvl accordingly.",
+        "Read FIFO_STATUS register after receive FIFO writes to verify FIFO_STATUS_Rxlvl field reflects RX FIFO occupancy.",
+        "Verify that reserved fields FIFO_STATUS_Reserved_15:8 and FIFO_STATUS_Reserved_31:24 remain unchanged or read as zero.",
+        "Drive representative stimulus through the register FIFO_STATUS using documented or RTL-visible controls."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "FIFO_STATUS",
+        "FIFO_CTRL",
+        "WDATA",
+        "CTRL"
+      ],
+      "target_signals": [
+        "cio_rx_i"
+      ],
+      "task_name": "test_007_intent_ai_register_fifo_status_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived register TIMEOUT_CTRL including fields Timeout_Ctrl_En, Timeout_Ctrl_Val, and reserved bits.",
+        "Register extracted from documentation/spec metadata."
+      ],
+      "description": "Exercise uart register behavior for TIMEOUT_CTRL derived from local source evidence.",
+      "driver_sequence": [
+        "Apply stable clock on clk_i and deassert reset on rst_ni before starting the test.",
+        "Use the tlul_register_bus interface to write to the TIMEOUT_CTRL register at offset 0x30.",
+        "Write a value with Timeout_Ctrl_En (bit 31) set to 1 and Timeout_Ctrl_Val (bits 23:0) set to representative RX timeout values, ensuring Timeout_Ctrl_Reserved (bits 30:24) bits are not modified (remain at reset value 0).",
+        "Read back the TIMEOUT_CTRL register via tlul_register_bus to verify that Timeout_Ctrl_En and Timeout_Ctrl_Val fields retain the written values and Timeout_Ctrl_Reserved bits remain unchanged.",
+        "Drive uart operation to trigger RX timeout behavior by stimulating RX activity and then idling to cause timeout according to Timeout_Ctrl_Val setting.",
+        "Monitor uart registers and outputs during RX timeout event to observe expected behavior."
+      ],
+      "expected_checks": [
+        "TIMEOUT_CTRL register accepts and retains written values correctly for Timeout_Ctrl_En and Timeout_Ctrl_Val fields.",
+        "Timeout_Ctrl_Reserved bits remain unchanged and at reset value after writes.",
+        "No unexpected errors or invalid states occur during TIMEOUT_CTRL register access and related uart operation.",
+        "Observed uart behavior matches the expected RX timeout behavior when Timeout_Ctrl_En is enabled and Timeout_Ctrl_Val is set."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "TIMEOUT_CTRL",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Timeout_Ctrl",
+        "edge_count": 3,
+        "facts": "Relationships:\n  (Timeout_Ctrl) -[HAS_FIELD]-> (Timeout_Ctrl_En)\n  (Timeout_Ctrl) -[HAS_FIELD]-> (Timeout_Ctrl_Reserved)\n  (Timeout_Ctrl) -[HAS_FIELD]-> (Timeout_Ctrl_Val)\n\nNodes:\n  Timeout_Ctrl (Register): length=4, offset=0x30, reset_default=0x0, reset_mask=0x80ffffff\n      \"UART RX timeout control\"\n  Timeout_Ctrl_En (Field): bits=31, reset=0x0, type=rw\n      \"Enable RX timeout feature\"\n  Timeout_Ctrl_Reserved (Field): bits=30:24\n      \"Reserved\"\n  Timeout_Ctrl_Val (Field): bits=23:0, reset=0x0, type=rw\n      \"RX timeout value in UART bit times\"",
+        "graph": "registers",
+        "node_count": 4
+      },
+      "monitor_points": [
+        "Observe TIMEOUT_CTRL register reads and writes through the tlul_register_bus monitor starting after the initial write to TIMEOUT_CTRL.",
+        "Monitor uart RX timeout behavior via relevant uart status registers and interrupt outputs from the interrupts interface group starting after RX timeout is enabled.",
+        "Watch for any error signals or alerts related to RX timeout through the interrupts and alerts interface groups from enabling Timeout_Ctrl_En until test completion."
+      ],
+      "preconditions": [
+        "uart is powered on and reset is deasserted.",
+        "uart is configured into a mode that enables observation of TIMEOUT_CTRL register effects."
+      ],
+      "priority": "P1",
+      "scoreboard_checks": [
+        "Check that the TIMEOUT_CTRL register readback matches the written values for Timeout_Ctrl_En and Timeout_Ctrl_Val fields.",
+        "Verify that Timeout_Ctrl_Reserved bits remain at reset value after writes.",
+        "Confirm no unexpected errors or invalid states occur during TIMEOUT_CTRL register access and uart operation.",
+        "Validate that uart behavior matches expected RX timeout behavior when Timeout_Ctrl_En is enabled and Timeout_Ctrl_Val is set."
+      ],
+      "source_intent": "intent_ai_register_timeout_ctrl_basic",
+      "stimulus_steps": [
+        "Configure uart into a mode that makes TIMEOUT_CTRL observable when applicable.",
+        "Write representative values to the TIMEOUT_CTRL register fields: set Timeout_Ctrl_En (bit 31) to 1 to enable RX timeout feature, and write various RX timeout values to Timeout_Ctrl_Val (bits 23:0).",
+        "Verify that writes do not modify Timeout_Ctrl_Reserved (bits 30:24), which should remain at reset value.",
+        "Read back the TIMEOUT_CTRL register and verify that Timeout_Ctrl_En and Timeout_Ctrl_Val fields retain the written values correctly.",
+        "Drive uart operation to trigger RX timeout behavior when Timeout_Ctrl_En is enabled and Timeout_Ctrl_Val is set, observing uart registers and outputs."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "TIMEOUT_CTRL"
+      ],
+      "target_signals": [
+        "clk_i",
+        "rst_ni",
+        "tl_i",
+        "tl_o",
+        "intr_rx_timeout_o"
+      ],
+      "task_name": "test_008_intent_ai_register_timeout_ctrl_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover all writable fields of the CTRL register including TX, RX, RX noise filter, system and line loopback enables, parity enable and parity odd, RX break detection trigger level, and BAUD clock rate control.",
+        "Cover all enumerated values of the RX break detection trigger level field.",
+        "Register extracted from documentation/spec metadata."
+      ],
+      "description": "Exercise uart register behavior for CTRL derived from local source evidence.",
+      "driver_sequence": [
+        "Apply reset and stable clock via clock_reset interface group.",
+        "Use tlul_register_bus interface group to write to CTRL register at offset 0x10.",
+        "Write initial known value to CTRL register with all writable fields cleared.",
+        "Sequentially write each writable field of CTRL register with valid values:",
+        "- Set Ctrl_Tx (bit 0) to 0 and 1 to verify TX enable field.",
+        "- Set Ctrl_Rx (bit 1) to 0 and 1 to verify RX enable field.",
+        "- Set Ctrl_Nf (bit 2) to 0 and 1 to verify RX noise filter enable.",
+        "- Skip reserved bit 3; do not write to it.",
+        "- Set Ctrl_Slpbk (bit 4) to 0 and 1 to verify system loopback enable.",
+        "- Set Ctrl_Llpbk (bit 5) to 0 and 1 to verify line loopback enable.",
+        "- Set Ctrl_Parity_En (bit 6) to 0 and 1 to verify parity enable.",
+        "- Set Ctrl_Parity_Odd (bit 7) to 0 and 1 to verify parity odd.",
+        "- For Ctrl_Rxblvl (bits 9:8), write each enumerated value 0x0 (Break2), 0x1 (Break4), 0x2 (Break8), 0x3 (Break16) sequentially.",
+        "- Skip reserved bits 15:10; do not write to them.",
+        "- Set Ctrl_Nco (bits 31:16) with representative BAUD clock rate control values.",
+        "After each write, read back CTRL register via tlul_register_bus and verify fields reflect written values correctly.",
+        "Verify reserved bits 3 and 15:10 remain unchanged or zero as per reset mask."
+      ],
+      "expected_checks": [
+        "CTRL register accepts and reflects written values correctly for all writable fields.",
+        "Reserved bits (3 and 15:10) remain unchanged or zero as per reset mask and are not writable.",
+        "No unexpected error or invalid state is observed during CTRL register accesses.",
+        "CTRL register behavior is stable and consistent with cited source evidence."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "CTRL",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Ctrl",
+        "edge_count": 15,
+        "facts": "Relationships:\n  (Ctrl) -[HAS_FIELD]-> (Ctrl_Llpbk)\n  (Ctrl) -[HAS_FIELD]-> (Ctrl_Nco)\n  (Ctrl) -[HAS_FIELD]-> (Ctrl_Nf)\n  (Ctrl) -[HAS_FIELD]-> (Ctrl_Parity_En)\n  (Ctrl) -[HAS_FIELD]-> (Ctrl_Parity_Odd)\n  (Ctrl) -[HAS_FIELD]-> (Ctrl_Reserved_15:10)\n  (Ctrl) -[HAS_FIELD]-> (Ctrl_Reserved_3)\n  (Ctrl) -[HAS_FIELD]-> (Ctrl_Rx)\n  (Ctrl) -[HAS_FIELD]-> (Ctrl_Rxblvl)\n  (Ctrl) -[HAS_FIELD]-> (Ctrl_Slpbk)\n  (Ctrl) -[HAS_FIELD]-> (Ctrl_Tx)\n  (Ctrl_Rxblvl) -[HAS_VALUE]-> (Ctrl_Rxblvl_Break16)\n  (Ctrl_Rxblvl) -[HAS_VALUE]-> (Ctrl_Rxblvl_Break2)\n  (Ctrl_Rxblvl) -[HAS_VALUE]-> (Ctrl_Rxblvl_Break4)\n  (Ctrl_Rxblvl) -[HAS_VALUE]-> (Ctrl_Rxblvl_Break8)\n\nNodes:\n  Ctrl (Register): length=4, offset=0x10, reset_default=0x0, reset_mask=0xffff03f7\n      \"UART control register\"\n  Ctrl_Llpbk (Field): bits=5, reset=0x0, type=rw\n      \"Line loopback enable.\"\n  Ctrl_Nco (Field): bits=31:16, reset=0x0, type=rw\n      \"BAUD clock rate control.\"\n  Ctrl_Nf (Field): bits=2, reset=0x0, type=rw\n      \"RX noise filter enable.\"\n  Ctrl_Parity_En (Field): bits=6, reset=0x0, type=rw\n      \"If true, parity is enabled in both RX and TX directions.\"\n  Ctrl_Parity_Odd (Field): bits=7, reset=0x0, type=rw\n      \"If PARITY_EN is true, this determines the type, 1 for odd parity, 0 for even.\"\n  Ctrl_Reserved_15:10 (Field): bits=15:10\n      \"Reserved\"\n  Ctrl_Reserved_3 (Field): bits=3\n      \"Reserved\"\n  Ctrl_Rx (Field): bits=1, reset=0x0, type=rw\n      \"RX enable\"\n  Ctrl_Rxblvl (Field): bits=9:8, reset=0x0, type=rw\n      \"Trigger level for RX break detection. Sets the number of character times the line must be low to detect a break.\"\n  Ctrl_Rxblvl_Break16 (Value): value=0x3\n      \"16 characters\"\n  Ctrl_Rxblvl_Break2 (Value): value=0x0\n      \"2 characters\"\n  Ctrl_Rxblvl_Break4 (Value): value=0x1\n      \"4 characters\"\n  Ctrl_Rxblvl_Break8 (Value): value=0x2\n      \"8 characters\"\n  Ctrl_Slpbk (Field): bits=4, reset=0x0, type=rw\n      \"System loopback enable.\"\n  Ctrl_Tx (Field): bits=0, reset=0x0, type=rw\n      \"TX enable\"",
+        "graph": "registers",
+        "node_count": 16
+      },
+      "monitor_points": [
+        "Observe CTRL register read responses via tlul_register_bus monitor starting after each write step to verify correct field values.",
+        "Monitor tlul_register_bus response channel continuously during register accesses for error indications.",
+        "Monitor interrupt outputs via interrupts interface group from test start to detect unexpected error signals."
+      ],
+      "preconditions": [
+        "uart is powered and reset to a known state.",
+        "Access to uart registers including CTRL is available."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Verify CTRL register readback matches each written value for all writable fields.",
+        "Check reserved bits 3 and 15:10 remain unchanged or zero after writes.",
+        "Confirm no error or invalid state is reported during CTRL register accesses.",
+        "Ensure CTRL register behavior is stable and consistent with specification."
+      ],
+      "source_intent": "intent_ai_register_ctrl_basic",
+      "stimulus_steps": [
+        "Configure uart into a mode that makes CTRL observable when applicable.",
+        "Write various valid values to each writable field of the CTRL register: TX enable (bit 0), RX enable (bit 1), RX noise filter enable (bit 2), System loopback enable (bit 4), Line loopback enable (bit 5), Parity enable (bit 6), Parity odd (bit 7), RX break detection trigger level (bits 9:8), and BAUD clock rate control (bits 31:16).",
+        "For the RX break detection trigger level field (bits 9:8), write and verify each enumerated value: 0x0 (2 characters), 0x1 (4 characters), 0x2 (8 characters), and 0x3 (16 characters).",
+        "Do not write to reserved bits 3 and 15:10; verify they remain unchanged or zero as per reset mask.",
+        "After each write, read back the CTRL register and verify that each field reflects the written value correctly."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "CTRL",
+        "FIFO_CTRL",
+        "TIMEOUT_CTRL"
+      ],
+      "target_signals": [
+        "clk_i",
+        "rst_ni",
+        "tl_i",
+        "tl_o"
+      ],
+      "task_name": "test_009_intent_ai_register_ctrl_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover Ovrd register fields Ovrd_Txen and Ovrd_Txval for read/write behavior.",
+        "Cover reserved bits behavior in Ovrd register.",
+        "Register extracted from documentation/spec metadata."
+      ],
+      "description": "Exercise uart register behavior for OVRD derived from local source evidence.",
+      "driver_sequence": [
+        "Apply reset and stable clock using clock_reset interface group.",
+        "Initialize tlul_register_bus inputs to idle or default states before register accesses.",
+        "Write 0 to Ovrd_Txen field in OVRD register via tlul_register_bus to disable TX pin override.",
+        "Read back OVRD register via tlul_register_bus and verify Ovrd_Txen=0 and Ovrd_Txval=0, and reserved bits 31:2 remain 0.",
+        "Write 1 to Ovrd_Txen field in OVRD register via tlul_register_bus to enable TX pin override control.",
+        "Write 0 to Ovrd_Txval field in OVRD register via tlul_register_bus to set TX pin output low while override enabled.",
+        "Read back OVRD register and verify Ovrd_Txen=1, Ovrd_Txval=0, and reserved bits 31:2 remain 0.",
+        "Write 1 to Ovrd_Txval field in OVRD register via tlul_register_bus to set TX pin output high while override enabled.",
+        "Read back OVRD register and verify Ovrd_Txen=1, Ovrd_Txval=1, and reserved bits 31:2 remain 0.",
+        "Throughout, monitor for no unexpected errors or invalid states."
+      ],
+      "expected_checks": [
+        "The Ovrd_Txen field accepts and holds the written enable/disable values correctly.",
+        "The Ovrd_Txval field accepts and holds the written TX pin value when Ovrd_Txen is enabled.",
+        "Reserved bits (31:2) in the OVRD register remain at reset default 0 and do not change on writes.",
+        "No unexpected errors or invalid states occur during OVRD register access.",
+        "The uart TX pin state behavior corresponds to the Ovrd_Txen and Ovrd_Txval settings as per the documented override control."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "OVRD",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Ovrd",
+        "edge_count": 3,
+        "facts": "Relationships:\n  (Ovrd) -[HAS_FIELD]-> (Ovrd_Reserved)\n  (Ovrd) -[HAS_FIELD]-> (Ovrd_Txen)\n  (Ovrd) -[HAS_FIELD]-> (Ovrd_Txval)\n\nNodes:\n  Ovrd (Register): length=4, offset=0x28, reset_default=0x0, reset_mask=0x3\n      \"TX pin override control. Gives direct SW control over TX pin state\"\n  Ovrd_Reserved (Field): bits=31:2\n      \"Reserved\"\n  Ovrd_Txen (Field): bits=0, reset=0x0, type=rw\n      \"Enable TX pin override control\"\n  Ovrd_Txval (Field): bits=1, reset=0x0, type=rw\n      \"Write to set the value of the TX pin\"",
+        "graph": "registers",
+        "node_count": 4
+      },
+      "monitor_points": [
+        "Observe OVRD register reads and writes through tlul_register_bus monitor starting after reset is released.",
+        "Monitor cio_tx_o and cio_tx_en_o signals through external_pins monitor continuously during override enable and value changes.",
+        "Watch for any error responses or error signals on tlul_register_bus monitor during register accesses.",
+        "Observe intr_tx_empty_o and intr_tx_done_o interrupts through interrupts monitor from first register write to end of test to detect unexpected errors."
+      ],
+      "preconditions": [
+        "uart is powered and reset to a known state.",
+        "Access to uart registers including OVRD is available."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Check that Ovrd_Txen field in OVRD register holds the written enable/disable values correctly after each write.",
+        "Check that Ovrd_Txval field in OVRD register holds the written TX pin output value correctly when Ovrd_Txen is enabled.",
+        "Verify reserved bits 31:2 in OVRD register remain at reset default 0 and do not change on writes.",
+        "Confirm no access-control or protocol errors occur during OVRD register accesses.",
+        "Verify that the uart TX pin output (cio_tx_o and cio_tx_en_o) behavior corresponds to Ovrd_Txen and Ovrd_Txval settings."
+      ],
+      "source_intent": "intent_ai_register_ovrd_basic",
+      "stimulus_steps": [
+        "Write 0 to Ovrd_Txen field to disable TX pin override and verify OVRD register reads back with Ovrd_Txen=0 and Ovrd_Txval=0.",
+        "Write 1 to Ovrd_Txen field to enable TX pin override control.",
+        "Write 0 or 1 to Ovrd_Txval field to set the TX pin output value while Ovrd_Txen is enabled.",
+        "Read back the OVRD register to verify that Ovrd_Txen and Ovrd_Txval fields reflect the written values correctly.",
+        "Verify that bits 31:2 (Ovrd_Reserved) remain at reset default 0 and are not modifiable."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "OVRD"
+      ],
+      "target_signals": [
+        "cio_tx_o",
+        "cio_tx_en_o"
+      ],
+      "task_name": "test_010_intent_ai_register_ovrd_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived register RDATA behavior during data reception.",
+        "Verify RDATA register bits [7:0] updates and readback correctness.",
+        "Verify reserved bits [31:8] of RDATA register remain zero on read."
+      ],
+      "description": "Exercise uart register behavior for RDATA derived from local source evidence.",
+      "driver_sequence": [
+        "Apply stable clock on clk_i and deassert reset on rst_ni before starting the test.",
+        "Use the tlul_register_bus interface to write to UART control registers (e.g., CTRL) to enable reception and configure UART mode so that RDATA register updates with received data.",
+        "Drive representative UART data on the cio_rx_i input pin to simulate reception of data bytes.",
+        "Perform read transactions on the tlul_register_bus interface to read the RDATA register at offset 0x18 repeatedly to observe the received data reflected in bits [7:0]."
+      ],
+      "expected_checks": [
+        "RDATA register bits [7:0] reflect the received UART data correctly as per uart specification.",
+        "RDATA register bits [31:8] remain reserved and read as zero.",
+        "No unexpected error or invalid state is observed during RDATA register accesses."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "RDATA",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Rdata",
+        "edge_count": 2,
+        "facts": "Relationships:\n  (Rdata) -[HAS_FIELD]-> (Rdata_Rdata)\n  (Rdata) -[HAS_FIELD]-> (Rdata_Reserved)\n\nNodes:\n  Rdata (Register): length=4, offset=0x18, reset_default=0x0, reset_mask=0xff\n      \"UART read data\"\n  Rdata_Rdata (Field): bits=7:0, reset=x, type=ro\n      \"UART read data\"\n  Rdata_Reserved (Field): bits=31:8\n      \"Reserved\"",
+        "graph": "registers",
+        "node_count": 3
+      },
+      "monitor_points": [
+        "Observe the RDATA register read responses on the tlul_register_bus monitor starting after the UART reception is enabled and data is driven on cio_rx_i, capturing values on each read response until the test completes.",
+        "Monitor the cio_rx_i input pin activity continuously from the start of data driving to verify correct stimulus application.",
+        "Monitor error-related interrupt outputs and status registers via the interrupts and tlul_register_bus monitors respectively from UART enablement until test completion to detect unexpected errors."
+      ],
+      "preconditions": [
+        "uart is powered on and reset is deasserted.",
+        "uart is configured into a mode that enables RDATA register to reflect received data."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Check that bits [7:0] of the RDATA register read from offset 0x18 match the driven UART receive data correctly according to UART specification.",
+        "Verify that bits [31:8] of the RDATA register read return zero, confirming reserved bits remain cleared.",
+        "Ensure no unexpected error or invalid state is reported during RDATA register accesses, monitoring error-related interrupts and status registers."
+      ],
+      "source_intent": "intent_ai_register_rdata_basic",
+      "stimulus_steps": [
+        "Configure uart control registers to enable reception and make RDATA observable.",
+        "Drive representative input data through the uart receive interface to cause RDATA to update.",
+        "Perform read accesses to the RDATA register at offset 0x18 to observe the received data."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "RDATA",
+        "CTRL",
+        "STATUS"
+      ],
+      "target_signals": [
+        "clk_i",
+        "rst_ni",
+        "cio_rx_i",
+        "tl_i",
+        "tl_o",
+        "intr_rx_overflow_o",
+        "intr_rx_frame_err_o",
+        "intr_rx_break_err_o",
+        "intr_rx_timeout_o",
+        "intr_rx_parity_err_o"
+      ],
+      "task_name": "test_011_intent_ai_register_rdata_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover the VAL register at offset 0x2c including both Val_Rx and Val_Reserved fields.",
+        "Verify correct read-only behavior of Val_Rx field reflecting RX oversampled values.",
+        "Confirm reserved bits remain unchanged from reset."
+      ],
+      "description": "Exercise uart register behavior for VAL derived from local source evidence.",
+      "driver_sequence": [
+        "Apply reset and stable clock via clock_reset interface group.",
+        "Configure UART registers via tlul_register_bus interface group to enable RX oversampling mode required for VAL register updates.",
+        "Drive a known bit pattern on cio_rx_i input pin through external_pins interface group to produce predictable oversampled RX bits.",
+        "Wait for the DUT to process the RX input and update the VAL register accordingly.",
+        "Read the VAL register at offset 0x2c via tlul_register_bus interface group to capture the last 16 oversampled RX bits."
+      ],
+      "expected_checks": [
+        "Verify that bits 15:0 of the VAL register (Val_Rx field) reflect the last 16 oversampled RX bits with bit 0 as the most recent.",
+        "Confirm that bits 31:16 of the VAL register (Val_Reserved field) remain at reset value 0 and are not modified.",
+        "Ensure no error or invalid state is observed during VAL register reads."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "VAL",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Val",
+        "edge_count": 2,
+        "facts": "Relationships:\n  (Val) -[HAS_FIELD]-> (Val_Reserved)\n  (Val) -[HAS_FIELD]-> (Val_Rx)\n\nNodes:\n  Val (Register): length=4, offset=0x2c, reset_default=0x0, reset_mask=0xffff\n      \"UART oversampled values\"\n  Val_Reserved (Field): bits=31:16\n      \"Reserved\"\n  Val_Rx (Field): bits=15:0, reset=x, type=ro\n      \"Last 16 oversampled values of RX. Most recent bit is bit 0, oldest 15.\"",
+        "graph": "registers",
+        "node_count": 3
+      },
+      "monitor_points": [
+        "Observe VAL register read responses through tlul_register_bus monitor starting after the read command in the driver sequence.",
+        "Monitor cio_rx_i input activity through external_pins monitor from the start of driving the known bit pattern until VAL register read completes."
+      ],
+      "preconditions": [
+        "uart is powered and reset to a known state.",
+        "Access to uart registers is enabled via the TLUL interface."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Check that bits 15:0 (Val_Rx field) of the VAL register reflect the last 16 oversampled RX bits with bit 0 as the most recent.",
+        "Verify bits 31:16 (Val_Reserved field) of the VAL register remain at reset value 0 and are not modified.",
+        "Ensure no error or invalid state is observed during VAL register reads."
+      ],
+      "source_intent": "intent_ai_register_val_basic",
+      "stimulus_steps": [
+        "Configure uart into a mode that enables RX oversampling to generate valid data in the VAL register.",
+        "Drive a known bit pattern through the RX input to produce predictable oversampled values.",
+        "Read the VAL register at offset 0x2c to capture the last 16 oversampled RX bits."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "VAL"
+      ],
+      "target_signals": [
+        "cio_rx_i"
+      ],
+      "task_name": "test_012_intent_ai_register_val_basic",
+      "unsupported_reason": null
+    }
+  ],
+  "unresolved_port_types": []
+}

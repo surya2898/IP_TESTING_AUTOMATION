@@ -1,0 +1,15 @@
+TEST_RESULT: test_002_intent_ai_register_hw_straps_data_in_valid_basic PASS
+TEST_RESULT: test_003_intent_ai_register_intr_ctrl_en_falling_basic PASS
+TEST_RESULT: test_008_intent_ai_register_data_in_basic FAIL reason=reset_read_error
+TEST_RESULT: test_010_intent_ai_register_direct_out_basic FAIL reason=readback_mismatch
+TEST_RESULT: test_011_intent_ai_register_hw_straps_data_in_basic FAIL reason=tlul_error
+TEST_RESULT: test_012_intent_ai_register_masked_oe_lower_basic PASS
+TEST_RESULT: test_013_intent_ai_register_masked_oe_upper_basic PASS
+TEST_RESULT: test_014_intent_ai_register_masked_out_lower_basic PASS
+TEST_RESULT: test_015_intent_ai_register_masked_out_upper_basic FAIL reason=direct_out_write_err
+TEST_SUITE_RESULT pass_count=5 fail_count=4
+TB_TIMEOUT
+- outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/tb_top.sv:71: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 2us; walltime 1.086 s; speed 1.842 us/s
+- Verilator: cpu 1.086 s on 1 threads; allocated 24 MB

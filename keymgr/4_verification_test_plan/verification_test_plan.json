@@ -1,0 +1,570 @@
+{
+  "intent_count": 10,
+  "intents": [
+    {
+      "coverage_goals": [
+        "Cover source-derived register CFG_REGWEN including its EN field behavior during key manager operation.",
+        "Cover write protection behavior enforced by CFG_REGWEN_EN bit during operation.",
+        "Register extracted from documentation/spec metadata."
+      ],
+      "expected_checks": [
+        "CFG_REGWEN register accepts writes and updates its stored value accordingly before key manager operation starts.",
+        "Reads from CFG_REGWEN return the last written value without unexpected errors or invalid states.",
+        "During key manager operation, CFG_REGWEN_EN field (bit 0) is set to 1 and registers protected by this enable are not modifiable.",
+        "Writes to CFG_REGWEN during key manager operation do not change the register value.",
+        "After operation completion, CFG_REGWEN register is writable again and updates are reflected on readback.",
+        "No unexpected error or invalid state is observed during CFG_REGWEN register accesses."
+      ],
+      "feature": "CFG_REGWEN",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise keymgr register behavior for CFG_REGWEN derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Cfg_Regwen",
+        "edge_count": 2,
+        "facts": "Relationships:\n  (Cfg_Regwen) -[HAS_FIELD]-> (Cfg_Regwen_En)\n  (Cfg_Regwen) -[HAS_FIELD]-> (Cfg_Regwen_Reserved)\n\nNodes:\n  Cfg_Regwen (Register): length=4, offset=0x10, reset_default=0x1, reset_mask=0x1\n      \"Key manager configuration enable\"\n  Cfg_Regwen_En (Field): bits=0, reset=0x1, type=ro\n      \"key manager configuration enable. When key manager operation is started (see CONTROL), registers protected by this EN are no longer modifiable until the operation completes.\"\n  Cfg_Regwen_Reserved (Field): bits=31:1\n      \"Reserved\"",
+        "graph": "registers",
+        "node_count": 3
+      },
+      "name": "intent_ai_register_cfg_regwen_basic",
+      "observability": [
+        "Monitor TLUL interface responses for successful and blocked write and read transactions to CFG_REGWEN.",
+        "Observe CFG_REGWEN register value via readback to confirm correct behavior before, during, and after key manager operation.",
+        "Observe CFG_REGWEN_EN field (bit 0) is set during key manager operation."
+      ],
+      "preconditions": [
+        "keymgr module is instantiated and powered on with reset deasserted.",
+        "Access to keymgr registers via TLUL interface is available."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Write a representative value to the CFG_REGWEN register using TLUL interface.",
+        "Read back the CFG_REGWEN register to verify the written value is correctly stored.",
+        "Start a key manager operation via the CONTROL register to trigger CFG_REGWEN_EN field behavior.",
+        "Attempt to write to CFG_REGWEN during the key manager operation and verify that writes are ignored or blocked.",
+        "After the operation completes, write a different representative value to CFG_REGWEN and verify the update by reading back.",
+        "Perform additional writes and reads to CFG_REGWEN to confirm stable and consistent behavior outside operation."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover CONTROL_SHADOWED register fields: OPERATION, CDI_SEL, DEST_SEL, and reserved bits.",
+        "Cover all enumerated values for OPERATION field: ADVANCE, GENERATE_ID, GENERATE_SW_OUTPUT, GENERATE_HW_OUTPUT, DISABLE.",
+        "Cover all enumerated values for CDI_SEL field: SEALING_CDI, ATTESTATION_CDI.",
+        "Cover all enumerated values for DEST_SEL field: NONE, AES, KMAC, OTBN.",
+        "Cover CFG_REGWEN_EN bit enabling CONTROL_SHADOWED register accessibility."
+      ],
+      "expected_checks": [
+        "CONTROL_SHADOWED register accepts writes only when CFG_REGWEN_EN is set to 1.",
+        "CONTROL_SHADOWED register fields OPERATION, CDI_SEL, and DEST_SEL reflect the written enumerated values on subsequent reads.",
+        "Reserved bits in CONTROL_SHADOWED register remain at reset default or unchanged after writes.",
+        "No unexpected errors or invalid states occur during writes or reads of CONTROL_SHADOWED.",
+        "CONTROL_SHADOWED behavior remains stable and consistent across multiple write-read cycles."
+      ],
+      "feature": "CONTROL_SHADOWED",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise keymgr register behavior for CONTROL_SHADOWED derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Control_Shadowed",
+        "edge_count": 20,
+        "facts": "Relationships:\n  (Cfg_Regwen) -[HAS_FIELD]-> (Cfg_Regwen_En)\n  (Cfg_Regwen) -[HAS_FIELD]-> (Cfg_Regwen_Reserved)\n  (Control_Shadowed) -[ENABLED_BY]-> (Cfg_Regwen)\n      description: \"CONTROL_SHADOWED register is enabled by CFG_REGWEN.\"\n  (Control_Shadowed) -[HAS_FIELD]-> (Control_Shadowed_Cdi_Sel)\n  (Control_Shadowed) -[HAS_FIELD]-> (Control_Shadowed_Dest_Sel)\n  (Control_Shadowed) -[HAS_FIELD]-> (Control_Shadowed_Operation)\n  (Control_Shadowed) -[HAS_FIELD]-> (Control_Shadowed_Reserved_11:8)\n  (Control_Shadowed) -[HAS_FIELD]-> (Control_Shadowed_Reserved_31:14)\n  (Control_Shadowed) -[HAS_FIELD]-> (Control_Shadowed_Reserved_3:0)\n  (Control_Shadowed_Cdi_Sel) -[HAS_VALUE]-> (Control_Shadowed_Cdi_Sel_Attestation_Cdi)\n  (Control_Shadowed_Cdi_Sel) -[HAS_VALUE]-> (Control_Shadowed_Cdi_Sel_Sealing_Cdi)\n  (Control_Shadowed_Dest_Sel) -[HAS_VALUE]-> (Control_Shadowed_Dest_Sel_Aes)\n  (Control_Shadowed_Dest_Sel) -[HAS_VALUE]-> (Control_Shadowed_Dest_Sel_Kmac)\n  (Control_Shadowed_Dest_Sel) -[HAS_VALUE]-> (Control_Shadowed_Dest_Sel_None)\n  (Control_Shadowed_Dest_Sel) -[HAS_VALUE]-> (Control_Shadowed_Dest_Sel_Otbn)\n  (Control_Shadowed_Operation) -[HAS_VALUE]-> (Control_Shadowed_Operation_Advance)\n  (Control_Shadowed_Operation) -[HAS_VALUE]-> (Control_Shadowed_Operation_Disable)\n  (Control_Shadowed_Operation) -[HAS_VALUE]-> (Control_Shadowed_Operation_Generate_Hw_Output)\n  (Control_Shadowed_Operation) -[HAS_VALUE]-> (Control_Shadowed_Operation_Generate_Id)\n  (Control_Shadowed_Operation) -[HAS_VALUE]-> (Control_Shadowed_Operation_Generate_Sw_Output)\n\nNodes:\n  Cfg_Regwen (Register): length=4, offset=0x10, reset_default=0x1, reset_mask=0x1\n      \"Key manager configuration enable\"\n  Cfg_Regwen_En (Field): bits=0, reset=0x1, type=ro\n      \"key manager configuration enable. When key manager operation is started (see CONTROL), registers protected by this EN are no longer modifiable until the operation completes.\"\n  Cfg_Regwen_Reserved (Field): bits=31:1\n      \"Reserved\"\n  Control_Shadowed (Register): length=4, offset=0x18, reset_default=0x10, reset_mask=0x30f0\n      \"Key manager operation controls\"\n  Control_Shadowed_Cdi_Sel (Field): bits=7, reset=0x0, type=rw\n      \"When the OPERATION field is programmed to generate output, this field selects the appropriate CDI to use. This field should be programmed for both hw / sw generation.\"\n  Control_Shadowed_Cdi_Sel_Attestation_Cdi (Value): value=0x1\n      \"Attestation CDI is selected\"\n  Control_Shadowed_Cdi_Sel_Sealing_Cdi (Value): value=0x0\n      \"Sealing CDI is selected\"\n  Control_Shadowed_Dest_Sel (Field): bits=13:12, reset=0x0, type=rw\n      \"When the OPERATION field is programmed to generate output, this field selects the appropriate crypto cipher target. This field should be programmed for both hw / sw generation, as this helps diversifies the output.\"\n  Control_Shadowed_Dest_Sel_Aes (Value): value=0x1\n      \"AES selected\"\n  Control_Shadowed_Dest_Sel_Kmac (Value): value=0x2\n      \"KMAC selected\"\n  Control_Shadowed_Dest_Sel_None (Value): value=0x0\n      \"No target selected\"\n  Control_Shadowed_Dest_Sel_Otbn (Value): value=0x3\n      \"OTBN selected. Note for OTBN hardware operations, the generated output is 384-bits, while for all other operations (including OTBN software), it is 256-bits. Generating a hardware 384-bit seed directly for OTBN sideload reduces some of the OTBN code burden for entropy expansion. When generating for software, this is not a concern.\"\n  Control_Shadowed_Operation (Field): bits=6:4, reset=0x1, type=rw\n      \"Key manager operation selection. All values not enumerated below behave the same as disable\"\n  Control_Shadowed_Operation_Advance (Value): value=0x0\n      \"Advance key manager state. Advances key manager to the next stage. If key manager is already at last functional state, the advance operation is equivalent to the disable operation.\"\n  Control_Shadowed_Operation_Disable (Value): value=0x4\n      \"Disables key manager operation and moves it to the disabled state. Note the disabled state is terminal and cannot be recovered without a reset.\"\n  Control_Shadowed_Operation_Generate_Hw_Output (Value): value=0x3\n      \"Generates a key manager output that is visible only to hardware crypto blocks.\"\n  Control_Shadowed_Operation_Generate_Id (Value): value=0x1\n      \"Generates an identity seed from the current state.\"\n  Control_Shadowed_Operation_Generate_Sw_Output (Value): value=0x2\n      \"Generates a key manager output that is visible to software from the current state.\"\n  Control_Shadowed_Reserved_11:8 (Field): bits=11:8\n      \"Reserved\"\n  Control_Shadowed_Reserved_31:14 (Field): bits=31:14\n      \"Reserved\"\n  Control_Shadowed_Reserved_3:0 (Field): bits=3:0\n      \"Reserved\"",
+        "graph": "registers",
+        "node_count": 21
+      },
+      "name": "intent_ai_register_control_shadowed_basic",
+      "observability": [
+        "Monitor CONTROL_SHADOWED register read data outputs for OPERATION, CDI_SEL, DEST_SEL, and reserved bits.",
+        "Observe keymgr status signals for error or invalid state indications during CONTROL_SHADOWED accesses.",
+        "Monitor CFG_REGWEN_EN bit state to confirm CONTROL_SHADOWED register accessibility."
+      ],
+      "preconditions": [
+        "keymgr is powered and clocked with reset deasserted.",
+        "keymgr CFG_REGWEN register bit 0 (CFG_REGWEN_EN) is set to 1 to enable CONTROL_SHADOWED register accessibility."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Verify CFG_REGWEN_EN bit is set to 1 to enable CONTROL_SHADOWED register.",
+        "Write representative values to CONTROL_SHADOWED fields: OPERATION (bits 6:4), CDI_SEL (bit 7), and DEST_SEL (bits 13:12) using documented enumerated values.",
+        "For OPERATION field, exercise values: ADVANCE (0x0), GENERATE_ID (0x1), GENERATE_SW_OUTPUT (0x2), GENERATE_HW_OUTPUT (0x3), and DISABLE (0x4).",
+        "For CDI_SEL field, exercise values: SEALING_CDI (0x0) and ATTESTATION_CDI (0x1).",
+        "For DEST_SEL field, exercise values: NONE (0x0), AES (0x1), KMAC (0x2), and OTBN (0x3).",
+        "Read back CONTROL_SHADOWED register after each write to verify correct shadowing of OPERATION, CDI_SEL, and DEST_SEL fields.",
+        "Verify reserved bits (bits 3:0, 11:8, 31:14) remain unchanged or read as reset values."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived register DEBUG accesses and behaviors.",
+        "Verify register behavior matches documentation and RTL metadata.",
+        "Cover setting and clearing of all invalid input check flags in DEBUG register."
+      ],
+      "expected_checks": [
+        "DEBUG register reflects expected values consistent with keymgr internal state and configuration.",
+        "Each invalid input check flag (bits 0,1,2,3,4,5,6) is set when its corresponding error condition is induced.",
+        "Writing '1' to any set invalid input check flag bit clears that bit as per rw0c behavior.",
+        "No unexpected error or invalid state is observed in DEBUG register or keymgr module during stimulus.",
+        "DEBUG register behavior remains stable and consistent throughout the test."
+      ],
+      "feature": "DEBUG",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise keymgr DEBUG register behavior derived from local source evidence, verifying stable and consistent operation without unexpected errors or invalid states, including correct handling and clearing of all invalid input check flags.",
+      "knowledge_graph_facts": {
+        "anchor": "Debug",
+        "edge_count": 8,
+        "facts": "Relationships:\n  (Debug) -[HAS_FIELD]-> (Debug_Invalid_Creator_Seed)\n  (Debug) -[HAS_FIELD]-> (Debug_Invalid_Dev_Id)\n  (Debug) -[HAS_FIELD]-> (Debug_Invalid_Digest)\n  (Debug) -[HAS_FIELD]-> (Debug_Invalid_Health_State)\n  (Debug) -[HAS_FIELD]-> (Debug_Invalid_Key)\n  (Debug) -[HAS_FIELD]-> (Debug_Invalid_Key_Version)\n  (Debug) -[HAS_FIELD]-> (Debug_Invalid_Owner_Seed)\n  (Debug) -[HAS_FIELD]-> (Debug_Reserved)\n\nNodes:\n  Debug (Register): length=4, offset=0xf8, reset_default=0x0, reset_mask=0x7f\n      \"The register holds some debug information that may be convenient if keymgr misbehaves.\"\n  Debug_Invalid_Creator_Seed (Field): bits=0, reset=0x0, type=rw0c\n      \"Creator seed failed input checks during operation\"\n  Debug_Invalid_Dev_Id (Field): bits=2, reset=0x0, type=rw0c\n      \"Device ID failed input checks during operation\"\n  Debug_Invalid_Digest (Field): bits=6, reset=0x0, type=rw0c\n      \"ROM digest failed input checks during operation\"\n  Debug_Invalid_Health_State (Field): bits=3, reset=0x0, type=rw0c\n      \"Health state failed input checks during operation\"\n  Debug_Invalid_Key (Field): bits=5, reset=0x0, type=rw0c\n      \"Key fed to kmac failed input checks during operation\"\n  Debug_Invalid_Key_Version (Field): bits=4, reset=0x0, type=rw0c\n      \"Key version failed input checks during operation\"\n  Debug_Invalid_Owner_Seed (Field): bits=1, reset=0x0, type=rw0c\n      \"Owner seed failed input checks during operation\"\n  Debug_Reserved (Field): bits=31:7\n      \"Reserved\"",
+        "graph": "registers",
+        "node_count": 9
+      },
+      "name": "intent_ai_register_debug_basic",
+      "observability": [
+        "DEBUG register read data and status signals, including individual invalid input check flags at bits 0,1,2,3,4,5,6.",
+        "Keymgr internal state as reflected by DEBUG register outputs.",
+        "Absence of error or invalid state indicators during test."
+      ],
+      "preconditions": [
+        "keymgr module is instantiated and powered.",
+        "keymgr is reset to a known initial state.",
+        "DEBUG register is accessible via the keymgr register interface."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure keymgr into a mode that enables observation of the DEBUG register as applicable.",
+        "Perform register accesses to DEBUG using documented or RTL-visible controls to drive representative stimulus.",
+        "Induce conditions that trigger each invalid input check flag in the DEBUG register fields: Debug_Invalid_Creator_Seed, Debug_Invalid_Dev_Id, Debug_Invalid_Digest, Debug_Invalid_Health_State, Debug_Invalid_Key, Debug_Invalid_Key_Version, and Debug_Invalid_Owner_Seed.",
+        "Read the DEBUG register after each induced condition to verify the corresponding invalid flag is set.",
+        "Write '1' to each set invalid flag bit to clear it, verifying the rw0c (read-write-one-to-clear) behavior.",
+        "Monitor DEBUG register outputs for stability and consistency during stimulus application."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover ERR_CODE register updates for Err_Code_Invalid_Kmac_Input, Err_Code_Invalid_Op, and Err_Code_Invalid_Shadow_Update fields.",
+        "Verify write-1-to-clear behavior for each ERR_CODE field.",
+        "Verify reserved bits in ERR_CODE register remain zero."
+      ],
+      "expected_checks": [
+        "ERR_CODE.Err_Code_Invalid_Kmac_Input field is set to 1 when invalid data is issued to the kmac interface and clears on write-1-to-clear.",
+        "ERR_CODE.Err_Code_Invalid_Op field is set to 1 when an invalid operation is issued to the key manager and clears on write-1-to-clear.",
+        "ERR_CODE.Err_Code_Invalid_Shadow_Update field is set to 1 when an error occurs during shadow register updates and clears on write-1-to-clear.",
+        "ERR_CODE.Err_Code_Reserved bits remain unchanged and read as zero.",
+        "No unexpected error or invalid state is observed during ERR_CODE updates."
+      ],
+      "feature": "ERR_CODE",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise keymgr ERR_CODE register behavior by configuring keymgr to enable ERR_CODE updates and driving stimulus to trigger ERR_CODE changes, verifying each ERR_CODE field behavior.",
+      "knowledge_graph_facts": {
+        "anchor": "Err_Code",
+        "edge_count": 4,
+        "facts": "Relationships:\n  (Err_Code) -[HAS_FIELD]-> (Err_Code_Invalid_Kmac_Input)\n  (Err_Code) -[HAS_FIELD]-> (Err_Code_Invalid_Op)\n  (Err_Code) -[HAS_FIELD]-> (Err_Code_Invalid_Shadow_Update)\n  (Err_Code) -[HAS_FIELD]-> (Err_Code_Reserved)\n\nNodes:\n  Err_Code (Register): length=4, offset=0xf0, reset_default=0x0, reset_mask=0x7\n      \"Key manager error code.\"\n  Err_Code_Invalid_Kmac_Input (Field): bits=1, reset=0x0, type=rw1c\n      \"Invalid data issued to kmac interface, synchronous error\"\n  Err_Code_Invalid_Op (Field): bits=0, reset=0x0, type=rw1c\n      \"Invalid operation issued to key manager, synchronous error\"\n  Err_Code_Invalid_Shadow_Update (Field): bits=2, reset=0x0, type=rw1c\n      \"An error observed during shadow register updates, asynchronous error\"\n  Err_Code_Reserved (Field): bits=31:3\n      \"Reserved\"",
+        "graph": "registers",
+        "node_count": 5
+      },
+      "name": "intent_ai_register_err_code_basic",
+      "observability": [
+        "ERR_CODE register read and write interface to observe and clear error fields.",
+        "Control registers that enable ERR_CODE updates.",
+        "Stimulus interfaces that can trigger invalid kmac input, invalid operations, and shadow update errors."
+      ],
+      "preconditions": [
+        "keymgr is powered on and reset is deasserted.",
+        "keymgr is configured into a mode that allows ERR_CODE to be updated and observed."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure keymgr control registers to enable ERR_CODE updates.",
+        "Drive stimulus that triggers an invalid data input to the kmac interface to set Err_Code_Invalid_Kmac_Input.",
+        "Drive stimulus that triggers an invalid operation to the key manager to set Err_Code_Invalid_Op.",
+        "Drive stimulus that triggers an error during shadow register updates to set Err_Code_Invalid_Shadow_Update.",
+        "Read the ERR_CODE register after each stimulus to observe the corresponding field updates."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover all documented FAULT_STATUS fields: Fault_Status_Cmd, Fault_Status_Ctrl_Fsm_Chk, Fault_Status_Ctrl_Fsm_Cnt, Fault_Status_Ctrl_Fsm_Intg, Fault_Status_Key_Ecc, Fault_Status_Kmac_Done, Fault_Status_Kmac_Fsm, Fault_Status_Kmac_Op, Fault_Status_Kmac_Out, Fault_Status_Regfile_Intg, Fault_Status_Reseed_Cnt, Fault_Status_Shadow, Fault_Status_Side_Ctrl_Fsm, and Fault_Status_Side_Ctrl_Sel.",
+        "Verify correct fault classification as synchronous or asynchronous per field documentation.",
+        "Verify reserved bits (31:14) remain unchanged."
+      ],
+      "expected_checks": [
+        "Each FAULT_STATUS field updates correctly in response to its corresponding fault stimulus.",
+        "No unexpected error or invalid state is observed in FAULT_STATUS during the test.",
+        "FAULT_STATUS register reset value is 0x0 and reset mask is 0x3fff, ensuring reserved bits remain unaffected.",
+        "FAULT_STATUS behavior is stable and consistent with the documented asynchronous and synchronous fault types for each field."
+      ],
+      "feature": "FAULT_STATUS",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise keymgr register behavior for FAULT_STATUS by configuring keymgr and verifying each documented FAULT_STATUS field updates correctly in response to fault conditions.",
+      "knowledge_graph_facts": {
+        "anchor": "Fault_Status",
+        "edge_count": 15,
+        "facts": "Relationships:\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Cmd)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Ctrl_Fsm_Chk)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Ctrl_Fsm_Cnt)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Ctrl_Fsm_Intg)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Key_Ecc)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Kmac_Done)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Kmac_Fsm)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Kmac_Op)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Kmac_Out)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Regfile_Intg)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Reseed_Cnt)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Reserved)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Shadow)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Side_Ctrl_Fsm)\n  (Fault_Status) -[HAS_FIELD]-> (Fault_Status_Side_Ctrl_Sel)\n\nNodes:\n  Fault_Status (Register): length=4, offset=0xf4, reset_default=0x0, reset_mask=0x3fff\n      \"This register represents both synchronous and asynchronous fatal faults.\"\n  Fault_Status_Cmd (Field): bits=0, reset=0x0, type=ro\n      \"A non-onehot command was seen in kmac, asynchronous fault.\"\n  Fault_Status_Ctrl_Fsm_Chk (Field): bits=8, reset=0x0, type=ro\n      \"Control FSM cross check error, asynchronous fault\"\n  Fault_Status_Ctrl_Fsm_Cnt (Field): bits=9, reset=0x0, type=ro\n      \"Control FSM counter integrity error, asynchronous fault\"\n  Fault_Status_Ctrl_Fsm_Intg (Field): bits=7, reset=0x0, type=ro\n      \"Control FSM integrity error, asynchronous fault\"\n  Fault_Status_Key_Ecc (Field): bits=13, reset=0x0, type=ro\n      \"Secret key ecc error, asynchronous fault\"\n  Fault_Status_Kmac_Done (Field): bits=2, reset=0x0, type=ro\n      \"The kmac transfer interface encountered an unexpected done, asynchronous fault.\"\n  Fault_Status_Kmac_Fsm (Field): bits=1, reset=0x0, type=ro\n      \"The kmac transfer interface FSM is in an invalid state, asynchronous fault.\"\n  Fault_Status_Kmac_Op (Field): bits=3, reset=0x0, type=ro\n      \"KMAC reported an error during keymgr usage, this should never happen - synchronous fault.\"\n  Fault_Status_Kmac_Out (Field): bits=4, reset=0x0, type=ro\n      \"KMAC data returned as all 0's or all 1's - synchronous fault\"\n  Fault_Status_Regfile_Intg (Field): bits=5, reset=0x0, type=ro\n      \"Register file integrity error, asynchronous fault\"\n  Fault_Status_Reseed_Cnt (Field): bits=10, reset=0x0, type=ro\n      \"Reseed counter integrity error, asynchronous fault\"\n  Fault_Status_Reserved (Field): bits=31:14\n      \"Reserved\"\n  Fault_Status_Shadow (Field): bits=6, reset=0x0, type=ro\n      \"Shadow copy storage error, asynchronous fault\"\n  Fault_Status_Side_Ctrl_Fsm (Field): bits=11, reset=0x0, type=ro\n      \"Sideload control FSM integrity error, asynchronous fault\"\n  Fault_Status_Side_Ctrl_Sel (Field): bits=12, reset=0x0, type=ro\n      \"Sideload control key select error, synchronous fault\"",
+        "graph": "registers",
+        "node_count": 16
+      },
+      "name": "intent_ai_register_fault_status_basic",
+      "observability": [
+        "Readback of the entire 32-bit FAULT_STATUS register at offset 0xf4 to verify individual fault fields.",
+        "Monitoring of keymgr internal state and fault injection points as needed to confirm fault status correctness for each field."
+      ],
+      "preconditions": [
+        "keymgr is powered and reset to a known good state.",
+        "keymgr is configured into a mode that enables FAULT_STATUS to reflect fault conditions."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure keymgr into a mode that makes FAULT_STATUS observable when applicable.",
+        "Drive representative stimulus through the register FAULT_STATUS using documented or RTL-visible controls to trigger faults corresponding to each FAULT_STATUS field.",
+        "Monitor FAULT_STATUS register fields for expected fault indication changes during stimulus application, including Fault_Status_Cmd, Fault_Status_Ctrl_Fsm_Chk, Fault_Status_Ctrl_Fsm_Cnt, Fault_Status_Ctrl_Fsm_Intg, Fault_Status_Key_Ecc, Fault_Status_Kmac_Done, Fault_Status_Kmac_Fsm, Fault_Status_Kmac_Op, Fault_Status_Kmac_Out, Fault_Status_Regfile_Intg, Fault_Status_Reseed_Cnt, Fault_Status_Shadow, Fault_Status_Side_Ctrl_Fsm, and Fault_Status_Side_Ctrl_Sel."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived data_path aes_key behavior as documented.",
+        "Verify data path extraction matches documentation and spec metadata."
+      ],
+      "expected_checks": [
+        "Keymgr transitions to expected states during aes_key derivation without error.",
+        "aes_key_o output signal reflects correct derived key data consistent with source evidence.",
+        "No unexpected error or invalid state is observed during the test.",
+        "Keymgr interrupt 'op_done' is asserted upon completion of aes_key derivation if applicable."
+      ],
+      "feature": "aes_key",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise keymgr data_path behavior for aes_key derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Aes_Key",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Keymgr) -[CONNECTS_TO]-> (Aes_Key)\n\nNodes:\n  Aes_Key (Signal): act=req, type=uni, width=1\n      ports: aes_key_o (output, hw_key_req_t)\n  Keymgr (Module)",
+        "graph": "interfaces",
+        "node_count": 2
+      },
+      "name": "intent_ai_data_path_aes_key_basic",
+      "observability": [
+        "Monitor keymgr TLUL interface for configuration and status registers.",
+        "Observe aes_key_o output signal from keymgr module.",
+        "Check keymgr interrupt signals related to operation completion.",
+        "Verify no error or fault status registers are set during test."
+      ],
+      "preconditions": [
+        "Keymgr is powered and reset to a known good state.",
+        "Keymgr configuration registers are accessible via TLUL interface.",
+        "No error or invalid state is present in keymgr prior to test."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure keymgr into a mode that enables aes_key data path visibility using documented control registers.",
+        "Drive the aes_key_o signal by asserting its act=req uni-directional output port through TLUL transactions that trigger aes_key derivation and output.",
+        "Monitor keymgr outputs related to aes_key during and after stimulus application."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived data_path EDN behavior as documented.",
+        "Verify keymgr correctly interfaces with EDN data_path signals edn_o (edn_req_t) and edn_i (edn_rsp_t).",
+        "Confirm keymgr transitions through expected states during EDN operation."
+      ],
+      "expected_checks": [
+        "Keymgr correctly asserts edn_o signal with valid edn_req_t format when configured for EDN data_path operation.",
+        "Keymgr receives and processes edn_i responses with valid edn_rsp_t format without error or invalid state.",
+        "No unexpected error or fault status is observed in keymgr registers during EDN operation.",
+        "Keymgr operation done interrupt (intr_op_done_o) is asserted upon completion of EDN data_path operation."
+      ],
+      "feature": "edn",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise keymgr data_path behavior for edn derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Edn",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Keymgr) -[CONNECTS_TO]-> (Edn)\n\nNodes:\n  Edn (Signal): act=req, type=req_rsp, width=1\n      ports: edn_o (output, edn_pkg::edn_req_t); edn_i (input, edn_pkg::edn_rsp_t)\n  Keymgr (Module)",
+        "graph": "interfaces",
+        "node_count": 2
+      },
+      "name": "intent_ai_data_path_edn_basic",
+      "observability": [
+        "Monitor keymgr EDN request output signal edn_o (edn_req_t).",
+        "Monitor keymgr EDN response input signal edn_i (edn_rsp_t).",
+        "Observe keymgr status and error registers (WORKING_STATE, OP_STATUS, ERR_CODE, FAULT_STATUS).",
+        "Observe interrupt signal intr_op_done_o indicating operation completion."
+      ],
+      "preconditions": [
+        "keymgr is powered and reset to a known good state.",
+        "EDN interface signals edn_o (output, edn_req_t) and edn_i (input, edn_rsp_t) are connected and functional.",
+        "Keymgr configuration registers are accessible via TLUL interface."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure keymgr control registers to enable EDN data_path operation.",
+        "Drive EDN requests through keymgr by asserting edn_o signal with valid edn_req_t values to initiate EDN operations.",
+        "Provide EDN responses to keymgr via edn_i signal with valid edn_rsp_t values during the operation.",
+        "Monitor keymgr outputs and EDN response signals during the operation."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived data_path flash behavior as documented.",
+        "Ensure data path extracted from documentation/spec metadata is exercised."
+      ],
+      "expected_checks": [
+        "Verify that keymgr processes flash data correctly without entering error or invalid states.",
+        "Check that no unexpected errors or faults are reported in ERR_CODE or FAULT_STATUS registers during flash data_path operation.",
+        "Confirm that keymgr output signals related to flash data_path reflect expected behavior consistent with source evidence."
+      ],
+      "feature": "flash",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise keymgr data_path behavior for flash derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Flash",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Keymgr) -[CONNECTS_TO]-> (Flash)\n\nNodes:\n  Flash (Signal): act=rcv, type=uni, width=1\n      ports: flash_i (input, flash_ctrl_pkg::keymgr_flash_t)\n  Keymgr (Module)",
+        "graph": "interfaces",
+        "node_count": 2
+      },
+      "name": "intent_ai_data_path_flash_basic",
+      "observability": [
+        "Monitor keymgr status and error registers (e.g., WORKING_STATE, OP_STATUS, ERR_CODE, FAULT_STATUS).",
+        "Observe keymgr output signals related to flash data_path.",
+        "Capture flash_i input stimulus of type flash_ctrl_pkg::keymgr_flash_t and corresponding keymgr responses."
+      ],
+      "preconditions": [
+        "Keymgr is powered and reset to a known good state.",
+        "Flash input interface (flash_i) is connected and ready to provide valid flash data of type flash_ctrl_pkg::keymgr_flash_t with width 1.",
+        "Keymgr configuration registers are accessible for mode configuration."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure keymgr control registers to enable flash data_path observation mode.",
+        "Apply representative flash data stimulus through the flash_i input interface using documented or RTL-visible controls, ensuring the stimulus conforms to the flash_ctrl_pkg::keymgr_flash_t type and width 1.",
+        "Trigger keymgr operations that utilize flash data_path to process the input flash data."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived data_path kmac_data including both input (kmac_data_i) and output (kmac_data_o) ports.",
+        "Data path extracted from documentation/spec metadata focusing on kmac_pkg::app_req_t and kmac_pkg::app_rsp_t interface types."
+      ],
+      "expected_checks": [
+        "Verify that kmac_data output signals on kmac_data_o correctly reflect the driven kmac_data_i stimulus according to the req_rsp protocol.",
+        "Confirm no unexpected error or invalid state is observed during kmac_data operation.",
+        "Check that kmac_data signal width is 1 and that the act field behaves as req as specified."
+      ],
+      "feature": "kmac_data",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise keymgr data_path behavior for kmac_data derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Kmac_Data",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Keymgr) -[CONNECTS_TO]-> (Kmac_Data)\n\nNodes:\n  Keymgr (Module)\n  Kmac_Data (Signal): act=req, type=req_rsp, width=1\n      ports: kmac_data_o (output, kmac_pkg::app_req_t); kmac_data_i (input, kmac_pkg::app_rsp_t)",
+        "graph": "interfaces",
+        "node_count": 2
+      },
+      "name": "intent_ai_data_path_kmac_data_basic",
+      "observability": [
+        "Monitor kmac_data output signals on kmac_data_o for correctness.",
+        "Observe keymgr status and error registers to confirm stable and consistent behavior during kmac_data transactions."
+      ],
+      "preconditions": [
+        "Keymgr is powered and reset to a known good state.",
+        "Keymgr is configured into a mode that enables kmac_data path visibility."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure keymgr into a mode that makes kmac_data observable when applicable.",
+        "Drive representative stimulus through the data_path kmac_data using documented or RTL-visible controls, specifically by applying valid kmac_pkg::app_rsp_t inputs to kmac_data_i.",
+        "Monitor the kmac_data_o output port of type kmac_pkg::app_req_t for response signals."
+      ]
+    },
+    {
+      "coverage_goals": [
+        "Cover data_path behavior with kmac_en_masking_i deasserted (0) and asserted (1).",
+        "Ensure transitions on kmac_en_masking_i input port are exercised and corresponding data_path responses are observed."
+      ],
+      "expected_checks": [
+        "Verify that keymgr data_path behavior changes according to the value of kmac_en_masking_i input signal.",
+        "Confirm no unexpected errors or invalid states occur during operation with kmac_en_masking_i asserted or deasserted.",
+        "Check that keymgr output signals related to kmac_en_masking, including kmac_data_o, reflect the applied masking stimulus."
+      ],
+      "feature": "kmac_en_masking",
+      "generation_mode": "openai_kg_enriched",
+      "intent": "Exercise keymgr data_path behavior for kmac_en_masking derived from local source evidence.",
+      "knowledge_graph_facts": {
+        "anchor": "Kmac_En_Masking",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Keymgr) -[CONNECTS_TO]-> (Kmac_En_Masking)\n\nNodes:\n  Keymgr (Module)\n  Kmac_En_Masking (Signal): act=rcv, type=uni, width=1\n      ports: kmac_en_masking_i (input, logic)",
+        "graph": "interfaces",
+        "node_count": 2
+      },
+      "name": "intent_ai_data_path_kmac_en_masking_basic",
+      "observability": [
+        "Monitor kmac_en_masking_i input signal at the keymgr module input port.",
+        "Observe keymgr kmac_data_o output and related data_path signals for changes correlated with kmac_en_masking_i signal values.",
+        "Check status and error registers for absence of faults during operation with kmac_en_masking_i toggled."
+      ],
+      "preconditions": [
+        "Keymgr is powered and reset to a known good state.",
+        "Keymgr configuration registers are accessible via TLUL interface.",
+        "kmac_en_masking feature is enabled in the keymgr RTL parameterization.",
+        "kmac_en_masking_i input port is connected and can be driven."
+      ],
+      "priority": "P2",
+      "source_citations": [
+        {
+          "path": "data/opentitan/hw/ip/keymgr/data/keymgr.hjson",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/README.md",
+          "section": null
+        },
+        {
+          "path": "data/opentitan/hw/ip/keymgr/doc/interfaces.md",
+          "section": null
+        }
+      ],
+      "source_testpoint": null,
+      "stimulus_steps": [
+        "Configure keymgr into a mode that enables kmac_en_masking signal to be observable.",
+        "Drive kmac_en_masking_i input signal with both logic 0 and logic 1 values to exercise masking behavior.",
+        "Apply stimulus through the kmac_data data_path using documented or RTL-visible controls to activate kmac_en_masking functionality."
+      ]
+    }
+  ],
+  "ip_name": "keymgr",
+  "kg_facts_count": 10,
+  "review_notes": [
+    "Review each intent for functional correctness, source traceability, and readiness for downstream SystemVerilog test case generation.",
+    "This artifact is a planning deliverable; no simulation result or verification signoff is claimed."
+  ]
+}

@@ -1,0 +1,419 @@
+- V e r i l a t i o n   R e p o r t: Verilator 5.050 2026-07-01 rev conda-forge build 0
+- Verilator: Built from 28.131 MB sources in 74 modules, into 2.945 MB in 9 C++ files needing 0.000 MB
+- Verilator: Walltime 0.326 s (elab=0.049, cvt=0.200, bld=0.000); cpu 0.318 s on 1 threads; allocated 60.930 MB
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_alert_pkg.sv:5:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    5 | package prim_alert_pkg;
+      |         ^~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+                       ... For warning description see https://verilator.org/warn/TIMESCALEMOD?v=5.050
+                       ... Use "/* verilator lint_off TIMESCALEMOD */" and lint_on around source to disable this message.
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_ascon_pkg.sv:5:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    5 | package prim_ascon_pkg;
+      |         ^~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_cipher_pkg.sv:17:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   17 | package prim_cipher_pkg;
+      |         ^~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_count_pkg.sv:5:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    5 | package prim_count_pkg;
+      |         ^~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_esc_pkg.sv:5:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    5 | package prim_esc_pkg;
+      |         ^~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_mubi_pkg.sv:15:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   15 | package prim_mubi_pkg;
+      |         ^~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_pad_wrapper_pkg.sv:5:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    5 | package prim_pad_wrapper_pkg;
+      |         ^~~~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_secded_pkg.sv:8:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    8 | package prim_secded_pkg;
+      |         ^~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_sha2_pkg.sv:6:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    6 | package prim_sha2_pkg;
+      |         ^~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_subreg_pkg.sv:5:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    5 | package prim_subreg_pkg;
+      |         ^~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_trivium_pkg.sv:5:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    5 | package prim_trivium_pkg;
+      |         ^~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_util_pkg.sv:9:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    9 | package prim_util_pkg;
+      |         ^~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/uart/rtl/uart_reg_pkg.sv:7:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | package uart_reg_pkg;
+      |         ^~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/tlul/rtl/tlul_pkg.sv:6:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    6 | package tlul_pkg;
+      |         ^~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/top_earlgrey/rtl/top_pkg.sv:6:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    6 | package top_pkg;
+      |         ^~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/top_earlgrey/rtl/autogen/top_racl_pkg.sv:12:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   12 | package top_racl_pkg;
+      |         ^~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_alert_sender.sv:44:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   44 | module prim_alert_sender
+      |        ^~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_sparse_fsm_flop.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_sparse_fsm_flop #(
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/uart/rtl/uart_core.sv:10:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   10 | module uart_core (
+      |        ^~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/uart/rtl/uart_reg_top.sv:9:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    9 | module uart_reg_top
+      |        ^~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_fifo_sync.sv:14:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   14 | module prim_fifo_sync #(
+      |        ^~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim_generic/rtl/prim_flop_2sync.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_flop_2sync #(
+      |        ^~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_intr_hw.sv:19:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   19 | module prim_intr_hw # (
+      |        ^~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/uart/rtl/uart_rx.sv:8:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    8 | module uart_rx (
+      |        ^~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/uart/rtl/uart_tx.sv:8:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    8 | module uart_tx (
+      |        ^~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim_generic/rtl/prim_flop.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_flop #(
+      |        ^~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_onehot_enc.sv:8:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    8 | module prim_onehot_enc #(
+      |        ^~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_reg_we_check.sv:10:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   10 | module prim_reg_we_check #(
+      |        ^~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_subreg.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_subreg
+      |        ^~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_subreg_ext.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_subreg_ext #(
+      |        ^~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/tlul/rtl/tlul_adapter_reg.sv:95:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   95 | module tlul_adapter_reg
+      |        ^~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/tlul/rtl/tlul_cmd_intg_chk.sv:11:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   11 | module tlul_cmd_intg_chk import tlul_pkg::*; (
+      |        ^~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/tlul/rtl/tlul_rsp_intg_gen.sv:24:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   24 | module tlul_rsp_intg_gen import tlul_pkg::*; #(
+      |        ^~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_diff_decode.sv:20:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   20 | module prim_diff_decode #(
+      |        ^~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_sec_anchor_buf.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_sec_anchor_buf #(
+      |        ^~~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_sec_anchor_flop.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_sec_anchor_flop #(
+      |        ^~~~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_fifo_sync_cnt.sv:9:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    9 | module prim_fifo_sync_cnt #(
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_cdc_rand_delay.sv:17:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   17 | module prim_cdc_rand_delay #(
+      |        ^~~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim_generic/rtl/prim_buf.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_buf #(
+      |        ^~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_onehot_check.sv:21:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   21 | module prim_onehot_check #(
+      |        ^~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_subreg_arb.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_subreg_arb
+      |        ^~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/tlul/rtl/tlul_err.sv:8:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    8 | module tlul_err import tlul_pkg::*; (
+      |        ^~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_secded_inv_64_57_dec.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_secded_inv_64_57_dec (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/tlul/rtl/tlul_data_integ_dec.sv:11:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   11 | module tlul_data_integ_dec import tlul_pkg::*; (
+      |        ^~~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_secded_inv_64_57_enc.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_secded_inv_64_57_enc (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/tlul/rtl/tlul_data_integ_enc.sv:11:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   11 | module tlul_data_integ_enc import tlul_pkg::*; (
+      |        ^~~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim_generic/rtl/prim_xnor2.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_xnor2 #(
+      |        ^~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_count.sv:28:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   28 | module prim_count
+      |        ^~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_secded_inv_39_32_dec.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_secded_inv_39_32_dec (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/prim/rtl/prim_secded_inv_39_32_enc.sv:7:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    7 | module prim_secded_inv_39_32_enc (
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/ip/uart/rtl/uart.sv:9:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    9 | module uart
+      |        ^~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: data/opentitan/hw/vendor/pulp_riscv_dbg/src/dmi_jtag.sv:19:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+   19 | module dmi_jtag #(
+      |        ^~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_pkg.sv:1:9: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | package tb_pkg;
+      |         ^~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/driver.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module driver (
+      |        ^~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/monitor.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module monitor (
+      |        ^~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/scoreboard.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module scoreboard (
+      |        ^~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases (
+      |        ^~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_01.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_01 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_02.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_02 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_03.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_03 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_04.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_04 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_05.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_05 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_06.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_06 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_07.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_07 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_08.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_08 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_09.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_09 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_10.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_10 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_11.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_11 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~
+%Warning-TIMESCALEMOD: outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_12.sv:1:8: Timescale missing on this module as other modules have it (IEEE 1800-2023 3.14.2.3)
+    1 | module test_cases_part_12 (
+      |        ^~~~~~~~~~~~~~~~~~
+                       outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv:3:8: ... Location of module with timescale
+    3 | module tb_top;
+      |        ^~~~~~

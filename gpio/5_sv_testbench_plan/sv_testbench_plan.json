@@ -1,0 +1,1228 @@
+{
+  "assumptions": [
+    "DUT exposes a register bus; generated TB should include a bus driver/BFM or a compile-safe interface stub before behavioral tests are attempted.",
+    "Future generated tests should target the IP DUT module while using all indexed RTL files as implementation context."
+  ],
+  "clock_ports": [
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "input",
+      "name": "clk_i",
+      "role": "clock",
+      "width": "1"
+    }
+  ],
+  "driven_input_ports": [
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "input",
+      "name": "strap_en_i",
+      "role": "input",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": "tlul_pkg::tl_h2d_t",
+      "direction": "input",
+      "name": "tl_i",
+      "role": "input",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": "prim_alert_pkg::alert_rx_t [NumAlerts-1:0]",
+      "direction": "input",
+      "name": "alert_rx_i",
+      "role": "input",
+      "width": "[NumAlerts-1:0]"
+    },
+    {
+      "active_low": null,
+      "data_type": "top_racl_pkg::racl_policy_vec_t",
+      "direction": "input",
+      "name": "racl_policies_i",
+      "role": "input",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "input",
+      "name": "cio_gpio_i",
+      "role": "input",
+      "width": "[NumIOs-1:0]"
+    }
+  ],
+  "dut_file": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/rtl/gpio.sv",
+  "dut_module": "gpio",
+  "dut_module_header": "module gpio import gpio_pkg::*; import gpio_reg_pkg::*; #( parameter logic [NumAlerts-1:0] AlertAsyncOn = {NumAlerts{1'b1}}, parameter int unsigned AlertSkewCycles = 1, parameter bit GpioAsHwStrapsEn = 1, parameter bit GpioAsyncOn = 1, parameter bit EnableRacl = 1'b0, parameter bit RaclErrorRsp = 1'b1, parameter top_racl_pkg::racl_policy_sel_t RaclPolicySelVec[NumRegs] = '{NumRegs{0}} ) ( input clk_i, input rst_ni, input strap_en_i, output gpio_straps_t sampled_straps_o, input tlul_pkg::tl_h2d_t tl_i, output tlul_pkg::tl_d2h_t tl_o, output logic [NumIOs-1:0] intr_gpio_o, input prim_alert_pkg::alert_rx_t [NumAlerts-1:0] alert_rx_i, output prim_alert_pkg::alert_tx_t [NumAlerts-1:0] alert_tx_o, input top_racl_pkg::racl_policy_vec_t racl_policies_i, output top_racl_pkg::racl_error_log_t racl_error_o, input [NumIOs-1:0] cio_gpio_i, output logic [NumIOs-1:0] cio_gpio_o, output logic [NumIOs-1:0] cio_gpio_en_o );",
+  "dut_parameters": [
+    {
+      "name": "GpioAsHwStrapsEn",
+      "value": "1"
+    },
+    {
+      "name": "GpioAsyncOn",
+      "value": "1"
+    },
+    {
+      "name": "EnableRacl",
+      "value": "1'b0"
+    },
+    {
+      "name": "RaclErrorRsp",
+      "value": "1'b1"
+    }
+  ],
+  "enrichment": {
+    "accepted": true,
+    "accepted_claims": [
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.driver_sequence: After reset deassertion, drive strap_en_i input high for one cycle to trigger sampling of GPIO input data into HW_STRAPS_DATA_IN register.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.driver_sequence: Before asserting strap_en_i, drive cio_gpio_i inputs to known deterministic values to ensure predictable sampled data.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.driver_sequence: After one cycle of strap_en_i high, drive strap_en_i low to complete the sampling trigger.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.driver_sequence: Use the tlul_register_bus interface to read the HW_STRAPS_DATA_IN_VALID register and verify the Hw_Straps_Data_In_Valid bit is set to 1.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.driver_sequence: Use the tlul_register_bus interface to read the HW_STRAPS_DATA_IN register and verify it contains the sampled GPIO input data.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.monitor_points: Observe HW_STRAPS_DATA_IN_VALID register read responses through the tlul_register_bus monitor starting after the strap_en_i assertion step and continuing until the valid bit is confirmed set.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.monitor_points: Observe HW_STRAPS_DATA_IN register read responses through the tlul_register_bus monitor starting after the strap_en_i assertion step and continuing until the sampled data is verified.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.monitor_points: Continuously monitor cio_gpio_i input signals through the external_pins interface from before strap_en_i assertion to ensure known input values during sampling.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.scoreboard_checks: Check that HW_STRAPS_DATA_IN_VALID register bit 0 (Hw_Straps_Data_In_Valid) is 0 after reset and before strap_en_i assertion.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.scoreboard_checks: Check that after strap_en_i is asserted high for one cycle, HW_STRAPS_DATA_IN_VALID bit 0 is set to 1 indicating valid sampled data.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.scoreboard_checks: Check that HW_STRAPS_DATA_IN register bits [31:0] contain the GPIO input data sampled at the first strap_en_i high cycle after reset.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.scoreboard_checks: Check that reserved bits [31:1] of HW_STRAPS_DATA_IN_VALID register remain at reset value 0.",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.target_signals: strap_en_i",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.target_signals: cio_gpio_i",
+      "test_002_intent_ai_register_hw_straps_data_in_valid_basic.target_registers: HW_STRAPS_DATA_IN",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.driver_sequence: At test start, drive 'strap_en_i' to 0 to disable hardware straps and allow software control.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.driver_sequence: Use the 'tlul_register_bus' interface to write to the 'INTR_ENABLE' register, setting bits for the GPIO inputs under test to enable interrupts.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.driver_sequence: Use the 'tlul_register_bus' interface to write to the 'INTR_CTRL_EN_FALLING' register, setting the same bits to enable falling edge interrupt detection on those GPIO inputs.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.driver_sequence: Drive the 'cio_gpio_i' input signals from high to low on the selected GPIO inputs to generate falling edge events.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.driver_sequence: Continue driving 'cio_gpio_i' inputs as needed to trigger falling edges on enabled inputs.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.monitor_points: Observe the 'intr_gpio_o' interrupt output signals through the 'interrupts' interface group monitor starting after driving the falling edge on 'cio_gpio_i' inputs.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.monitor_points: Monitor the 'INTR_STATE' register via the 'tlul_register_bus' interface group monitor starting after the falling edge event is driven on 'cio_gpio_i' inputs, capturing the register read response.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.monitor_points: Monitor the 'INTR_CTRL_EN_FALLING' register via the 'tlul_register_bus' interface group monitor starting after the write to configure it, capturing the register read response.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.monitor_points: Monitor the 'INTR_ENABLE' register via the 'tlul_register_bus' interface group monitor starting after the write to configure it, capturing the register read response.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.monitor_points: Continuously monitor the 'racl_error_o' output through the 'racl' interface group monitor throughout the test to detect any access control errors.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.scoreboard_checks: Check that the 'INTR_CTRL_EN_FALLING' register bits reflect the configured falling edge interrupt enable state by reading back the register via the 'tlul_register_bus'.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.scoreboard_checks: Check that the 'INTR_ENABLE' register bits are set correctly by reading back the register via the 'tlul_register_bus'.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.scoreboard_checks: Verify that a falling edge on a GPIO input with both 'INTR_ENABLE[i]' and 'INTR_CTRL_EN_FALLING[i]' set to 1 triggers the corresponding bit in the 'intr_gpio_o' interrupt output signal.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.scoreboard_checks: Verify that the corresponding bit in the 'INTR_STATE' register is set (rw1c) upon the falling edge event by reading the register via the 'tlul_register_bus'.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.scoreboard_checks: Verify no unexpected errors or invalid states occur during the test by monitoring 'racl_error_o' and ensuring no alerts or error signals are asserted.",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.target_signals: cio_gpio_i",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.target_signals: intr_gpio_o",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.target_signals: racl_error_o",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.target_registers: INTR_ENABLE",
+      "test_003_intent_ai_register_intr_ctrl_en_falling_basic.target_registers: INTR_STATE",
+      "test_008_intent_ai_register_data_in_basic.driver_sequence: Apply stable clock on clk_i and assert reset on rst_ni to initialize the gpio module.",
+      "test_008_intent_ai_register_data_in_basic.driver_sequence: Deassert reset and hold strap_en_i at 0 to disable hardware straps input for this test.",
+      "test_008_intent_ai_register_data_in_basic.driver_sequence: Drive cio_gpio_i input pins with representative 32-bit stimulus values to simulate gpio input signals.",
+      "test_008_intent_ai_register_data_in_basic.driver_sequence: Use the tlul_register_bus interface to perform a read transaction at offset 0x10 to read the DATA_IN register.",
+      "test_008_intent_ai_register_data_in_basic.monitor_points: Observe the DATA_IN register read response through the tlul_register_bus monitor starting after the read transaction in the driver_sequence.",
+      "test_008_intent_ai_register_data_in_basic.monitor_points: Continuously monitor cio_gpio_i input pins through the external_pins interface from the start of stimulus driving until test completion.",
+      "test_008_intent_ai_register_data_in_basic.scoreboard_checks: Check that the 32-bit DATA_IN register field bits 31:0 reflect exactly the driven cio_gpio_i input pins state.",
+      "test_008_intent_ai_register_data_in_basic.scoreboard_checks: Verify that the DATA_IN register value matches the gpio input pins with no unexpected errors or invalid states.",
+      "test_008_intent_ai_register_data_in_basic.scoreboard_checks: Confirm that after reset, the DATA_IN register value is 0x0 as per reset_default.",
+      "test_008_intent_ai_register_data_in_basic.target_signals: cio_gpio_i",
+      "test_010_intent_ai_register_direct_out_basic.driver_sequence: Apply stable clock on clk_i and assert reset rst_ni (active low) to initialize the gpio module.",
+      "test_010_intent_ai_register_direct_out_basic.driver_sequence: Deassert reset rst_ni to release gpio from reset and allow normal operation.",
+      "test_010_intent_ai_register_direct_out_basic.driver_sequence: Drive strap_en_i input to a value that enables observation of DIRECT_OUT register behavior as per preconditions.",
+      "test_010_intent_ai_register_direct_out_basic.driver_sequence: Use the tlul_register_bus interface to write 32-bit values to the DIRECT_OUT register at offset 0x14, specifically to the Direct_Out_Direct_Out field.",
+      "test_010_intent_ai_register_direct_out_basic.driver_sequence: After each write, perform a read transaction on the DIRECT_OUT register via the tlul_register_bus interface to verify the written value.",
+      "test_010_intent_ai_register_direct_out_basic.driver_sequence: Throughout the sequence, keep racl_policies_i tied off or at default since EnableRacl is 0 and no RACL errors are expected.",
+      "test_010_intent_ai_register_direct_out_basic.monitor_points: Observe the tl_o output port through the tlul_register_bus monitor starting from the first register write to capture read responses.",
+      "test_010_intent_ai_register_direct_out_basic.monitor_points: Monitor the cio_gpio_o and cio_gpio_en_o output ports continuously via the external_pins monitor to verify output signal updates after each DIRECT_OUT write.",
+      "test_010_intent_ai_register_direct_out_basic.monitor_points: Watch the racl_error_o output through the racl monitor from the start of the test to detect any access control errors.",
+      "test_010_intent_ai_register_direct_out_basic.monitor_points: Observe alert_tx_o and intr_gpio_o outputs through alerts and interrupts monitors respectively from test start to ensure no unexpected alerts or interrupts occur.",
+      "test_010_intent_ai_register_direct_out_basic.scoreboard_checks: Check that the value read back from the DIRECT_OUT register matches the last written 32-bit value in the Direct_Out_Direct_Out field.",
+      "test_010_intent_ai_register_direct_out_basic.scoreboard_checks: Verify that the gpio output signals cio_gpio_o and cio_gpio_en_o reflect the updated DIRECT_OUT register values accordingly.",
+      "test_010_intent_ai_register_direct_out_basic.scoreboard_checks: Confirm no racl_error_o signal is asserted during the register accesses.",
+      "test_010_intent_ai_register_direct_out_basic.scoreboard_checks: Ensure no unexpected alerts or interrupts (alert_tx_o, intr_gpio_o) are triggered during the test.",
+      "test_010_intent_ai_register_direct_out_basic.scoreboard_checks: Validate that the DIRECT_OUT register resets to 0x0 after reset as per reset_default and reset_mask.",
+      "test_010_intent_ai_register_direct_out_basic.target_signals: cio_gpio_o",
+      "test_010_intent_ai_register_direct_out_basic.target_signals: cio_gpio_en_o",
+      "test_010_intent_ai_register_direct_out_basic.target_signals: racl_error_o",
+      "test_010_intent_ai_register_direct_out_basic.target_signals: alert_tx_o",
+      "test_010_intent_ai_register_direct_out_basic.target_signals: intr_gpio_o",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.driver_sequence: After reset de-assertion (rst_ni high), drive strap_en_i input high for one cycle to trigger sampling of GPIO inputs as straps.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.driver_sequence: Drive representative values on cio_gpio_i inputs to simulate hardware strap inputs during the strap_en_i high cycle.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.driver_sequence: Hold strap_en_i low after the initial sampling cycle to prevent further sampling.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.driver_sequence: Use the tlul_register_bus interface to read the HW_STRAPS_DATA_IN register after sampling is triggered.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.monitor_points: Observe sampled_straps_o output through the external_pins group monitor starting after the first strap_en_i high cycle to capture latched strap inputs continuously until test end.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.monitor_points: Monitor HW_STRAPS_DATA_IN and HW_STRAPS_DATA_IN_VALID registers via the tlul_register_bus monitor starting after the TLUL read transaction to capture register values from the response.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.monitor_points: Watch racl_error_o output through the racl group monitor continuously during sampling and register read to detect unexpected errors.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.scoreboard_checks: Check that sampled_straps_o output matches the cio_gpio_i input values latched at the first strap_en_i high cycle after reset.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.scoreboard_checks: Verify that the HW_STRAPS_DATA_IN register read via TLUL matches the sampled_straps_o output value.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.scoreboard_checks: Confirm that HW_STRAPS_DATA_IN register value remains constant after the initial sampling cycle despite changes in cio_gpio_i or strap_en_i.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.scoreboard_checks: Verify that HW_STRAPS_DATA_IN_VALID register indicates valid strap data only after the first strap_en_i high cycle post-reset.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.scoreboard_checks: Ensure no racl_error_o or other error signals are asserted during sampling and register read.",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.target_signals: strap_en_i",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.target_signals: cio_gpio_i",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.target_signals: sampled_straps_o",
+      "test_011_intent_ai_register_hw_straps_data_in_basic.target_signals: racl_error_o",
+      "test_012_intent_ai_register_masked_oe_lower_basic.driver_sequence: Apply reset using clock_reset interface to ensure gpio is in known good state.",
+      "test_012_intent_ai_register_masked_oe_lower_basic.driver_sequence: Drive strap_en_i input to enable gpio mode that makes MASKED_OE_LOWER register observable, if required by configuration.",
+      "test_012_intent_ai_register_masked_oe_lower_basic.driver_sequence: Use tlul_register_bus interface to write to MASKED_OE_LOWER register with upper 16 bits (Masked_Oe_Lower_Mask) set to desired mask bits and lower 16 bits (Masked_Oe_Lower_Data) set to corresponding OE values to update DATA_OE[15:0].",
+      "test_012_intent_ai_register_masked_oe_lower_basic.driver_sequence: Write to MASKED_OE_LOWER register again with upper 16 bits cleared (mask bits = 0) and lower 16 bits set to any value to verify no change in DATA_OE[15:0].",
+      "test_012_intent_ai_register_masked_oe_lower_basic.driver_sequence: Read back MASKED_OE_LOWER register via tlul_register_bus to verify upper 16 bits are zero and lower 16 bits reflect current DATA_OE[15:0] values.",
+      "test_012_intent_ai_register_masked_oe_lower_basic.monitor_points: Observe tl_o output port through tlul_register_bus monitor starting from the first register write to capture read responses and status.",
+      "test_012_intent_ai_register_masked_oe_lower_basic.monitor_points: Monitor racl_error_o output through racl interface group continuously during register operations to detect access control errors.",
+      "test_012_intent_ai_register_masked_oe_lower_basic.monitor_points: Monitor intr_gpio_o interrupt outputs through interrupts interface group throughout the test to detect unexpected interrupts.",
+      "test_012_intent_ai_register_masked_oe_lower_basic.monitor_points: Observe DATA_OE[15:0] field indirectly via read-back of MASKED_OE_LOWER register through tlul_register_bus monitor after writes.",
+      "test_012_intent_ai_register_masked_oe_lower_basic.scoreboard_checks: Check that after the first write to MASKED_OE_LOWER, DATA_OE[i] bits are updated only where mask[i] == 1.",
+      "test_012_intent_ai_register_masked_oe_lower_basic.scoreboard_checks: Verify that after the second write with mask bits cleared, DATA_OE[i] bits remain unchanged where mask[i] == 0.",
+      "test_012_intent_ai_register_masked_oe_lower_basic.scoreboard_checks: Confirm that reading MASKED_OE_LOWER returns upper 16 bits as zero and lower 16 bits equal to current DATA_OE[15:0].",
+      "test_012_intent_ai_register_masked_oe_lower_basic.scoreboard_checks: Ensure no unexpected errors or invalid states occur during MASKED_OE_LOWER register operations, monitoring racl_error_o and other status signals.",
+      "test_012_intent_ai_register_masked_oe_lower_basic.target_signals: strap_en_i",
+      "test_012_intent_ai_register_masked_oe_lower_basic.target_signals: racl_error_o",
+      "test_012_intent_ai_register_masked_oe_lower_basic.target_signals: intr_gpio_o",
+      "test_013_intent_ai_register_masked_oe_upper_basic.driver_sequence: Apply stable clock on clk_i and deassert reset on rst_ni as per clock_reset group strategy.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.driver_sequence: Drive strap_en_i to a known stable value if required by the DUT mode for MASKED_OE_UPPER to be observable.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.driver_sequence: Use the tlul_register_bus interface to write to the MASKED_OE_UPPER register: set the upper 16 bits (Mask field) to select which DATA_OE[31:16] bits to update, and set the lower 16 bits (Data field) with the desired output enable values.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.driver_sequence: Perform multiple writes with various combinations of Mask and Data fields to exercise masked write behavior.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.driver_sequence: After each write, read back the MASKED_OE_UPPER register via the tlul_register_bus interface to verify read-back behavior.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.driver_sequence: Drive cio_gpio_i inputs to observe the effect on DATA_OE[31:16] output enable signals as controlled by the masked writes.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.driver_sequence: Monitor for any unexpected errors or invalid states during register accesses.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.monitor_points: Observe MASKED_OE_UPPER register read responses through the tlul_register_bus monitor starting after each write to MASKED_OE_UPPER.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.monitor_points: Monitor DATA_OE[31:16] output enable signals via the external_pins interface monitor continuously during and after masked writes.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.monitor_points: Watch for any error indications on racl_error_o output through the racl interface monitor throughout the test.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.monitor_points: Observe interrupt outputs intr_gpio_o through the interrupts interface monitor to detect unexpected interrupts during the test.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.scoreboard_checks: Check that writes to MASKED_OE_UPPER update only those bits of DATA_OE[31:16] where the corresponding Mask bits (31:16) are set to 1.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.scoreboard_checks: Verify that reads from MASKED_OE_UPPER return upper 16 bits as zero and lower 16 bits reflecting the current DATA_OE[31:16] output enable state.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.scoreboard_checks: Confirm that the DATA_OE[31:16] signals reflect the masked write behavior correctly after each write.",
+      "test_013_intent_ai_register_masked_oe_upper_basic.scoreboard_checks: Ensure no unexpected errors or invalid states occur during MASKED_OE_UPPER register accesses.",
+      "test_014_intent_ai_register_masked_out_lower_basic.driver_sequence: Step 1: Apply reset and stable clock using clock_reset interface group.",
+      "test_014_intent_ai_register_masked_out_lower_basic.driver_sequence: Step 2: Drive 'strap_en_i' input to 0 to disable hardware straps if needed for test isolation.",
+      "test_014_intent_ai_register_masked_out_lower_basic.driver_sequence: Step 3: Use tlul_register_bus interface to write to MASKED_OUT_LOWER register: write upper 16 bits (MASK) to select which DATA_OUT[15:0] bits to update, and write lower 16 bits (DATA) with desired values for those bits.",
+      "test_014_intent_ai_register_masked_out_lower_basic.driver_sequence: Step 4: Drive external inputs 'cio_gpio_i' as needed to represent input signals affecting DATA_OUT[15:0].",
+      "test_014_intent_ai_register_masked_out_lower_basic.driver_sequence: Step 5: Use tlul_register_bus interface to read back MASKED_OUT_LOWER register and capture the returned value.",
+      "test_014_intent_ai_register_masked_out_lower_basic.driver_sequence: Step 6: Repeat writes with different MASK and DATA values to verify selective update behavior.",
+      "test_014_intent_ai_register_masked_out_lower_basic.driver_sequence: Step 7: Throughout, keep 'racl_policies_i' tied off or at default since EnableRacl=0 disables access control.",
+      "test_014_intent_ai_register_masked_out_lower_basic.driver_sequence: Step 8: Monitor for any unexpected 'racl_error_o' or alerts during register accesses.",
+      "test_014_intent_ai_register_masked_out_lower_basic.monitor_points: Observe tl_o output port through tlul_register_bus monitor starting from the first read response of MASKED_OUT_LOWER register to capture readback values.",
+      "test_014_intent_ai_register_masked_out_lower_basic.monitor_points: Monitor DATA_OUT[15:0] register field via tlul_register_bus monitor after each write to MASKED_OUT_LOWER to verify selective bit updates.",
+      "test_014_intent_ai_register_masked_out_lower_basic.monitor_points: Watch racl_error_o output through racl interface group monitor continuously during register accesses to detect access errors.",
+      "test_014_intent_ai_register_masked_out_lower_basic.monitor_points: Observe cio_gpio_o and cio_gpio_en_o outputs through external_pins monitor to correlate DATA_OUT changes with external pin outputs after writes.",
+      "test_014_intent_ai_register_masked_out_lower_basic.scoreboard_checks: Check that after writing MASKED_OUT_LOWER, only DATA_OUT[15:0] bits with corresponding MASK bit set to 1 are updated to the written DATA values.",
+      "test_014_intent_ai_register_masked_out_lower_basic.scoreboard_checks: Verify that DATA_OUT[15:0] bits with MASK bit set to 0 remain unchanged after the write.",
+      "test_014_intent_ai_register_masked_out_lower_basic.scoreboard_checks: Confirm that reading MASKED_OUT_LOWER returns upper 16 bits as zero and lower 16 bits reflecting current DATA_OUT[15:0] values.",
+      "test_014_intent_ai_register_masked_out_lower_basic.scoreboard_checks: Ensure no unexpected errors, alerts, or invalid states occur during MASKED_OUT_LOWER register accesses.",
+      "test_014_intent_ai_register_masked_out_lower_basic.target_signals: cio_gpio_i",
+      "test_014_intent_ai_register_masked_out_lower_basic.target_signals: cio_gpio_o",
+      "test_014_intent_ai_register_masked_out_lower_basic.target_signals: cio_gpio_en_o",
+      "test_014_intent_ai_register_masked_out_lower_basic.target_signals: racl_error_o",
+      "test_014_intent_ai_register_masked_out_lower_basic.target_signals: tl_o",
+      "test_014_intent_ai_register_masked_out_lower_basic.target_registers: DIRECT_OUT",
+      "test_015_intent_ai_register_masked_out_upper_basic.driver_sequence: Apply stable clock on clk_i and assert reset rst_ni (active low) to initialize the gpio module.",
+      "test_015_intent_ai_register_masked_out_upper_basic.driver_sequence: Deassert reset rst_ni to release gpio from reset and allow normal operation.",
+      "test_015_intent_ai_register_masked_out_upper_basic.driver_sequence: Drive strap_en_i to 0 to disable hardware straps input during register testing.",
+      "test_015_intent_ai_register_masked_out_upper_basic.driver_sequence: Use the tlul_register_bus interface to write a 32-bit value to the MASKED_OUT_UPPER register at offset 0x1c.",
+      "test_015_intent_ai_register_masked_out_upper_basic.driver_sequence: For each write, set the upper 16 bits as the mask to enable updating corresponding DATA_OUT[31:16] bits and the lower 16 bits as the data to write.",
+      "test_015_intent_ai_register_masked_out_upper_basic.driver_sequence: After each write, perform a TLUL read transaction from the MASKED_OUT_UPPER register to verify the readback behavior.",
+      "test_015_intent_ai_register_masked_out_upper_basic.driver_sequence: Repeat writes with different mask and data combinations to cover cases where some bits are masked (mask=0) and others are updated (mask=1).",
+      "test_015_intent_ai_register_masked_out_upper_basic.driver_sequence: Throughout, keep racl_policies_i tied off or at default since EnableRacl=0, and no RACL errors are expected.",
+      "test_015_intent_ai_register_masked_out_upper_basic.monitor_points: Observe tl_o output port through the tlul_register_bus monitor starting from the first TLUL read response after each MASKED_OUT_UPPER write, capturing readback data.",
+      "test_015_intent_ai_register_masked_out_upper_basic.monitor_points: Monitor DATA_OUT register field via tlul_register_bus reads starting after each write to MASKED_OUT_UPPER to verify updated bits.",
+      "test_015_intent_ai_register_masked_out_upper_basic.monitor_points: Watch racl_error_o output through the racl interface monitor continuously from reset deassertion to detect any access control errors.",
+      "test_015_intent_ai_register_masked_out_upper_basic.monitor_points: Monitor intr_gpio_o interrupt outputs through the interrupts interface monitor continuously during the test to detect unexpected interrupts.",
+      "test_015_intent_ai_register_masked_out_upper_basic.scoreboard_checks: Verify that after each MASKED_OUT_UPPER register write, only DATA_OUT[31:16] bits corresponding to mask bits set to 1 are updated.",
+      "test_015_intent_ai_register_masked_out_upper_basic.scoreboard_checks: Verify that DATA_OUT[31:16] bits corresponding to mask bits set to 0 remain unchanged after the write.",
+      "test_015_intent_ai_register_masked_out_upper_basic.scoreboard_checks: Verify that the readback of MASKED_OUT_UPPER register returns upper 16 bits as zero and lower 16 bits as the current DATA_OUT[31:16] value.",
+      "test_015_intent_ai_register_masked_out_upper_basic.scoreboard_checks: Check that no racl_error_o signal is asserted during the test, confirming no access control errors.",
+      "test_015_intent_ai_register_masked_out_upper_basic.scoreboard_checks: Confirm no unexpected alerts or interrupts are triggered during register accesses.",
+      "test_015_intent_ai_register_masked_out_upper_basic.scoreboard_checks: Ensure register behavior is stable and consistent across multiple writes and reads.",
+      "test_015_intent_ai_register_masked_out_upper_basic.target_signals: racl_error_o",
+      "test_015_intent_ai_register_masked_out_upper_basic.target_signals: intr_gpio_o",
+      "test_015_intent_ai_register_masked_out_upper_basic.target_signals: tl_o",
+      "test_015_intent_ai_register_masked_out_upper_basic.target_registers: DIRECT_OUT"
+    ],
+    "attempted": true,
+    "error": null,
+    "model_used": "gpt-4.1-mini",
+    "provider": "openai",
+    "rejected_claims": [],
+    "task_calls": [
+      {
+        "accepted": 12,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 9796,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_002_intent_ai_register_hw_straps_data_in_valid_basic",
+        "usage": {
+          "input_tokens": 4271,
+          "output_tokens": 445,
+          "total_tokens": 4716
+        }
+      },
+      {
+        "accepted": 15,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 9882,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_003_intent_ai_register_intr_ctrl_en_falling_basic",
+        "usage": {
+          "input_tokens": 4281,
+          "output_tokens": 602,
+          "total_tokens": 4883
+        }
+      },
+      {
+        "accepted": 9,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 9026,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_008_intent_ai_register_data_in_basic",
+        "usage": {
+          "input_tokens": 3780,
+          "output_tokens": 288,
+          "total_tokens": 4068
+        }
+      },
+      {
+        "accepted": 15,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 9069,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_010_intent_ai_register_direct_out_basic",
+        "usage": {
+          "input_tokens": 3775,
+          "output_tokens": 476,
+          "total_tokens": 4251
+        }
+      },
+      {
+        "accepted": 12,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 10266,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_011_intent_ai_register_hw_straps_data_in_basic",
+        "usage": {
+          "input_tokens": 4135,
+          "output_tokens": 411,
+          "total_tokens": 4546
+        }
+      },
+      {
+        "accepted": 13,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 9513,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_012_intent_ai_register_masked_oe_lower_basic",
+        "usage": {
+          "input_tokens": 4121,
+          "output_tokens": 501,
+          "total_tokens": 4622
+        }
+      },
+      {
+        "accepted": 15,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 9730,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_013_intent_ai_register_masked_oe_upper_basic",
+        "usage": {
+          "input_tokens": 4171,
+          "output_tokens": 498,
+          "total_tokens": 4669
+        }
+      },
+      {
+        "accepted": 16,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 9631,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_014_intent_ai_register_masked_out_lower_basic",
+        "usage": {
+          "input_tokens": 4111,
+          "output_tokens": 555,
+          "total_tokens": 4666
+        }
+      },
+      {
+        "accepted": 18,
+        "error": null,
+        "has_kg_facts": true,
+        "model": "gpt-4.1-mini",
+        "ok": true,
+        "plan_json_chars": 9613,
+        "plan_json_truncated": false,
+        "rejected": 0,
+        "task_name": "test_015_intent_ai_register_masked_out_upper_basic",
+        "usage": {
+          "input_tokens": 4103,
+          "output_tokens": 559,
+          "total_tokens": 4662
+        }
+      }
+    ]
+  },
+  "generation_mode": "deterministic_plan_openai_enriched",
+  "include_dirs": [
+    "data/opentitan/hw/ip/prim/rtl",
+    "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/rtl"
+  ],
+  "inout_ports": [],
+  "interface_groups": [
+    {
+      "driver_strategy": "Generate stable clock and apply reset before each test.",
+      "kind": "clock_reset",
+      "monitor_strategy": "Check outputs settle after reset.",
+      "name": "clock_reset",
+      "ports": [
+        "clk_i",
+        "rst_ni"
+      ],
+      "purpose": "Drive clock and reset sequencing."
+    },
+    {
+      "driver_strategy": "Use a TL-UL register driver or a compile-safe stub until a bus functional model is available.",
+      "kind": "register_bus",
+      "monitor_strategy": "Observe response channel and register-visible status effects.",
+      "name": "tlul_register_bus",
+      "ports": [
+        "tl_i",
+        "tl_o"
+      ],
+      "purpose": "Access memory-mapped configuration and status registers."
+    },
+    {
+      "driver_strategy": null,
+      "kind": "alert",
+      "monitor_strategy": null,
+      "name": "alerts",
+      "ports": [
+        "alert_rx_i",
+        "alert_tx_o"
+      ],
+      "purpose": "Observe alert handshakes and alert outputs."
+    },
+    {
+      "driver_strategy": null,
+      "kind": "access_control",
+      "monitor_strategy": null,
+      "name": "racl",
+      "ports": [
+        "racl_policies_i",
+        "racl_error_o"
+      ],
+      "purpose": "Drive or tie off RACL policy inputs and observe access-control errors."
+    },
+    {
+      "driver_strategy": null,
+      "kind": "interrupt",
+      "monitor_strategy": null,
+      "name": "interrupts",
+      "ports": [
+        "intr_gpio_o"
+      ],
+      "purpose": "Observe interrupt outputs for each enabled event."
+    },
+    {
+      "driver_strategy": null,
+      "kind": "protocol_pins",
+      "monitor_strategy": null,
+      "name": "external_pins",
+      "ports": [
+        "cio_gpio_i",
+        "cio_gpio_o",
+        "cio_gpio_en_o"
+      ],
+      "purpose": "Drive and monitor external protocol pins."
+    }
+  ],
+  "interrupt_outputs": [
+    "intr_gpio_o"
+  ],
+  "ip_name": "gpio",
+  "ip_rtl_files": [
+    "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/rtl/gpio_pkg.sv",
+    "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/rtl/gpio_reg_pkg.sv",
+    "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/rtl/gpio.sv",
+    "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/rtl/gpio_reg_top.sv"
+  ],
+  "observed_output_ports": [
+    {
+      "active_low": null,
+      "data_type": "gpio_straps_t",
+      "direction": "output",
+      "name": "sampled_straps_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": "tlul_pkg::tl_d2h_t",
+      "direction": "output",
+      "name": "tl_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "intr_gpio_o",
+      "role": "output",
+      "width": "[NumIOs-1:0]"
+    },
+    {
+      "active_low": null,
+      "data_type": "prim_alert_pkg::alert_tx_t [NumAlerts-1:0]",
+      "direction": "output",
+      "name": "alert_tx_o",
+      "role": "output",
+      "width": "[NumAlerts-1:0]"
+    },
+    {
+      "active_low": null,
+      "data_type": "top_racl_pkg::racl_error_log_t",
+      "direction": "output",
+      "name": "racl_error_o",
+      "role": "output",
+      "width": "1"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "cio_gpio_o",
+      "role": "output",
+      "width": "[NumIOs-1:0]"
+    },
+    {
+      "active_low": null,
+      "data_type": null,
+      "direction": "output",
+      "name": "cio_gpio_en_o",
+      "role": "output",
+      "width": "[NumIOs-1:0]"
+    }
+  ],
+  "package_imports": [
+    "gpio_pkg",
+    "gpio_reg_pkg",
+    "prim_alert_pkg",
+    "prim_mubi_pkg",
+    "prim_subreg_pkg",
+    "tlul_pkg",
+    "top_pkg",
+    "top_racl_pkg"
+  ],
+  "package_sources": {
+    "gpio_pkg": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/rtl/gpio_pkg.sv",
+    "gpio_reg_pkg": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/rtl/gpio_reg_pkg.sv",
+    "prim_alert_pkg": "data/opentitan/hw/ip/prim/rtl/prim_alert_pkg.sv",
+    "prim_mubi_pkg": "data/opentitan/hw/ip/prim/rtl/prim_mubi_pkg.sv",
+    "tlul_pkg": "data/opentitan/hw/ip/tlul/rtl/tlul_pkg.sv",
+    "top_pkg": "data/opentitan/hw/top_earlgrey/rtl/top_pkg.sv",
+    "top_racl_pkg": "data/opentitan/hw/top_earlgrey/rtl/autogen/top_racl_pkg.sv"
+  },
+  "port_type_definitions": {
+    "gpio_pkg::gpio_straps_t": "typedef struct packed { logic valid; logic [31:0] data; } gpio_straps_t;",
+    "prim_alert_pkg::alert_rx_t": "typedef struct packed { logic ping_p; logic ping_n; logic ack_p; logic ack_n; } alert_rx_t;",
+    "prim_alert_pkg::alert_tx_t": "typedef struct packed { logic alert_p; logic alert_n; } alert_tx_t;",
+    "prim_mubi_pkg::mubi4_t": "typedef enum logic [MuBi4Width-1:0] { MuBi4True = 4'h6, MuBi4False = 4'h9 } mubi4_t;  // params: MuBi4Width=4",
+    "tlul_pkg::tl_a_op_e": "typedef enum logic [2:0] { PutFullData = 3'h 0, PutPartialData = 3'h 1, Get = 3'h 4 } tl_a_op_e;",
+    "tlul_pkg::tl_a_user_t": "typedef struct packed { logic [RsvdWidth-1:0] rsvd; prim_mubi_pkg::mubi4_t instr_type; logic [H2DCmdIntgWidth-1:0] cmd_intg; logic [DataIntgWidth-1:0] data_intg; } tl_a_user_t;  // params: RsvdWidth=top_pkg::TL_AUW - prim_mubi_pkg::MuBi4Width - H2DCmdIntgWidth - DataIntgWidth, H2DCmdIntgWidth=7, DataIntgWidth=7",
+    "tlul_pkg::tl_d2h_t": "typedef struct packed { logic d_valid; tl_d_op_e d_opcode; logic [2:0] d_param; logic [top_pkg::TL_SZW-1:0] d_size; logic [top_pkg::TL_AIW-1:0] d_source; logic [top_pkg::TL_DIW-1:0] d_sink; logic [top_pkg::TL_DW-1:0] d_data; tl_d_user_t d_user; logic d_error; logic a_ready; } tl_d2h_t;  // params: top_pkg::TL_SZW=$clog2($clog2(TL_DBW)+1), top_pkg::TL_AIW=8, top_pkg::TL_DIW=1, top_pkg::TL_DW=32",
+    "tlul_pkg::tl_d_op_e": "typedef enum logic [2:0] { AccessAck = 3'h 0, AccessAckData = 3'h 1 } tl_d_op_e;",
+    "tlul_pkg::tl_d_user_t": "typedef struct packed { logic [D2HRspIntgWidth-1:0] rsp_intg; logic [DataIntgWidth-1:0] data_intg; } tl_d_user_t;  // params: D2HRspIntgWidth=7, DataIntgWidth=7",
+    "tlul_pkg::tl_h2d_t": "typedef struct packed { logic a_valid; tl_a_op_e a_opcode; logic [2:0] a_param; logic [top_pkg::TL_SZW-1:0] a_size; logic [top_pkg::TL_AIW-1:0] a_source; logic [top_pkg::TL_AW-1:0] a_address; logic [top_pkg::TL_DBW-1:0] a_mask; logic [top_pkg::TL_DW-1:0] a_data; tl_a_user_t a_user; logic d_ready; } tl_h2d_t;  // params: top_pkg::TL_SZW=$clog2($clog2(TL_DBW)+1), top_pkg::TL_AIW=8, top_pkg::TL_AW=32, top_pkg::TL_DBW=(TL_DW>>3), top_pkg::TL_DW=32",
+    "top_racl_pkg::ctn_uid_t": "typedef logic [NrCtnUidBits-1:0] ctn_uid_t;  // params: NrCtnUidBits=1",
+    "top_racl_pkg::racl_error_log_t": "typedef struct packed { logic valid; logic overflow; racl_role_t racl_role; ctn_uid_t ctn_uid; logic read_access; logic [top_pkg::TL_AW-1:0] request_address; } racl_error_log_t;  // params: top_pkg::TL_AW=32",
+    "top_racl_pkg::racl_policy_t": "typedef struct packed { racl_role_vec_t write_perm; racl_role_vec_t read_perm; } racl_policy_t;",
+    "top_racl_pkg::racl_policy_vec_t": "typedef racl_policy_t [NrRaclPolicies-1:0] racl_policy_vec_t;  // params: NrRaclPolicies=1",
+    "top_racl_pkg::racl_role_t": "typedef logic [NrRaclBits-1:0] racl_role_t;  // params: NrRaclBits=1",
+    "top_racl_pkg::racl_role_vec_t": "typedef logic [(2**NrRaclBits)-1:0] racl_role_vec_t;  // params: NrRaclBits=1"
+  },
+  "register_names": [
+    "DATA_IN",
+    "DIRECT_OUT",
+    "MASKED_OUT_LOWER",
+    "MASKED_OUT_UPPER",
+    "DIRECT_OE",
+    "MASKED_OE_LOWER",
+    "MASKED_OE_UPPER",
+    "INTR_CTRL_EN_RISING",
+    "INTR_CTRL_EN_FALLING",
+    "INTR_CTRL_EN_LVLHIGH",
+    "INTR_CTRL_EN_LVLLOW",
+    "CTRL_EN_INPUT_FILTER",
+    "HW_STRAPS_DATA_IN_VALID",
+    "HW_STRAPS_DATA_IN"
+  ],
+  "reset_ports": [
+    {
+      "active_low": true,
+      "data_type": null,
+      "direction": "input",
+      "name": "rst_ni",
+      "role": "reset",
+      "width": "1"
+    }
+  ],
+  "source_artifacts_used": [
+    "outputs/runs/gpio_20261218_140124/file_index.json",
+    "outputs/runs/gpio_20261218_140124/rtl_summary.json",
+    "outputs/runs/gpio_20261218_140124/enriched_from_kg.json",
+    "outputs/runs/gpio_20261218_140124/test_intent.json",
+    "outputs/runs/gpio_20261218_140124/ai_testplan.json",
+    "outputs/runs/gpio_20261218_140124/spec_summary_enriched.json"
+  ],
+  "tb_architecture": [
+    "tb_pkg.sv defines shared constants, simple transaction structs, and utility tasks.",
+    "driver.sv drives clock/reset, register-bus transactions, and external protocol pins according to interface_groups.",
+    "monitor.sv observes DUT outputs, interrupts, and protocol pins.",
+    "scoreboard.sv checks expected interrupt/status/protocol effects for each test task.",
+    "test_cases.sv implements one task per test_tasks entry using deterministic task names.",
+    "tb_top.sv instantiates the DUT, connects all ports, starts clock/reset, and runs selected tests."
+  ],
+  "test_tasks": [
+    {
+      "coverage_goals": [
+        "Cover the transition of HW_STRAPS_DATA_IN_VALID bit from 0 to 1 triggered by strap_en_i assertion after reset.",
+        "Verify correct sampling and storage of GPIO input data into HW_STRAPS_DATA_IN register when GpioAsHwStrapsEn is enabled.",
+        "Confirm reserved bits in HW_STRAPS_DATA_IN_VALID register remain unchanged."
+      ],
+      "description": "Exercise gpio register behavior for HW_STRAPS_DATA_IN_VALID by enabling GpioAsHwStrapsEn, asserting strap_en_i after reset, and verifying sampled data validity indication.",
+      "driver_sequence": [
+        "After reset deassertion, drive strap_en_i input high for one cycle to trigger sampling of GPIO input data into HW_STRAPS_DATA_IN register.",
+        "Before asserting strap_en_i, drive cio_gpio_i inputs to known deterministic values to ensure predictable sampled data.",
+        "After one cycle of strap_en_i high, drive strap_en_i low to complete the sampling trigger.",
+        "Use the tlul_register_bus interface to read the HW_STRAPS_DATA_IN_VALID register and verify the Hw_Straps_Data_In_Valid bit is set to 1.",
+        "Use the tlul_register_bus interface to read the HW_STRAPS_DATA_IN register and verify it contains the sampled GPIO input data."
+      ],
+      "expected_checks": [
+        "HW_STRAPS_DATA_IN_VALID register bit 0 (Hw_Straps_Data_In_Valid) is 0 after reset and before strap_en_i assertion.",
+        "After strap_en_i is asserted high for one cycle, HW_STRAPS_DATA_IN_VALID bit 0 is set to 1 indicating valid sampled data.",
+        "HW_STRAPS_DATA_IN register bits [31:0] contain the GPIO input data sampled at the first strap_en_i high cycle after reset.",
+        "Reserved bits [31:1] of HW_STRAPS_DATA_IN_VALID register remain at reset value 0."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "HW_STRAPS_DATA_IN_VALID",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Hw_Straps_Data_In_Valid",
+        "edge_count": 4,
+        "facts": "Relationships:\n  (Hw_Straps_Data_In) -[HAS_FIELD]-> (Hw_Straps_Data_In_Hw_Straps_Data_In)\n  (Hw_Straps_Data_In_Valid) -[DEPENDS_ON]-> (Hw_Straps_Data_In)\n      description: \"Indicates whether the data in HW_STRAPS_DATA_IN is valid.\"\n  (Hw_Straps_Data_In_Valid) -[HAS_FIELD]-> (Hw_Straps_Data_In_Valid_Hw_Straps_Data_In_Valid)\n  (Hw_Straps_Data_In_Valid) -[HAS_FIELD]-> (Hw_Straps_Data_In_Valid_Reserved)\n\nNodes:\n  Hw_Straps_Data_In (Register): length=4, offset=0x44, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO input data that was sampled as straps at most once after the block came out of reset. The behavior of this register depends on the GpioAsHwStrapsEn parameter. - If the parameter is false then the register reads as zero. - If the parameter is true then GPIO input data is sampled after reset on the first cycle where the strap_en_i input is high. The sampled data is then stored in this register.\"\n  Hw_Straps_Data_In_Hw_Straps_Data_In (Field): bits=31:0, reset=0x0, type=ro\n  Hw_Straps_Data_In_Valid (Register): length=4, offset=0x40, reset_default=0x0, reset_mask=0x1\n      \"Indicates whether the data in HW_STRAPS_DATA_IN is valid.\"\n  Hw_Straps_Data_In_Valid_Hw_Straps_Data_In_Valid (Field): bits=0, reset=0x0, type=ro\n  Hw_Straps_Data_In_Valid_Reserved (Field): bits=31:1\n      \"Reserved\"",
+        "graph": "registers",
+        "node_count": 5
+      },
+      "monitor_points": [
+        "Observe HW_STRAPS_DATA_IN_VALID register read responses through the tlul_register_bus monitor starting after the strap_en_i assertion step and continuing until the valid bit is confirmed set.",
+        "Observe HW_STRAPS_DATA_IN register read responses through the tlul_register_bus monitor starting after the strap_en_i assertion step and continuing until the sampled data is verified.",
+        "Continuously monitor cio_gpio_i input signals through the external_pins interface from before strap_en_i assertion to ensure known input values during sampling."
+      ],
+      "preconditions": [
+        "gpio module is instantiated and powered.",
+        "Reset (rst_ni) is deasserted to allow normal operation.",
+        "GpioAsHwStrapsEn parameter is set to true to enable HW_STRAPS_DATA_IN sampling behavior."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Check that HW_STRAPS_DATA_IN_VALID register bit 0 (Hw_Straps_Data_In_Valid) is 0 after reset and before strap_en_i assertion.",
+        "Check that after strap_en_i is asserted high for one cycle, HW_STRAPS_DATA_IN_VALID bit 0 is set to 1 indicating valid sampled data.",
+        "Check that HW_STRAPS_DATA_IN register bits [31:0] contain the GPIO input data sampled at the first strap_en_i high cycle after reset.",
+        "Check that reserved bits [31:1] of HW_STRAPS_DATA_IN_VALID register remain at reset value 0."
+      ],
+      "source_intent": "intent_ai_register_hw_straps_data_in_valid_basic",
+      "stimulus_steps": [
+        "After reset deassertion, drive strap_en_i input high for one cycle to trigger sampling of GPIO input data into HW_STRAPS_DATA_IN register.",
+        "Ensure GPIO input signals have known values during strap_en_i assertion to produce deterministic sampled data.",
+        "Read HW_STRAPS_DATA_IN_VALID register and verify the Hw_Straps_Data_In_Valid bit is set to 1 indicating valid sampled data.",
+        "Read HW_STRAPS_DATA_IN register and verify it contains the GPIO input data sampled at the time strap_en_i was asserted."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "HW_STRAPS_DATA_IN_VALID",
+        "HW_STRAPS_DATA_IN"
+      ],
+      "target_signals": [
+        "strap_en_i",
+        "cio_gpio_i"
+      ],
+      "task_name": "test_002_intent_ai_register_hw_straps_data_in_valid_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover the INTR_CTRL_EN_FALLING register bits for enabling falling edge interrupts.",
+        "Cover the INTR_ENABLE register bits for enabling interrupts on GPIO inputs.",
+        "Cover gpio interrupt triggering on falling edge events as controlled by both INTR_CTRL_EN_FALLING and INTR_ENABLE registers.",
+        "Cover the setting of INTR_STATE register bits upon falling edge interrupt events."
+      ],
+      "description": "Exercise gpio register behavior for INTR_CTRL_EN_FALLING derived from local source evidence.",
+      "driver_sequence": [
+        "At test start, drive 'strap_en_i' to 0 to disable hardware straps and allow software control.",
+        "Use the 'tlul_register_bus' interface to write to the 'INTR_ENABLE' register, setting bits for the GPIO inputs under test to enable interrupts.",
+        "Use the 'tlul_register_bus' interface to write to the 'INTR_CTRL_EN_FALLING' register, setting the same bits to enable falling edge interrupt detection on those GPIO inputs.",
+        "Drive the 'cio_gpio_i' input signals from high to low on the selected GPIO inputs to generate falling edge events.",
+        "Continue driving 'cio_gpio_i' inputs as needed to trigger falling edges on enabled inputs."
+      ],
+      "expected_checks": [
+        "Verify that the INTR_CTRL_EN_FALLING register bits correctly reflect the configured falling edge interrupt enable state.",
+        "Verify that the INTR_ENABLE register bits are set to enable interrupts on the tested GPIO inputs.",
+        "Verify that a falling edge on a GPIO input with both INTR_ENABLE[i] and INTR_CTRL_EN_FALLING[i] set to 1 triggers the corresponding gpio interrupt output signal.",
+        "Verify that the corresponding bit in the INTR_STATE register is set (rw1c) upon the falling edge event.",
+        "Verify no unexpected errors or invalid states occur during the test."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "INTR_CTRL_EN_FALLING",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Intr_Ctrl_En_Falling",
+        "edge_count": 5,
+        "facts": "Relationships:\n  (Intr_Ctrl_En_Falling) -[HAS_FIELD]-> (Intr_Ctrl_En_Falling_Intr_Ctrl_En_Falling)\n  (Intr_Ctrl_En_Falling) -[DEPENDS_ON]-> (Intr_Enable)\n      description: \"If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_FALLING[i] enables falling-edge interrupt detection on GPIO[i].\"\n  (Intr_Enable) -[HAS_FIELD]-> (Intr_Enable_Gpio)\n  (Intr_Enable) -[DEPENDS_ON]-> (Intr_State)\n      description: \"Enable interrupt when corresponding bit in INTR_STATE.gpio is set.\"\n  (Intr_State) -[HAS_FIELD]-> (Intr_State_Gpio)\n\nNodes:\n  Intr_Ctrl_En_Falling (Register): length=4, offset=0x30, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO interrupt enable for GPIO, falling edge. If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_FALLING[i] enables falling-edge interrupt detection on GPIO[i].\"\n  Intr_Ctrl_En_Falling_Intr_Ctrl_En_Falling (Field): bits=31:0, reset=0x0, type=rw\n  Intr_Enable (Register): length=4, offset=0x4, reset_default=0x0, reset_mask=0xffffffff\n      \"Interrupt Enable Register\"\n  Intr_Enable_Gpio (Field): bits=31:0, reset=0x0, type=rw\n      \"Enable interrupt when corresponding bit in INTR_STATE.gpio is set.\"\n  Intr_State (Register): length=4, offset=0x0, reset_default=0x0, reset_mask=0xffffffff\n      \"Interrupt State Register\"\n  Intr_State_Gpio (Field): bits=31:0, reset=0x0, type=rw1c\n      \"raised if any of GPIO pin detects configured interrupt mode\"",
+        "graph": "registers",
+        "node_count": 6
+      },
+      "monitor_points": [
+        "Observe the 'intr_gpio_o' interrupt output signals through the 'interrupts' interface group monitor starting after driving the falling edge on 'cio_gpio_i' inputs.",
+        "Monitor the 'INTR_STATE' register via the 'tlul_register_bus' interface group monitor starting after the falling edge event is driven on 'cio_gpio_i' inputs, capturing the register read response.",
+        "Monitor the 'INTR_CTRL_EN_FALLING' register via the 'tlul_register_bus' interface group monitor starting after the write to configure it, capturing the register read response.",
+        "Monitor the 'INTR_ENABLE' register via the 'tlul_register_bus' interface group monitor starting after the write to configure it, capturing the register read response.",
+        "Continuously monitor the 'racl_error_o' output through the 'racl' interface group monitor throughout the test to detect any access control errors."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset is deasserted.",
+        "The gpio is configured into a mode that enables observation of INTR_CTRL_EN_FALLING behavior.",
+        "The corresponding bits in the INTR_ENABLE register are set to 1 for the GPIO inputs under test to enable interrupt generation."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Check that the 'INTR_CTRL_EN_FALLING' register bits reflect the configured falling edge interrupt enable state by reading back the register via the 'tlul_register_bus'.",
+        "Check that the 'INTR_ENABLE' register bits are set correctly by reading back the register via the 'tlul_register_bus'.",
+        "Verify that a falling edge on a GPIO input with both 'INTR_ENABLE[i]' and 'INTR_CTRL_EN_FALLING[i]' set to 1 triggers the corresponding bit in the 'intr_gpio_o' interrupt output signal.",
+        "Verify that the corresponding bit in the 'INTR_STATE' register is set (rw1c) upon the falling edge event by reading the register via the 'tlul_register_bus'.",
+        "Verify no unexpected errors or invalid states occur during the test by monitoring 'racl_error_o' and ensuring no alerts or error signals are asserted."
+      ],
+      "source_intent": "intent_ai_register_intr_ctrl_en_falling_basic",
+      "stimulus_steps": [
+        "Configure the INTR_ENABLE register bits to enable interrupts on selected GPIO inputs.",
+        "Configure the INTR_CTRL_EN_FALLING register bits to enable falling edge interrupt detection on the same selected GPIO inputs.",
+        "Drive gpio input signals from high to low to trigger falling edge events on the enabled inputs.",
+        "Observe the gpio interrupt output signals corresponding to the falling edge events."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "INTR_CTRL_EN_FALLING",
+        "INTR_ENABLE",
+        "INTR_STATE"
+      ],
+      "target_signals": [
+        "cio_gpio_i",
+        "intr_gpio_o",
+        "racl_error_o"
+      ],
+      "task_name": "test_003_intent_ai_register_intr_ctrl_en_falling_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover the 32-bit DATA_IN register at offset 0x10 with reset default 0x0.",
+        "Cover the read-only DATA_IN field bits 31:0 reflecting gpio input data."
+      ],
+      "description": "Exercise gpio register behavior for DATA_IN derived from local source evidence.",
+      "driver_sequence": [
+        "Apply stable clock on clk_i and assert reset on rst_ni to initialize the gpio module.",
+        "Deassert reset and hold strap_en_i at 0 to disable hardware straps input for this test.",
+        "Drive cio_gpio_i input pins with representative 32-bit stimulus values to simulate gpio input signals.",
+        "Use the tlul_register_bus interface to perform a read transaction at offset 0x10 to read the DATA_IN register."
+      ],
+      "expected_checks": [
+        "Verify that the 32-bit DATA_IN field (bits 31:0) in the DATA_IN register accurately reflects the driven input stimulus.",
+        "Confirm that the DATA_IN register value matches the gpio input pins state with no unexpected errors or invalid states.",
+        "Ensure the DATA_IN register reset value is 0x0 after reset."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "DATA_IN",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Data_In",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Data_In) -[HAS_FIELD]-> (Data_In_Data_In)\n\nNodes:\n  Data_In (Register): length=4, offset=0x10, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO Input data read value\"\n  Data_In_Data_In (Field): bits=31:0, reset=x, type=ro",
+        "graph": "registers",
+        "node_count": 2
+      },
+      "monitor_points": [
+        "Observe the DATA_IN register read response through the tlul_register_bus monitor starting after the read transaction in the driver_sequence.",
+        "Continuously monitor cio_gpio_i input pins through the external_pins interface from the start of stimulus driving until test completion."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset to a known state.",
+        "The gpio is configured into a mode that makes DATA_IN observable."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Check that the 32-bit DATA_IN register field bits 31:0 reflect exactly the driven cio_gpio_i input pins state.",
+        "Verify that the DATA_IN register value matches the gpio input pins with no unexpected errors or invalid states.",
+        "Confirm that after reset, the DATA_IN register value is 0x0 as per reset_default."
+      ],
+      "source_intent": "intent_ai_register_data_in_basic",
+      "stimulus_steps": [
+        "Configure gpio into a mode that makes DATA_IN observable when applicable.",
+        "Drive representative stimulus through the gpio input pins corresponding to DATA_IN bits.",
+        "Read the DATA_IN register at offset 0x10 to capture the input data."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "DATA_IN",
+        "HW_STRAPS_DATA_IN_VALID",
+        "HW_STRAPS_DATA_IN"
+      ],
+      "target_signals": [
+        "cio_gpio_i"
+      ],
+      "task_name": "test_008_intent_ai_register_data_in_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover the 32-bit Direct_Out_Direct_Out field within the DIRECT_OUT register at offset 0x14.",
+        "Cover register reset behavior with reset_default 0x0 and reset_mask 0xffffffff."
+      ],
+      "description": "Exercise gpio register behavior for DIRECT_OUT derived from local source evidence.",
+      "driver_sequence": [
+        "Apply stable clock on clk_i and assert reset rst_ni (active low) to initialize the gpio module.",
+        "Deassert reset rst_ni to release gpio from reset and allow normal operation.",
+        "Drive strap_en_i input to a value that enables observation of DIRECT_OUT register behavior as per preconditions.",
+        "Use the tlul_register_bus interface to write 32-bit values to the DIRECT_OUT register at offset 0x14, specifically to the Direct_Out_Direct_Out field.",
+        "After each write, perform a read transaction on the DIRECT_OUT register via the tlul_register_bus interface to verify the written value.",
+        "Throughout the sequence, keep racl_policies_i tied off or at default since EnableRacl is 0 and no RACL errors are expected."
+      ],
+      "expected_checks": [
+        "Verify that writes to the 32-bit Direct_Out_Direct_Out field of the DIRECT_OUT register update the gpio output signals accordingly.",
+        "Verify that reading the DIRECT_OUT register returns the last written 32-bit value in the Direct_Out_Direct_Out field.",
+        "Confirm no unexpected errors or invalid states occur during DIRECT_OUT register access."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "DIRECT_OUT",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Direct_Out",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Direct_Out) -[HAS_FIELD]-> (Direct_Out_Direct_Out)\n\nNodes:\n  Direct_Out (Register): length=4, offset=0x14, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO direct output data write value\"\n  Direct_Out_Direct_Out (Field): bits=31:0, reset=x, type=rw",
+        "graph": "registers",
+        "node_count": 2
+      },
+      "monitor_points": [
+        "Observe the tl_o output port through the tlul_register_bus monitor starting from the first register write to capture read responses.",
+        "Monitor the cio_gpio_o and cio_gpio_en_o output ports continuously via the external_pins monitor to verify output signal updates after each DIRECT_OUT write.",
+        "Watch the racl_error_o output through the racl monitor from the start of the test to detect any access control errors.",
+        "Observe alert_tx_o and intr_gpio_o outputs through alerts and interrupts monitors respectively from test start to ensure no unexpected alerts or interrupts occur."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset to a known state.",
+        "The gpio is configured into a mode that enables observation of DIRECT_OUT register behavior."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Check that the value read back from the DIRECT_OUT register matches the last written 32-bit value in the Direct_Out_Direct_Out field.",
+        "Verify that the gpio output signals cio_gpio_o and cio_gpio_en_o reflect the updated DIRECT_OUT register values accordingly.",
+        "Confirm no racl_error_o signal is asserted during the register accesses.",
+        "Ensure no unexpected alerts or interrupts (alert_tx_o, intr_gpio_o) are triggered during the test.",
+        "Validate that the DIRECT_OUT register resets to 0x0 after reset as per reset_default and reset_mask."
+      ],
+      "source_intent": "intent_ai_register_direct_out_basic",
+      "stimulus_steps": [
+        "Configure gpio into a mode that makes DIRECT_OUT observable when applicable.",
+        "Write 32-bit values to the DIRECT_OUT register at offset 0x14 using the Direct_Out_Direct_Out field.",
+        "Read back the DIRECT_OUT register after each write."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "DIRECT_OUT"
+      ],
+      "target_signals": [
+        "cio_gpio_o",
+        "cio_gpio_en_o",
+        "racl_error_o",
+        "alert_tx_o",
+        "intr_gpio_o"
+      ],
+      "task_name": "test_010_intent_ai_register_direct_out_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover the HW_STRAPS_DATA_IN register read operation reflecting latched strap inputs.",
+        "Cover the sampling event triggered by the first strap_en_i high cycle after reset.",
+        "Cover the behavior of sampled_straps_o output reflecting the latched strap inputs.",
+        "Cover the immutability of HW_STRAPS_DATA_IN register value after initial sampling.",
+        "Cover the HW_STRAPS_DATA_IN_VALID signal assertion timing and conditions."
+      ],
+      "description": "Exercise gpio register behavior for HW_STRAPS_DATA_IN derived from local source evidence.",
+      "driver_sequence": [
+        "After reset de-assertion (rst_ni high), drive strap_en_i input high for one cycle to trigger sampling of GPIO inputs as straps.",
+        "Drive representative values on cio_gpio_i inputs to simulate hardware strap inputs during the strap_en_i high cycle.",
+        "Hold strap_en_i low after the initial sampling cycle to prevent further sampling.",
+        "Use the tlul_register_bus interface to read the HW_STRAPS_DATA_IN register after sampling is triggered."
+      ],
+      "expected_checks": [
+        "Verify that sampled_straps_o output matches the cio_gpio_i input values sampled at the first cycle when strap_en_i is high after reset.",
+        "Verify that the HW_STRAPS_DATA_IN register read via TLUL matches the sampled_straps_o output and reflects the latched strap inputs.",
+        "Confirm that HW_STRAPS_DATA_IN register reads zero if GpioAsHwStrapsEn parameter is false (not applicable here since precondition enables it).",
+        "Confirm that HW_STRAPS_DATA_IN register value does not change after the initial sampling cycle even if cio_gpio_i or strap_en_i change.",
+        "Confirm that the HW_STRAPS_DATA_IN_VALID signal indicates valid strap data only after the first strap_en_i high cycle post-reset.",
+        "Confirm no unexpected errors or invalid states occur during strap sampling and register read."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "HW_STRAPS_DATA_IN",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Hw_Straps_Data_In",
+        "edge_count": 1,
+        "facts": "Relationships:\n  (Hw_Straps_Data_In) -[HAS_FIELD]-> (Hw_Straps_Data_In_Hw_Straps_Data_In)\n\nNodes:\n  Hw_Straps_Data_In (Register): length=4, offset=0x44, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO input data that was sampled as straps at most once after the block came out of reset. The behavior of this register depends on the GpioAsHwStrapsEn parameter. - If the parameter is false then the register reads as zero. - If the parameter is true then GPIO input data is sampled after reset on the first cycle where the strap_en_i input is high. The sampled data is then stored in this register.\"\n  Hw_Straps_Data_In_Hw_Straps_Data_In (Field): bits=31:0, reset=0x0, type=ro",
+        "graph": "registers",
+        "node_count": 2
+      },
+      "monitor_points": [
+        "Observe sampled_straps_o output through the external_pins group monitor starting after the first strap_en_i high cycle to capture latched strap inputs continuously until test end.",
+        "Monitor HW_STRAPS_DATA_IN and HW_STRAPS_DATA_IN_VALID registers via the tlul_register_bus monitor starting after the TLUL read transaction to capture register values from the response.",
+        "Watch racl_error_o output through the racl group monitor continuously during sampling and register read to detect unexpected errors."
+      ],
+      "preconditions": [
+        "The gpio module is instantiated with GpioAsHwStrapsEn parameter enabled (value 1).",
+        "The device is in reset de-asserted state (rst_ni is high).",
+        "The strap_en_i input is enabled to allow HW_STRAPS_DATA_IN sampling."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Check that sampled_straps_o output matches the cio_gpio_i input values latched at the first strap_en_i high cycle after reset.",
+        "Verify that the HW_STRAPS_DATA_IN register read via TLUL matches the sampled_straps_o output value.",
+        "Confirm that HW_STRAPS_DATA_IN register value remains constant after the initial sampling cycle despite changes in cio_gpio_i or strap_en_i.",
+        "Verify that HW_STRAPS_DATA_IN_VALID register indicates valid strap data only after the first strap_en_i high cycle post-reset.",
+        "Ensure no racl_error_o or other error signals are asserted during sampling and register read."
+      ],
+      "source_intent": "intent_ai_register_hw_straps_data_in_basic",
+      "stimulus_steps": [
+        "Ensure the device has just come out of reset and rst_ni is high.",
+        "Drive representative strap input signals on cio_gpio_i to simulate hardware strap inputs.",
+        "Set strap_en_i input high for the first cycle after reset de-assertion to trigger sampling of GPIO inputs as straps.",
+        "Observe the sampled_straps_o output to verify it reflects the sampled strap inputs latched at the first strap_en_i high cycle.",
+        "Read the HW_STRAPS_DATA_IN register via the TLUL interface to confirm it matches the sampled strap inputs latched at sampling."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "HW_STRAPS_DATA_IN_VALID",
+        "HW_STRAPS_DATA_IN"
+      ],
+      "target_signals": [
+        "strap_en_i",
+        "cio_gpio_i",
+        "sampled_straps_o",
+        "racl_error_o"
+      ],
+      "task_name": "test_011_intent_ai_register_hw_straps_data_in_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover masked write functionality of MASKED_OE_LOWER register fields: Mask and Data.",
+        "Cover read-back behavior of MASKED_OE_LOWER register showing zero upper bits and DATA_OE lower bits.",
+        "Register extracted from documentation/spec metadata."
+      ],
+      "description": "Exercise gpio register behavior for MASKED_OE_LOWER derived from local source evidence, verifying masked write functionality and read-back behavior.",
+      "driver_sequence": [
+        "Apply reset using clock_reset interface to ensure gpio is in known good state.",
+        "Drive strap_en_i input to enable gpio mode that makes MASKED_OE_LOWER register observable, if required by configuration.",
+        "Use tlul_register_bus interface to write to MASKED_OE_LOWER register with upper 16 bits (Masked_Oe_Lower_Mask) set to desired mask bits and lower 16 bits (Masked_Oe_Lower_Data) set to corresponding OE values to update DATA_OE[15:0].",
+        "Write to MASKED_OE_LOWER register again with upper 16 bits cleared (mask bits = 0) and lower 16 bits set to any value to verify no change in DATA_OE[15:0].",
+        "Read back MASKED_OE_LOWER register via tlul_register_bus to verify upper 16 bits are zero and lower 16 bits reflect current DATA_OE[15:0] values."
+      ],
+      "expected_checks": [
+        "Verify that writing MASKED_OE_LOWER updates DATA_OE[i] only for bits where mask[i] == 1.",
+        "Confirm that bits in DATA_OE[i] remain unchanged where mask[i] == 0 after write.",
+        "Verify that reading MASKED_OE_LOWER returns upper 16 bits as zero and lower 16 bits as current DATA_OE[15:0].",
+        "Confirm no unexpected errors or invalid states occur during MASKED_OE_LOWER register operations."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "MASKED_OE_LOWER",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Masked_Oe_Lower",
+        "edge_count": 2,
+        "facts": "Relationships:\n  (Masked_Oe_Lower) -[HAS_FIELD]-> (Masked_Oe_Lower_Data)\n  (Masked_Oe_Lower) -[HAS_FIELD]-> (Masked_Oe_Lower_Mask)\n\nNodes:\n  Masked_Oe_Lower (Register): length=4, offset=0x24, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO write Output Enable lower with mask. Masked write for DATA_OE[15:0], the register that controls output mode for GPIO pins [15:0]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OE[15:0] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OE[15:0].\"\n  Masked_Oe_Lower_Data (Field): bits=15:0, reset=x, type=rw\n      \"Write OE value[15:0]. Value to write into DATA_OE[i], valid in the presence of mask[i]==1\"\n  Masked_Oe_Lower_Mask (Field): bits=31:16, reset=x, type=rw\n      \"Write OE mask[15:0]. A value of 1 in mask[i] allows the updating of DATA_OE[i], 0 <= i <= 15\"",
+        "graph": "registers",
+        "node_count": 3
+      },
+      "monitor_points": [
+        "Observe tl_o output port through tlul_register_bus monitor starting from the first register write to capture read responses and status.",
+        "Monitor racl_error_o output through racl interface group continuously during register operations to detect access control errors.",
+        "Monitor intr_gpio_o interrupt outputs through interrupts interface group throughout the test to detect unexpected interrupts.",
+        "Observe DATA_OE[15:0] field indirectly via read-back of MASKED_OE_LOWER register through tlul_register_bus monitor after writes."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset to a known good state.",
+        "The gpio is configured into a mode that enables observation of MASKED_OE_LOWER register behavior."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Check that after the first write to MASKED_OE_LOWER, DATA_OE[i] bits are updated only where mask[i] == 1.",
+        "Verify that after the second write with mask bits cleared, DATA_OE[i] bits remain unchanged where mask[i] == 0.",
+        "Confirm that reading MASKED_OE_LOWER returns upper 16 bits as zero and lower 16 bits equal to current DATA_OE[15:0].",
+        "Ensure no unexpected errors or invalid states occur during MASKED_OE_LOWER register operations, monitoring racl_error_o and other status signals."
+      ],
+      "source_intent": "intent_ai_register_masked_oe_lower_basic",
+      "stimulus_steps": [
+        "Configure gpio into a mode that makes MASKED_OE_LOWER observable when applicable.",
+        "Write to MASKED_OE_LOWER register with specific mask bits set in upper 16 bits and corresponding OE values in lower 16 bits.",
+        "Write to MASKED_OE_LOWER register with mask bits cleared to verify no change in corresponding DATA_OE bits.",
+        "Read back MASKED_OE_LOWER register and verify upper 16 bits are zero and lower 16 bits reflect current DATA_OE[15:0] values."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "MASKED_OE_LOWER"
+      ],
+      "target_signals": [
+        "strap_en_i",
+        "racl_error_o",
+        "intr_gpio_o"
+      ],
+      "task_name": "test_012_intent_ai_register_masked_oe_lower_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived register MASKED_OE_UPPER including both Mask and Data fields.",
+        "Cover masked write behavior affecting DATA_OE[31:16] output enable signals.",
+        "Register extracted from documentation/spec metadata."
+      ],
+      "description": "Exercise gpio register behavior for MASKED_OE_UPPER derived from local source evidence, verifying masked write functionality and read-back behavior.",
+      "driver_sequence": [
+        "Apply stable clock on clk_i and deassert reset on rst_ni as per clock_reset group strategy.",
+        "Drive strap_en_i to a known stable value if required by the DUT mode for MASKED_OE_UPPER to be observable.",
+        "Use the tlul_register_bus interface to write to the MASKED_OE_UPPER register: set the upper 16 bits (Mask field) to select which DATA_OE[31:16] bits to update, and set the lower 16 bits (Data field) with the desired output enable values.",
+        "Perform multiple writes with various combinations of Mask and Data fields to exercise masked write behavior.",
+        "After each write, read back the MASKED_OE_UPPER register via the tlul_register_bus interface to verify read-back behavior.",
+        "Drive cio_gpio_i inputs to observe the effect on DATA_OE[31:16] output enable signals as controlled by the masked writes.",
+        "Monitor for any unexpected errors or invalid states during register accesses."
+      ],
+      "expected_checks": [
+        "Verify that writes to MASKED_OE_UPPER update DATA_OE[31:16] bits only where the corresponding Mask bits (31:16) are set to 1.",
+        "Verify that reads from MASKED_OE_UPPER return upper 16 bits as zero and lower 16 bits as the current DATA_OE[31:16] values.",
+        "Verify that the gpio output enable signals DATA_OE[31:16] reflect the masked write behavior correctly.",
+        "Verify no unexpected errors or invalid states occur during MASKED_OE_UPPER register accesses."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "MASKED_OE_UPPER",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Masked_Oe_Upper",
+        "edge_count": 2,
+        "facts": "Relationships:\n  (Masked_Oe_Upper) -[HAS_FIELD]-> (Masked_Oe_Upper_Data)\n  (Masked_Oe_Upper) -[HAS_FIELD]-> (Masked_Oe_Upper_Mask)\n\nNodes:\n  Masked_Oe_Upper (Register): length=4, offset=0x28, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO write Output Enable upper with mask. Masked write for DATA_OE[31:16], the register that controls output mode for GPIO pins [31:16]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OE[31:16] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OE[31:16].\"\n  Masked_Oe_Upper_Data (Field): bits=15:0, reset=x, type=rw\n      \"Write OE value[31:16]. Value to write into DATA_OE[i], valid in the presence of mask[i]==1\"\n  Masked_Oe_Upper_Mask (Field): bits=31:16, reset=x, type=rw\n      \"Write OE mask[31:16]. A value of 1 in mask[i] allows the updating of DATA_OE[i], 16 <= i <= 31\"",
+        "graph": "registers",
+        "node_count": 3
+      },
+      "monitor_points": [
+        "Observe MASKED_OE_UPPER register read responses through the tlul_register_bus monitor starting after each write to MASKED_OE_UPPER.",
+        "Monitor DATA_OE[31:16] output enable signals via the external_pins interface monitor continuously during and after masked writes.",
+        "Watch for any error indications on racl_error_o output through the racl interface monitor throughout the test.",
+        "Observe interrupt outputs intr_gpio_o through the interrupts interface monitor to detect unexpected interrupts during the test."
+      ],
+      "preconditions": [
+        "The gpio module is instantiated and powered with clk_i and rst_ni properly driven.",
+        "The gpio is configured into a mode that enables observation and control of the MASKED_OE_UPPER register."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Check that writes to MASKED_OE_UPPER update only those bits of DATA_OE[31:16] where the corresponding Mask bits (31:16) are set to 1.",
+        "Verify that reads from MASKED_OE_UPPER return upper 16 bits as zero and lower 16 bits reflecting the current DATA_OE[31:16] output enable state.",
+        "Confirm that the DATA_OE[31:16] signals reflect the masked write behavior correctly after each write.",
+        "Ensure no unexpected errors or invalid states occur during MASKED_OE_UPPER register accesses."
+      ],
+      "source_intent": "intent_ai_register_masked_oe_upper_basic",
+      "stimulus_steps": [
+        "Configure gpio into a mode that makes MASKED_OE_UPPER observable when applicable.",
+        "Write representative values to the MASKED_OE_UPPER register, setting both Mask (bits 31:16) and Data (bits 15:0) fields with various combinations.",
+        "Read back the MASKED_OE_UPPER register and verify that the upper 16 bits (Mask field) read back as zero and the lower 16 bits (Data field) reflect the current DATA_OE[31:16] output enable state.",
+        "Drive gpio inputs and observe the effect on DATA_OE[31:16] output enable signals, confirming that only bits with corresponding mask bits set to 1 are updated."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "MASKED_OE_UPPER"
+      ],
+      "target_signals": [],
+      "task_name": "test_013_intent_ai_register_masked_oe_upper_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover source-derived register MASKED_OUT_LOWER.",
+        "Cover behavior of MASK field controlling selective update of DATA_OUT[15:0].",
+        "Cover readback behavior of MASKED_OUT_LOWER register with upper 16 bits zero and lower 16 bits reflecting DATA_OUT[15:0]."
+      ],
+      "description": "Exercise gpio register behavior for MASKED_OUT_LOWER derived from local source evidence.",
+      "driver_sequence": [
+        "Step 1: Apply reset and stable clock using clock_reset interface group.",
+        "Step 2: Drive 'strap_en_i' input to 0 to disable hardware straps if needed for test isolation.",
+        "Step 3: Use tlul_register_bus interface to write to MASKED_OUT_LOWER register: write upper 16 bits (MASK) to select which DATA_OUT[15:0] bits to update, and write lower 16 bits (DATA) with desired values for those bits.",
+        "Step 4: Drive external inputs 'cio_gpio_i' as needed to represent input signals affecting DATA_OUT[15:0].",
+        "Step 5: Use tlul_register_bus interface to read back MASKED_OUT_LOWER register and capture the returned value.",
+        "Step 6: Repeat writes with different MASK and DATA values to verify selective update behavior.",
+        "Step 7: Throughout, keep 'racl_policies_i' tied off or at default since EnableRacl=0 disables access control.",
+        "Step 8: Monitor for any unexpected 'racl_error_o' or alerts during register accesses."
+      ],
+      "expected_checks": [
+        "Verify that writing MASKED_OUT_LOWER updates only those DATA_OUT[15:0] bits where the corresponding MASK bit in upper 16 bits is set to 1.",
+        "Confirm that bits in DATA_OUT[15:0] with MASK bit set to 0 remain unchanged after write.",
+        "Check that reading MASKED_OUT_LOWER returns upper 16 bits as zero and lower 16 bits as current DATA_OUT[15:0].",
+        "Confirm no unexpected errors or invalid states occur during MASKED_OUT_LOWER register accesses."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "MASKED_OUT_LOWER",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Masked_Out_Lower",
+        "edge_count": 2,
+        "facts": "Relationships:\n  (Masked_Out_Lower) -[HAS_FIELD]-> (Masked_Out_Lower_Data)\n  (Masked_Out_Lower) -[HAS_FIELD]-> (Masked_Out_Lower_Mask)\n\nNodes:\n  Masked_Out_Lower (Register): length=4, offset=0x18, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO write data lower with mask. Masked write for DATA_OUT[15:0]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OUT[15:0] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OUT[15:0].\"\n  Masked_Out_Lower_Data (Field): bits=15:0, reset=x, type=rw\n      \"Write data value[15:0]. Value to write into DATA_OUT[i], valid in the presence of mask[i]==1\"\n  Masked_Out_Lower_Mask (Field): bits=31:16, reset=x, type=wo\n      \"Write data mask[15:0]. A value of 1 in mask[i] allows the updating of DATA_OUT[i], 0 <= i <= 15\"",
+        "graph": "registers",
+        "node_count": 3
+      },
+      "monitor_points": [
+        "Observe tl_o output port through tlul_register_bus monitor starting from the first read response of MASKED_OUT_LOWER register to capture readback values.",
+        "Monitor DATA_OUT[15:0] register field via tlul_register_bus monitor after each write to MASKED_OUT_LOWER to verify selective bit updates.",
+        "Watch racl_error_o output through racl interface group monitor continuously during register accesses to detect access errors.",
+        "Observe cio_gpio_o and cio_gpio_en_o outputs through external_pins monitor to correlate DATA_OUT changes with external pin outputs after writes."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset to a known good state.",
+        "The gpio is configured into a mode that enables observation of MASKED_OUT_LOWER register behavior."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Check that after writing MASKED_OUT_LOWER, only DATA_OUT[15:0] bits with corresponding MASK bit set to 1 are updated to the written DATA values.",
+        "Verify that DATA_OUT[15:0] bits with MASK bit set to 0 remain unchanged after the write.",
+        "Confirm that reading MASKED_OUT_LOWER returns upper 16 bits as zero and lower 16 bits reflecting current DATA_OUT[15:0] values.",
+        "Ensure no unexpected errors, alerts, or invalid states occur during MASKED_OUT_LOWER register accesses."
+      ],
+      "source_intent": "intent_ai_register_masked_out_lower_basic",
+      "stimulus_steps": [
+        "Configure gpio registers and controls to enable MASKED_OUT_LOWER visibility.",
+        "Drive representative input signals to gpio that affect MASKED_OUT_LOWER register bits.",
+        "Perform write operations on MASKED_OUT_LOWER register by setting the upper 16 bits (MASK) to selectively enable updates to DATA_OUT[15:0] bits and writing corresponding lower 16 bits (DATA) to update those bits.",
+        "Perform read operations on MASKED_OUT_LOWER register and verify that the upper 16 bits read back as zero and the lower 16 bits reflect the current DATA_OUT[15:0] values."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "MASKED_OUT_LOWER",
+        "DIRECT_OUT"
+      ],
+      "target_signals": [
+        "cio_gpio_i",
+        "cio_gpio_o",
+        "cio_gpio_en_o",
+        "racl_error_o",
+        "tl_o"
+      ],
+      "task_name": "test_014_intent_ai_register_masked_out_lower_basic",
+      "unsupported_reason": null
+    },
+    {
+      "coverage_goals": [
+        "Cover MASKED_OUT_UPPER register write and readback behavior including mask and data fields.",
+        "Cover scenarios where mask bits selectively enable or disable updates to DATA_OUT[31:16]."
+      ],
+      "description": "Exercise gpio register behavior for MASKED_OUT_UPPER derived from local source evidence.",
+      "driver_sequence": [
+        "Apply stable clock on clk_i and assert reset rst_ni (active low) to initialize the gpio module.",
+        "Deassert reset rst_ni to release gpio from reset and allow normal operation.",
+        "Drive strap_en_i to 0 to disable hardware straps input during register testing.",
+        "Use the tlul_register_bus interface to write a 32-bit value to the MASKED_OUT_UPPER register at offset 0x1c.",
+        "For each write, set the upper 16 bits as the mask to enable updating corresponding DATA_OUT[31:16] bits and the lower 16 bits as the data to write.",
+        "After each write, perform a TLUL read transaction from the MASKED_OUT_UPPER register to verify the readback behavior.",
+        "Repeat writes with different mask and data combinations to cover cases where some bits are masked (mask=0) and others are updated (mask=1).",
+        "Throughout, keep racl_policies_i tied off or at default since EnableRacl=0, and no RACL errors are expected."
+      ],
+      "expected_checks": [
+        "MASKED_OUT_UPPER register write updates DATA_OUT[31:16] only where corresponding mask bits are 1.",
+        "Readback of MASKED_OUT_UPPER returns upper 16 bits as zero and lower 16 bits as current DATA_OUT[31:16].",
+        "Bits in DATA_OUT[31:16] corresponding to mask bits set to 0 remain unchanged after write.",
+        "No unexpected errors or invalid states occur during register access.",
+        "Register behavior is stable and consistent with documented mask and data field behavior."
+      ],
+      "expected_strategy": "intent_expected_checks",
+      "feature": "MASKED_OUT_UPPER",
+      "guidance_source": "llm",
+      "knowledge_graph_facts": {
+        "anchor": "Masked_Out_Upper",
+        "edge_count": 2,
+        "facts": "Relationships:\n  (Masked_Out_Upper) -[HAS_FIELD]-> (Masked_Out_Upper_Data)\n  (Masked_Out_Upper) -[HAS_FIELD]-> (Masked_Out_Upper_Mask)\n\nNodes:\n  Masked_Out_Upper (Register): length=4, offset=0x1c, reset_default=0x0, reset_mask=0xffffffff\n      \"GPIO write data upper with mask. Masked write for DATA_OUT[31:16]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OUT[31:16] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OUT[31:16].\"\n  Masked_Out_Upper_Data (Field): bits=15:0, reset=x, type=rw\n      \"Write data value[31:16]. Value to write into DATA_OUT[i], valid in the presence of mask[i]==1\"\n  Masked_Out_Upper_Mask (Field): bits=31:16, reset=x, type=wo\n      \"Write data mask[31:16]. A value of 1 in mask[i] allows the updating of DATA_OUT[i], 16 <= i <= 31\"",
+        "graph": "registers",
+        "node_count": 3
+      },
+      "monitor_points": [
+        "Observe tl_o output port through the tlul_register_bus monitor starting from the first TLUL read response after each MASKED_OUT_UPPER write, capturing readback data.",
+        "Monitor DATA_OUT register field via tlul_register_bus reads starting after each write to MASKED_OUT_UPPER to verify updated bits.",
+        "Watch racl_error_o output through the racl interface monitor continuously from reset deassertion to detect any access control errors.",
+        "Monitor intr_gpio_o interrupt outputs through the interrupts interface monitor continuously during the test to detect unexpected interrupts."
+      ],
+      "preconditions": [
+        "The gpio module is powered and reset to a known good state.",
+        "The gpio registers are accessible via the TLUL interface.",
+        "No error or invalid state is present in gpio prior to test start."
+      ],
+      "priority": "P2",
+      "scoreboard_checks": [
+        "Verify that after each MASKED_OUT_UPPER register write, only DATA_OUT[31:16] bits corresponding to mask bits set to 1 are updated.",
+        "Verify that DATA_OUT[31:16] bits corresponding to mask bits set to 0 remain unchanged after the write.",
+        "Verify that the readback of MASKED_OUT_UPPER register returns upper 16 bits as zero and lower 16 bits as the current DATA_OUT[31:16] value.",
+        "Check that no racl_error_o signal is asserted during the test, confirming no access control errors.",
+        "Confirm no unexpected alerts or interrupts are triggered during register accesses.",
+        "Ensure register behavior is stable and consistent across multiple writes and reads."
+      ],
+      "source_intent": "intent_ai_register_masked_out_upper_basic",
+      "stimulus_steps": [
+        "Write a 32-bit value to MASKED_OUT_UPPER register via TLUL where upper 16 bits represent the mask and lower 16 bits represent the data to write to DATA_OUT[31:16].",
+        "Use mask bits set to 1 to enable updating corresponding DATA_OUT bits and mask bits set to 0 to prevent updating those bits.",
+        "Read back MASKED_OUT_UPPER register via TLUL and verify that upper 16 bits read back as zero and lower 16 bits reflect the current DATA_OUT[31:16] value.",
+        "Repeat writes with different mask and data combinations to cover masked and unmasked bit updates."
+      ],
+      "stimulus_strategy": "directed_from_test_intent",
+      "target_registers": [
+        "MASKED_OUT_UPPER",
+        "DIRECT_OUT"
+      ],
+      "target_signals": [
+        "racl_error_o",
+        "intr_gpio_o",
+        "tl_o"
+      ],
+      "task_name": "test_015_intent_ai_register_masked_out_upper_basic",
+      "unsupported_reason": null
+    }
+  ],
+  "unresolved_port_types": []
+}

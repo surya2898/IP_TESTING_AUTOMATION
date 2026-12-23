@@ -1,0 +1,17 @@
+TEST_RESULT: test_001_intent_ai_register_cfg_regwen_basic PASS
+TEST_RESULT: test_002_intent_ai_register_control_shadowed_basic FAIL reason=CFG_REGWEN_EN cleared unexpectedly
+TEST_RESULT: test_003_intent_ai_register_debug_basic PASS
+TEST_RESULT: test_004_intent_ai_register_err_code_basic PASS
+TEST_RESULT: test_005_intent_ai_register_fault_status_basic PASS
+TEST_RESULT: test_006_intent_ai_data_path_aes_key_basic FAIL reason=fault_status set
+INFO: EDN request observed and acknowledged
+TEST_RESULT: test_007_intent_ai_data_path_edn_basic FAIL reason=intr_op_done_timeout
+TEST_RESULT: test_008_intent_ai_data_path_flash_basic PASS
+TEST_RESULT: test_009_intent_ai_data_path_kmac_data_basic FAIL reason=intr_op_done_o not asserted
+TEST_RESULT: test_010_intent_ai_data_path_kmac_en_masking_basic FAIL reason=mask0 no kmac request observed
+TEST_SUITE_RESULT pass_count=5 fail_count=5
+SCOREBOARD: checks=0 pass=0 fail=0 op_done=2
+- outputs/runs/keymgr_sonnetbase2/tb_runs/sonnetbase2_medium_modified/tb_top.sv:65: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.050 2026-07-01
+- Verilator: $finish at 544ns; walltime 1.097 s; speed 496.038 ns/s
+- Verilator: cpu 1.097 s on 1 threads; allocated 66 MB

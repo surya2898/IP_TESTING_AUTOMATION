@@ -1,0 +1,3418 @@
+{
+  "ip_name": "keymgr",
+  "model": "qwen3.5:9b",
+  "nodes": [
+    {
+      "id": "Intr_State",
+      "properties": {
+        "description": "Interrupt State Register",
+        "length": "4",
+        "offset": "0x0",
+        "reset_default": "0x0",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_Enable",
+      "properties": {
+        "description": "Interrupt Enable Register",
+        "length": "4",
+        "offset": "0x4",
+        "reset_default": "0x0",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_Test",
+      "properties": {
+        "description": "Interrupt Test Register",
+        "length": "4",
+        "offset": "0x8",
+        "reset_default": "0x0",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Alert_Test",
+      "properties": {
+        "description": "Alert Test Register",
+        "length": "4",
+        "offset": "0xc",
+        "reset_default": "0x0",
+        "reset_mask": "0x3"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Cfg_Regwen",
+      "properties": {
+        "description": "Key manager configuration enable",
+        "length": "4",
+        "offset": "0x10",
+        "reset_default": "0x1",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Start",
+      "properties": {
+        "description": "Key manager operation start",
+        "length": "4",
+        "offset": "0x14",
+        "reset_default": "0x0",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Control_Shadowed",
+      "properties": {
+        "description": "Key manager operation controls",
+        "length": "4",
+        "offset": "0x18",
+        "reset_default": "0x10",
+        "reset_mask": "0x30f0"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sideload_Clear",
+      "properties": {
+        "description": "sideload key slots clear",
+        "length": "4",
+        "offset": "0x1c",
+        "reset_default": "0x0",
+        "reset_mask": "0x7"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Reseed_Interval_Regwen",
+      "properties": {
+        "description": "regwen for reseed interval",
+        "length": "4",
+        "offset": "0x20",
+        "reset_default": "0x1",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Reseed_Interval_Shadowed",
+      "properties": {
+        "description": "Reseed interval for key manager entropy reseed",
+        "length": "4",
+        "offset": "0x24",
+        "reset_default": "0x100",
+        "reset_mask": "0xffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Binding_Regwen",
+      "properties": {
+        "description": "Register write enable for SOFTWARE_BINDING",
+        "length": "4",
+        "offset": "0x28",
+        "reset_default": "0x1",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sealing_Sw_Binding_0",
+      "properties": {
+        "description": "Software binding input to sealing portion of the key manager.",
+        "length": "4",
+        "offset": "0x2c",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sealing_Sw_Binding_1",
+      "properties": {
+        "description": "Software binding input to sealing portion of the key manager.",
+        "length": "4",
+        "offset": "0x30",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sealing_Sw_Binding_2",
+      "properties": {
+        "description": "Software binding input to sealing portion of the key manager.",
+        "length": "4",
+        "offset": "0x34",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sealing_Sw_Binding_3",
+      "properties": {
+        "description": "Software binding input to sealing portion of the key manager.",
+        "length": "4",
+        "offset": "0x38",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sealing_Sw_Binding_4",
+      "properties": {
+        "description": "Software binding input to sealing portion of the key manager.",
+        "length": "4",
+        "offset": "0x3c",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sealing_Sw_Binding_5",
+      "properties": {
+        "description": "Software binding input to sealing portion of the key manager.",
+        "length": "4",
+        "offset": "0x40",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sealing_Sw_Binding_6",
+      "properties": {
+        "description": "Software binding input to sealing portion of the key manager.",
+        "length": "4",
+        "offset": "0x44",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sealing_Sw_Binding_7",
+      "properties": {
+        "description": "Software binding input to sealing portion of the key manager.",
+        "length": "4",
+        "offset": "0x48",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Attest_Sw_Binding_0",
+      "properties": {
+        "description": "Software binding input to the attestation portion of the key manager.",
+        "length": "4",
+        "offset": "0x4c",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Attest_Sw_Binding_1",
+      "properties": {
+        "description": "Software binding input to the attestation portion of the key manager.",
+        "length": "4",
+        "offset": "0x50",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Attest_Sw_Binding_2",
+      "properties": {
+        "description": "Software binding input to the attestation portion of the key manager.",
+        "length": "4",
+        "offset": "0x54",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Attest_Sw_Binding_3",
+      "properties": {
+        "description": "Software binding input to the attestation portion of the key manager.",
+        "length": "4",
+        "offset": "0x58",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Attest_Sw_Binding_4",
+      "properties": {
+        "description": "Software binding input to the attestation portion of the key manager.",
+        "length": "4",
+        "offset": "0x5c",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Attest_Sw_Binding_5",
+      "properties": {
+        "description": "Software binding input to the attestation portion of the key manager.",
+        "length": "4",
+        "offset": "0x60",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Attest_Sw_Binding_6",
+      "properties": {
+        "description": "Software binding input to the attestation portion of the key manager.",
+        "length": "4",
+        "offset": "0x64",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Attest_Sw_Binding_7",
+      "properties": {
+        "description": "Software binding input to the attestation portion of the key manager.",
+        "length": "4",
+        "offset": "0x68",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Salt_0",
+      "properties": {
+        "description": "Salt value used as part of output generation",
+        "length": "4",
+        "offset": "0x6c",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Salt_1",
+      "properties": {
+        "description": "Salt value used as part of output generation",
+        "length": "4",
+        "offset": "0x70",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Salt_2",
+      "properties": {
+        "description": "Salt value used as part of output generation",
+        "length": "4",
+        "offset": "0x74",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Salt_3",
+      "properties": {
+        "description": "Salt value used as part of output generation",
+        "length": "4",
+        "offset": "0x78",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Salt_4",
+      "properties": {
+        "description": "Salt value used as part of output generation",
+        "length": "4",
+        "offset": "0x7c",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Salt_5",
+      "properties": {
+        "description": "Salt value used as part of output generation",
+        "length": "4",
+        "offset": "0x80",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Salt_6",
+      "properties": {
+        "description": "Salt value used as part of output generation",
+        "length": "4",
+        "offset": "0x84",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Salt_7",
+      "properties": {
+        "description": "Salt value used as part of output generation",
+        "length": "4",
+        "offset": "0x88",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Key_Version",
+      "properties": {
+        "description": "Version used as part of output generation",
+        "length": "4",
+        "offset": "0x8c",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Max_Creator_Key_Ver_Regwen",
+      "properties": {
+        "description": "Register write enable for MAX_CREATOR_KEY_VERSION",
+        "length": "4",
+        "offset": "0x90",
+        "reset_default": "0x1",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Max_Creator_Key_Ver_Shadowed",
+      "properties": {
+        "description": "Max creator key version",
+        "length": "4",
+        "offset": "0x94",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Max_Owner_Int_Key_Ver_Regwen",
+      "properties": {
+        "description": "Register write enable for MAX_OWNER_INT_KEY_VERSION",
+        "length": "4",
+        "offset": "0x98",
+        "reset_default": "0x1",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Max_Owner_Int_Key_Ver_Shadowed",
+      "properties": {
+        "description": "Max owner intermediate key version",
+        "length": "4",
+        "offset": "0x9c",
+        "reset_default": "0x1",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Max_Owner_Key_Ver_Regwen",
+      "properties": {
+        "description": "Register write enable for MAX_OWNER_KEY_VERSION",
+        "length": "4",
+        "offset": "0xa0",
+        "reset_default": "0x1",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Max_Owner_Key_Ver_Shadowed",
+      "properties": {
+        "description": "Max owner key version",
+        "length": "4",
+        "offset": "0xa4",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share0_Output_0",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xa8",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share0_Output_1",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xac",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share0_Output_2",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xb0",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share0_Output_3",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xb4",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share0_Output_4",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xb8",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share0_Output_5",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xbc",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share0_Output_6",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xc0",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share0_Output_7",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xc4",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share1_Output_0",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xc8",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share1_Output_1",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xcc",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share1_Output_2",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xd0",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share1_Output_3",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xd4",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share1_Output_4",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xd8",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share1_Output_5",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xdc",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share1_Output_6",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xe0",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Sw_Share1_Output_7",
+      "properties": {
+        "description": "Key manager software output.",
+        "length": "4",
+        "offset": "0xe4",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Working_State",
+      "properties": {
+        "description": "Key manager working state.",
+        "length": "4",
+        "offset": "0xe8",
+        "reset_default": "0x0",
+        "reset_mask": "0x7"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Op_Status",
+      "properties": {
+        "description": "Key manager status.",
+        "length": "4",
+        "offset": "0xec",
+        "reset_default": "0x0",
+        "reset_mask": "0x3"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Err_Code",
+      "properties": {
+        "description": "Key manager error code.",
+        "length": "4",
+        "offset": "0xf0",
+        "reset_default": "0x0",
+        "reset_mask": "0x7"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Fault_Status",
+      "properties": {
+        "description": "This register represents both synchronous and asynchronous fatal faults.",
+        "length": "4",
+        "offset": "0xf4",
+        "reset_default": "0x0",
+        "reset_mask": "0x3fff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Debug",
+      "properties": {
+        "description": "The register holds some debug information that may be convenient if keymgr misbehaves.",
+        "length": "4",
+        "offset": "0xf8",
+        "reset_default": "0x0",
+        "reset_mask": "0x7f"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_State_Op_Done",
+      "properties": {
+        "bits": "0",
+        "description": "Operation complete",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_State_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Op_Done",
+      "properties": {
+        "bits": "0",
+        "description": "Enable interrupt when INTR_STATE.op_done is set.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Op_Done",
+      "properties": {
+        "bits": "0",
+        "description": "Write 1 to force INTR_STATE.op_done to 1.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Alert_Test_Fatal_Fault_Err",
+      "properties": {
+        "bits": "1",
+        "description": "Write 1 to trigger one alert event of this kind.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Alert_Test_Recov_Operation_Err",
+      "properties": {
+        "bits": "0",
+        "description": "Write 1 to trigger one alert event of this kind.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Alert_Test_Reserved",
+      "properties": {
+        "bits": "31:2",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Cfg_Regwen_En",
+      "properties": {
+        "bits": "0",
+        "description": "key manager configuration enable. When key manager operation is started (see CONTROL), registers protected by this EN are no longer modifiable until the operation completes.",
+        "reset": "0x1",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Cfg_Regwen_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Start_En",
+      "properties": {
+        "bits": "0",
+        "description": "Start key manager operations",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Start_En_Valid_State",
+      "properties": {
+        "description": "To trigger a start, this value must be programmed.  All other values are considered no operation start.",
+        "value": "0x1"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Start_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Control_Shadowed_Dest_Sel",
+      "properties": {
+        "bits": "13:12",
+        "description": "When the OPERATION field is programmed to generate output, this field selects the appropriate crypto cipher target. This field should be programmed for both hw / sw generation, as this helps diversifies the output.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Control_Shadowed_Cdi_Sel",
+      "properties": {
+        "bits": "7",
+        "description": "When the OPERATION field is programmed to generate output, this field selects the appropriate CDI to use. This field should be programmed for both hw / sw generation.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Control_Shadowed_Operation",
+      "properties": {
+        "bits": "6:4",
+        "description": "Key manager operation selection. All values not enumerated below behave the same as disable",
+        "reset": "0x1",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Control_Shadowed_Reserved_31:14",
+      "properties": {
+        "bits": "31:14",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Control_Shadowed_Reserved_11:8",
+      "properties": {
+        "bits": "11:8",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Control_Shadowed_Reserved_3:0",
+      "properties": {
+        "bits": "3:0",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sideload_Clear_Val",
+      "properties": {
+        "bits": "2:0",
+        "description": "Depending on the value programmed, a different sideload key slot is cleared. If the value programmed is not one of the enumerated values below, ALL sideload key slots are continuously cleared. In order to stop continuous clearing, SW should toggle the clear bit again (i.e. disable continuous clearing).",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sideload_Clear_Reserved",
+      "properties": {
+        "bits": "31:3",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Reseed_Interval_Regwen_En",
+      "properties": {
+        "bits": "0",
+        "description": "Configuration enable for reseed interval",
+        "reset": "0x1",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Reseed_Interval_Regwen_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Reseed_Interval_Shadowed_Val",
+      "properties": {
+        "bits": "15:0",
+        "description": "Number of internal PRNG updates before a reseed is requested.",
+        "reset": "0x100",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Reseed_Interval_Shadowed_Reserved",
+      "properties": {
+        "bits": "31:16",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Binding_Regwen_En",
+      "properties": {
+        "bits": "0",
+        "description": "Software binding register write enable. This is locked by software and unlocked by hardware upon a successful advance call. Software binding resets to 1, and its value cannot be altered by software until advancement to Init state.",
+        "reset": "0x1",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Binding_Regwen_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sealing_Sw_Binding_0_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sealing_Sw_Binding_1_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sealing_Sw_Binding_2_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sealing_Sw_Binding_3_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sealing_Sw_Binding_4_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sealing_Sw_Binding_5_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sealing_Sw_Binding_6_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sealing_Sw_Binding_7_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Attest_Sw_Binding_0_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Attest_Sw_Binding_1_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Attest_Sw_Binding_2_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Attest_Sw_Binding_3_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Attest_Sw_Binding_4_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Attest_Sw_Binding_5_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Attest_Sw_Binding_6_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Attest_Sw_Binding_7_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software binding value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Salt_0_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Salt value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Salt_1_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Salt value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Salt_2_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Salt value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Salt_3_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Salt value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Salt_4_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Salt value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Salt_5_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Salt value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Salt_6_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Salt value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Salt_7_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Salt value",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Key_Version_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Key version",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Max_Creator_Key_Ver_Regwen_En",
+      "properties": {
+        "bits": "0",
+        "description": "MAX_CREATOR_KEY_VERSION configure enable.",
+        "reset": "0x1",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Max_Creator_Key_Ver_Regwen_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Max_Creator_Key_Ver_Shadowed_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Max key version. Any key version up to the value specified in this register is valid.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Max_Owner_Int_Key_Ver_Regwen_En",
+      "properties": {
+        "bits": "0",
+        "description": "MAX_OWNER_INTERMEDIATE_KEY configure enable.",
+        "reset": "0x1",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Max_Owner_Int_Key_Ver_Regwen_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Max_Owner_Int_Key_Ver_Shadowed_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Max key version. Any key version up to the value specified in this register is valid.",
+        "reset": "0x1",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Max_Owner_Key_Ver_Regwen_En",
+      "properties": {
+        "bits": "0",
+        "description": "MAX_OWNER_KEY configure enable.",
+        "reset": "0x1",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Max_Owner_Key_Ver_Regwen_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Max_Owner_Key_Ver_Shadowed_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Max key version. Any key version up to the value specified in this register is valid.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share0_Output_0_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share0_Output_1_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share0_Output_2_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share0_Output_3_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share0_Output_4_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share0_Output_5_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share0_Output_6_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share0_Output_7_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share1_Output_0_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share1_Output_1_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share1_Output_2_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share1_Output_3_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share1_Output_4_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share1_Output_5_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share1_Output_6_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Sw_Share1_Output_7_Val",
+      "properties": {
+        "bits": "31:0",
+        "description": "Software output value",
+        "reset": "0x0",
+        "type": "rc"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Working_State_State",
+      "properties": {
+        "bits": "2:0",
+        "description": "Key manager control state",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Working_State_Reserved",
+      "properties": {
+        "bits": "31:3",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Op_Status_Status",
+      "properties": {
+        "bits": "1:0",
+        "description": "Operation status.",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Op_Status_Reserved",
+      "properties": {
+        "bits": "31:2",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Err_Code_Invalid_Shadow_Update",
+      "properties": {
+        "bits": "2",
+        "description": "An error observed during shadow register updates, asynchronous error",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Err_Code_Invalid_Kmac_Input",
+      "properties": {
+        "bits": "1",
+        "description": "Invalid data issued to kmac interface, synchronous error",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Err_Code_Invalid_Op",
+      "properties": {
+        "bits": "0",
+        "description": "Invalid operation issued to key manager, synchronous error",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Err_Code_Reserved",
+      "properties": {
+        "bits": "31:3",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Cmd",
+      "properties": {
+        "bits": "0",
+        "description": "A non-onehot command was seen in kmac, asynchronous fault.",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Kmac_Fsm",
+      "properties": {
+        "bits": "1",
+        "description": "The kmac transfer interface FSM is in an invalid state, asynchronous fault.",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Kmac_Done",
+      "properties": {
+        "bits": "2",
+        "description": "The kmac transfer interface encountered an unexpected done, asynchronous fault.",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Kmac_Op",
+      "properties": {
+        "bits": "3",
+        "description": "KMAC reported an error during keymgr usage, this should never happen - synchronous fault.",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Kmac_Out",
+      "properties": {
+        "bits": "4",
+        "description": "KMAC data returned as all 0's or all 1's - synchronous fault",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Regfile_Intg",
+      "properties": {
+        "bits": "5",
+        "description": "Register file integrity error, asynchronous fault",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Shadow",
+      "properties": {
+        "bits": "6",
+        "description": "Shadow copy storage error, asynchronous fault",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Ctrl_Fsm_Intg",
+      "properties": {
+        "bits": "7",
+        "description": "Control FSM integrity error, asynchronous fault",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Ctrl_Fsm_Chk",
+      "properties": {
+        "bits": "8",
+        "description": "Control FSM cross check error, asynchronous fault",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Ctrl_Fsm_Cnt",
+      "properties": {
+        "bits": "9",
+        "description": "Control FSM counter integrity error, asynchronous fault",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Reseed_Cnt",
+      "properties": {
+        "bits": "10",
+        "description": "Reseed counter integrity error, asynchronous fault",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Side_Ctrl_Fsm",
+      "properties": {
+        "bits": "11",
+        "description": "Sideload control FSM integrity error, asynchronous fault",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Side_Ctrl_Sel",
+      "properties": {
+        "bits": "12",
+        "description": "Sideload control key select error, synchronous fault",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Key_Ecc",
+      "properties": {
+        "bits": "13",
+        "description": "Secret key ecc error, asynchronous fault",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Fault_Status_Reserved",
+      "properties": {
+        "bits": "31:14",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Debug_Invalid_Digest",
+      "properties": {
+        "bits": "6",
+        "description": "ROM digest failed input checks during operation",
+        "reset": "0x0",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Debug_Invalid_Key",
+      "properties": {
+        "bits": "5",
+        "description": "Key fed to kmac failed input checks during operation",
+        "reset": "0x0",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Debug_Invalid_Key_Version",
+      "properties": {
+        "bits": "4",
+        "description": "Key version failed input checks during operation",
+        "reset": "0x0",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Debug_Invalid_Health_State",
+      "properties": {
+        "bits": "3",
+        "description": "Health state failed input checks during operation",
+        "reset": "0x0",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Debug_Invalid_Dev_Id",
+      "properties": {
+        "bits": "2",
+        "description": "Device ID failed input checks during operation",
+        "reset": "0x0",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Debug_Invalid_Owner_Seed",
+      "properties": {
+        "bits": "1",
+        "description": "Owner seed failed input checks during operation",
+        "reset": "0x0",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Debug_Invalid_Creator_Seed",
+      "properties": {
+        "bits": "0",
+        "description": "Creator seed failed input checks during operation",
+        "reset": "0x0",
+        "type": "rw0c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Debug_Reserved",
+      "properties": {
+        "bits": "31:7",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Control_Shadowed_Dest_Sel_None",
+      "properties": {
+        "description": "No target selected",
+        "value": "0x0"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Control_Shadowed_Dest_Sel_Aes",
+      "properties": {
+        "description": "AES selected",
+        "value": "0x1"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Control_Shadowed_Dest_Sel_Kmac",
+      "properties": {
+        "description": "KMAC selected",
+        "value": "0x2"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Control_Shadowed_Dest_Sel_Otbn",
+      "properties": {
+        "description": "OTBN selected. Note for OTBN hardware operations, the generated output is 384-bits, while for all other operations (including OTBN software), it is 256-bits. Generating a hardware 384-bit seed directly for OTBN sideload reduces some of the OTBN code burden for entropy expansion. When generating for software, this is not a concern.",
+        "value": "0x3"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Control_Shadowed_Cdi_Sel_Sealing_Cdi",
+      "properties": {
+        "description": "Sealing CDI is selected",
+        "value": "0x0"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Control_Shadowed_Cdi_Sel_Attestation_Cdi",
+      "properties": {
+        "description": "Attestation CDI is selected",
+        "value": "0x1"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Control_Shadowed_Operation_Advance",
+      "properties": {
+        "description": "Advance key manager state. Advances key manager to the next stage. If key manager is already at last functional state, the advance operation is equivalent to the disable operation.",
+        "value": "0x0"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Control_Shadowed_Operation_Generate_Id",
+      "properties": {
+        "description": "Generates an identity seed from the current state.",
+        "value": "0x1"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Control_Shadowed_Operation_Generate_Sw_Output",
+      "properties": {
+        "description": "Generates a key manager output that is visible to software from the current state.",
+        "value": "0x2"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Control_Shadowed_Operation_Generate_Hw_Output",
+      "properties": {
+        "description": "Generates a key manager output that is visible only to hardware crypto blocks.",
+        "value": "0x3"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Control_Shadowed_Operation_Disable",
+      "properties": {
+        "description": "Disables key manager operation and moves it to the disabled state. Note the disabled state is terminal and cannot be recovered without a reset.",
+        "value": "0x4"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Sideload_Clear_Val_None",
+      "properties": {
+        "description": "No sideload keys cleared.",
+        "value": "0x0"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Sideload_Clear_Val_Aes",
+      "properties": {
+        "description": "The AES sideload key is continuously cleared with entropy.",
+        "value": "0x1"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Sideload_Clear_Val_Kmac",
+      "properties": {
+        "description": "The KMAC sideload key is continuously cleared with entropy.",
+        "value": "0x2"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Sideload_Clear_Val_Otbn",
+      "properties": {
+        "description": "The OTBN sideload key is continuously cleared with entropy.",
+        "value": "0x3"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Working_State_State_Reset",
+      "properties": {
+        "description": "Key manager control is still in reset. Please wait for initialization complete before issuing operations",
+        "value": "0x0"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Working_State_State_Init",
+      "properties": {
+        "description": "Key manager control has finished initialization and will now accept software commands.",
+        "value": "0x1"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Working_State_State_Creator_Root_Key",
+      "properties": {
+        "description": "Key manager control currently contains the creator root key.",
+        "value": "0x2"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Working_State_State_Owner_Intermediate_Key",
+      "properties": {
+        "description": "Key manager control currently contains the owner intermediate key.",
+        "value": "0x3"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Working_State_State_Owner_Key",
+      "properties": {
+        "description": "Key manager control currently contains the owner key.",
+        "value": "0x4"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Working_State_State_Disabled",
+      "properties": {
+        "description": "Key manager currently disabled. Please reset the key manager. Sideload keys are still valid.",
+        "value": "0x5"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Working_State_State_Invalid",
+      "properties": {
+        "description": "Key manager currently invalid. Please reset the key manager. Sideload keys are no longer valid.",
+        "value": "0x6"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Op_Status_Status_Idle",
+      "properties": {
+        "description": "Key manager is idle",
+        "value": "0x0"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Op_Status_Status_Wip",
+      "properties": {
+        "description": "Work in progress. A key manager operation has been started and is ongoing",
+        "value": "0x1"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Op_Status_Status_Done_Success",
+      "properties": {
+        "description": "Operation finished without errors",
+        "value": "0x2"
+      },
+      "type": "Value"
+    },
+    {
+      "id": "Op_Status_Status_Done_Error",
+      "properties": {
+        "description": "Operation finished with errors, please see ERR_CODE register.",
+        "value": "0x3"
+      },
+      "type": "Value"
+    }
+  ],
+  "relationships": [
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Op_Done",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Op_Done",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Op_Done",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Alert_Test",
+      "source_type": "Register",
+      "target": "Alert_Test_Fatal_Fault_Err",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Alert_Test",
+      "source_type": "Register",
+      "target": "Alert_Test_Recov_Operation_Err",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Alert_Test",
+      "source_type": "Register",
+      "target": "Alert_Test_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Cfg_Regwen",
+      "source_type": "Register",
+      "target": "Cfg_Regwen_En",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Cfg_Regwen",
+      "source_type": "Register",
+      "target": "Cfg_Regwen_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Start",
+      "source_type": "Register",
+      "target": "Start_En",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Start",
+      "source_type": "Register",
+      "target": "Start_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed",
+      "source_type": "Register",
+      "target": "Control_Shadowed_Dest_Sel",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed",
+      "source_type": "Register",
+      "target": "Control_Shadowed_Cdi_Sel",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed",
+      "source_type": "Register",
+      "target": "Control_Shadowed_Operation",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed",
+      "source_type": "Register",
+      "target": "Control_Shadowed_Reserved_31:14",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed",
+      "source_type": "Register",
+      "target": "Control_Shadowed_Reserved_11:8",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed",
+      "source_type": "Register",
+      "target": "Control_Shadowed_Reserved_3:0",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sideload_Clear",
+      "source_type": "Register",
+      "target": "Sideload_Clear_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sideload_Clear",
+      "source_type": "Register",
+      "target": "Sideload_Clear_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Reseed_Interval_Regwen",
+      "source_type": "Register",
+      "target": "Reseed_Interval_Regwen_En",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Reseed_Interval_Regwen",
+      "source_type": "Register",
+      "target": "Reseed_Interval_Regwen_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Reseed_Interval_Shadowed",
+      "source_type": "Register",
+      "target": "Reseed_Interval_Shadowed_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Reseed_Interval_Shadowed",
+      "source_type": "Register",
+      "target": "Reseed_Interval_Shadowed_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Binding_Regwen",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen_En",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Binding_Regwen",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sealing_Sw_Binding_0",
+      "source_type": "Register",
+      "target": "Sealing_Sw_Binding_0_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sealing_Sw_Binding_1",
+      "source_type": "Register",
+      "target": "Sealing_Sw_Binding_1_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sealing_Sw_Binding_2",
+      "source_type": "Register",
+      "target": "Sealing_Sw_Binding_2_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sealing_Sw_Binding_3",
+      "source_type": "Register",
+      "target": "Sealing_Sw_Binding_3_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sealing_Sw_Binding_4",
+      "source_type": "Register",
+      "target": "Sealing_Sw_Binding_4_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sealing_Sw_Binding_5",
+      "source_type": "Register",
+      "target": "Sealing_Sw_Binding_5_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sealing_Sw_Binding_6",
+      "source_type": "Register",
+      "target": "Sealing_Sw_Binding_6_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sealing_Sw_Binding_7",
+      "source_type": "Register",
+      "target": "Sealing_Sw_Binding_7_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Attest_Sw_Binding_0",
+      "source_type": "Register",
+      "target": "Attest_Sw_Binding_0_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Attest_Sw_Binding_1",
+      "source_type": "Register",
+      "target": "Attest_Sw_Binding_1_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Attest_Sw_Binding_2",
+      "source_type": "Register",
+      "target": "Attest_Sw_Binding_2_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Attest_Sw_Binding_3",
+      "source_type": "Register",
+      "target": "Attest_Sw_Binding_3_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Attest_Sw_Binding_4",
+      "source_type": "Register",
+      "target": "Attest_Sw_Binding_4_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Attest_Sw_Binding_5",
+      "source_type": "Register",
+      "target": "Attest_Sw_Binding_5_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Attest_Sw_Binding_6",
+      "source_type": "Register",
+      "target": "Attest_Sw_Binding_6_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Attest_Sw_Binding_7",
+      "source_type": "Register",
+      "target": "Attest_Sw_Binding_7_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Salt_0",
+      "source_type": "Register",
+      "target": "Salt_0_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Salt_1",
+      "source_type": "Register",
+      "target": "Salt_1_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Salt_2",
+      "source_type": "Register",
+      "target": "Salt_2_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Salt_3",
+      "source_type": "Register",
+      "target": "Salt_3_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Salt_4",
+      "source_type": "Register",
+      "target": "Salt_4_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Salt_5",
+      "source_type": "Register",
+      "target": "Salt_5_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Salt_6",
+      "source_type": "Register",
+      "target": "Salt_6_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Salt_7",
+      "source_type": "Register",
+      "target": "Salt_7_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Key_Version",
+      "source_type": "Register",
+      "target": "Key_Version_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Max_Creator_Key_Ver_Regwen",
+      "source_type": "Register",
+      "target": "Max_Creator_Key_Ver_Regwen_En",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Max_Creator_Key_Ver_Regwen",
+      "source_type": "Register",
+      "target": "Max_Creator_Key_Ver_Regwen_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Max_Creator_Key_Ver_Shadowed",
+      "source_type": "Register",
+      "target": "Max_Creator_Key_Ver_Shadowed_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Max_Owner_Int_Key_Ver_Regwen",
+      "source_type": "Register",
+      "target": "Max_Owner_Int_Key_Ver_Regwen_En",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Max_Owner_Int_Key_Ver_Regwen",
+      "source_type": "Register",
+      "target": "Max_Owner_Int_Key_Ver_Regwen_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Max_Owner_Int_Key_Ver_Shadowed",
+      "source_type": "Register",
+      "target": "Max_Owner_Int_Key_Ver_Shadowed_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Max_Owner_Key_Ver_Regwen",
+      "source_type": "Register",
+      "target": "Max_Owner_Key_Ver_Regwen_En",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Max_Owner_Key_Ver_Regwen",
+      "source_type": "Register",
+      "target": "Max_Owner_Key_Ver_Regwen_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Max_Owner_Key_Ver_Shadowed",
+      "source_type": "Register",
+      "target": "Max_Owner_Key_Ver_Shadowed_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share0_Output_0",
+      "source_type": "Register",
+      "target": "Sw_Share0_Output_0_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share0_Output_1",
+      "source_type": "Register",
+      "target": "Sw_Share0_Output_1_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share0_Output_2",
+      "source_type": "Register",
+      "target": "Sw_Share0_Output_2_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share0_Output_3",
+      "source_type": "Register",
+      "target": "Sw_Share0_Output_3_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share0_Output_4",
+      "source_type": "Register",
+      "target": "Sw_Share0_Output_4_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share0_Output_5",
+      "source_type": "Register",
+      "target": "Sw_Share0_Output_5_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share0_Output_6",
+      "source_type": "Register",
+      "target": "Sw_Share0_Output_6_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share0_Output_7",
+      "source_type": "Register",
+      "target": "Sw_Share0_Output_7_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share1_Output_0",
+      "source_type": "Register",
+      "target": "Sw_Share1_Output_0_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share1_Output_1",
+      "source_type": "Register",
+      "target": "Sw_Share1_Output_1_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share1_Output_2",
+      "source_type": "Register",
+      "target": "Sw_Share1_Output_2_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share1_Output_3",
+      "source_type": "Register",
+      "target": "Sw_Share1_Output_3_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share1_Output_4",
+      "source_type": "Register",
+      "target": "Sw_Share1_Output_4_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share1_Output_5",
+      "source_type": "Register",
+      "target": "Sw_Share1_Output_5_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share1_Output_6",
+      "source_type": "Register",
+      "target": "Sw_Share1_Output_6_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Sw_Share1_Output_7",
+      "source_type": "Register",
+      "target": "Sw_Share1_Output_7_Val",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Working_State",
+      "source_type": "Register",
+      "target": "Working_State_State",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Working_State",
+      "source_type": "Register",
+      "target": "Working_State_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Op_Status",
+      "source_type": "Register",
+      "target": "Op_Status_Status",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Op_Status",
+      "source_type": "Register",
+      "target": "Op_Status_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Err_Code",
+      "source_type": "Register",
+      "target": "Err_Code_Invalid_Shadow_Update",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Err_Code",
+      "source_type": "Register",
+      "target": "Err_Code_Invalid_Kmac_Input",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Err_Code",
+      "source_type": "Register",
+      "target": "Err_Code_Invalid_Op",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Err_Code",
+      "source_type": "Register",
+      "target": "Err_Code_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Cmd",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Kmac_Fsm",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Kmac_Done",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Kmac_Op",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Kmac_Out",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Regfile_Intg",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Shadow",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Ctrl_Fsm_Intg",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Ctrl_Fsm_Chk",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Ctrl_Fsm_Cnt",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Reseed_Cnt",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Side_Ctrl_Fsm",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Side_Ctrl_Sel",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Key_Ecc",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Fault_Status",
+      "source_type": "Register",
+      "target": "Fault_Status_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Debug",
+      "source_type": "Register",
+      "target": "Debug_Invalid_Digest",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Debug",
+      "source_type": "Register",
+      "target": "Debug_Invalid_Key",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Debug",
+      "source_type": "Register",
+      "target": "Debug_Invalid_Key_Version",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Debug",
+      "source_type": "Register",
+      "target": "Debug_Invalid_Health_State",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Debug",
+      "source_type": "Register",
+      "target": "Debug_Invalid_Dev_Id",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Debug",
+      "source_type": "Register",
+      "target": "Debug_Invalid_Owner_Seed",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Debug",
+      "source_type": "Register",
+      "target": "Debug_Invalid_Creator_Seed",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Debug",
+      "source_type": "Register",
+      "target": "Debug_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed_Dest_Sel",
+      "source_type": "Field",
+      "target": "Control_Shadowed_Dest_Sel_None",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed_Dest_Sel",
+      "source_type": "Field",
+      "target": "Control_Shadowed_Dest_Sel_Aes",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed_Dest_Sel",
+      "source_type": "Field",
+      "target": "Control_Shadowed_Dest_Sel_Kmac",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed_Dest_Sel",
+      "source_type": "Field",
+      "target": "Control_Shadowed_Dest_Sel_Otbn",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed_Cdi_Sel",
+      "source_type": "Field",
+      "target": "Control_Shadowed_Cdi_Sel_Sealing_Cdi",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed_Cdi_Sel",
+      "source_type": "Field",
+      "target": "Control_Shadowed_Cdi_Sel_Attestation_Cdi",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed_Operation",
+      "source_type": "Field",
+      "target": "Control_Shadowed_Operation_Advance",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed_Operation",
+      "source_type": "Field",
+      "target": "Control_Shadowed_Operation_Generate_Id",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed_Operation",
+      "source_type": "Field",
+      "target": "Control_Shadowed_Operation_Generate_Sw_Output",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed_Operation",
+      "source_type": "Field",
+      "target": "Control_Shadowed_Operation_Generate_Hw_Output",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Control_Shadowed_Operation",
+      "source_type": "Field",
+      "target": "Control_Shadowed_Operation_Disable",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Sideload_Clear_Val",
+      "source_type": "Field",
+      "target": "Sideload_Clear_Val_None",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Sideload_Clear_Val",
+      "source_type": "Field",
+      "target": "Sideload_Clear_Val_Aes",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Sideload_Clear_Val",
+      "source_type": "Field",
+      "target": "Sideload_Clear_Val_Kmac",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Sideload_Clear_Val",
+      "source_type": "Field",
+      "target": "Sideload_Clear_Val_Otbn",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Working_State_State",
+      "source_type": "Field",
+      "target": "Working_State_State_Reset",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Working_State_State",
+      "source_type": "Field",
+      "target": "Working_State_State_Init",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Working_State_State",
+      "source_type": "Field",
+      "target": "Working_State_State_Creator_Root_Key",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Working_State_State",
+      "source_type": "Field",
+      "target": "Working_State_State_Owner_Intermediate_Key",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Working_State_State",
+      "source_type": "Field",
+      "target": "Working_State_State_Owner_Key",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Working_State_State",
+      "source_type": "Field",
+      "target": "Working_State_State_Disabled",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Working_State_State",
+      "source_type": "Field",
+      "target": "Working_State_State_Invalid",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Op_Status_Status",
+      "source_type": "Field",
+      "target": "Op_Status_Status_Idle",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Op_Status_Status",
+      "source_type": "Field",
+      "target": "Op_Status_Status_Wip",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Op_Status_Status",
+      "source_type": "Field",
+      "target": "Op_Status_Status_Done_Success",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Op_Status_Status",
+      "source_type": "Field",
+      "target": "Op_Status_Status_Done_Error",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {},
+      "source": "Start_En",
+      "source_type": "Field",
+      "target": "Start_En_Valid_State",
+      "target_type": "Value",
+      "type": "HAS_VALUE"
+    },
+    {
+      "properties": {
+        "description": "START register is enabled by CFG_REGWEN."
+      },
+      "source": "Start",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "CONTROL_SHADOWED register is enabled by CFG_REGWEN."
+      },
+      "source": "Control_Shadowed",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "SIDELOAD_CLEAR register is enabled by CFG_REGWEN."
+      },
+      "source": "Sideload_Clear",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "RESEED_INTERVAL_SHADOWED register is enabled by RESEED_INTERVAL_REGWEN."
+      },
+      "source": "Reseed_Interval_Shadowed",
+      "source_type": "Register",
+      "target": "Reseed_Interval_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "SEALING_SW_BINDING_0 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Sealing_Sw_Binding_0",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "SEALING_SW_BINDING_1 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Sealing_Sw_Binding_1",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "SEALING_SW_BINDING_2 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Sealing_Sw_Binding_2",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "SEALING_SW_BINDING_3 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Sealing_Sw_Binding_3",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "SEALING_SW_BINDING_4 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Sealing_Sw_Binding_4",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "SEALING_SW_BINDING_5 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Sealing_Sw_Binding_5",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "SEALING_SW_BINDING_6 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Sealing_Sw_Binding_6",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "SEALING_SW_BINDING_7 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Sealing_Sw_Binding_7",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "ATTEST_SW_BINDING_0 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Attest_Sw_Binding_0",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "ATTEST_SW_BINDING_1 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Attest_Sw_Binding_1",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "ATTEST_SW_BINDING_2 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Attest_Sw_Binding_2",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "ATTEST_SW_BINDING_3 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Attest_Sw_Binding_3",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "ATTEST_SW_BINDING_4 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Attest_Sw_Binding_4",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "ATTEST_SW_BINDING_5 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Attest_Sw_Binding_5",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "ATTEST_SW_BINDING_6 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Attest_Sw_Binding_6",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "ATTEST_SW_BINDING_7 register is enabled by SW_BINDING_REGWEN."
+      },
+      "source": "Attest_Sw_Binding_7",
+      "source_type": "Register",
+      "target": "Sw_Binding_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "Salt_0 register is enabled by CFG_REGWEN."
+      },
+      "source": "Salt_0",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "Salt_1 register is enabled by CFG_REGWEN."
+      },
+      "source": "Salt_1",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "Salt_2 register is enabled by CFG_REGWEN."
+      },
+      "source": "Salt_2",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "Salt_3 register is enabled by CFG_REGWEN."
+      },
+      "source": "Salt_3",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "Salt_4 register is enabled by CFG_REGWEN."
+      },
+      "source": "Salt_4",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "Salt_5 register is enabled by CFG_REGWEN."
+      },
+      "source": "Salt_5",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "Salt_6 register is enabled by CFG_REGWEN."
+      },
+      "source": "Salt_6",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "Salt_7 register is enabled by CFG_REGWEN."
+      },
+      "source": "Salt_7",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "KEY_VERSION register is enabled by CFG_REGWEN."
+      },
+      "source": "Key_Version",
+      "source_type": "Register",
+      "target": "Cfg_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "MAX_CREATOR_KEY_VER_SHADOWED register is enabled by MAX_CREATOR_KEY_VER_REGWEN."
+      },
+      "source": "Max_Creator_Key_Ver_Shadowed",
+      "source_type": "Register",
+      "target": "Max_Creator_Key_Ver_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "MAX_OWNER_INT_KEY_VER_SHADOWED register is enabled by MAX_OWNER_INT_KEY_VER_REGWEN."
+      },
+      "source": "Max_Owner_Int_Key_Ver_Shadowed",
+      "source_type": "Register",
+      "target": "Max_Owner_Int_Key_Ver_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "MAX_OWNER_KEY_VER_SHADOWED register is enabled by MAX_OWNER_KEY_VER_REGWEN."
+      },
+      "source": "Max_Owner_Key_Ver_Shadowed",
+      "source_type": "Register",
+      "target": "Max_Owner_Key_Ver_Regwen",
+      "target_type": "Register",
+      "type": "ENABLED_BY"
+    },
+    {
+      "properties": {
+        "description": "Writing to INTR_TEST.op_done forces INTR_STATE.op_done to 1."
+      },
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_State",
+      "target_type": "Register",
+      "type": "AFFECTS"
+    },
+    {
+      "properties": {
+        "description": "When OP_STATUS indicates DONE_ERROR, ERR_CODE register should be checked."
+      },
+      "source": "Op_Status",
+      "source_type": "Register",
+      "target": "Err_Code",
+      "target_type": "Register",
+      "type": "AFFECTS"
+    }
+  ],
+  "source_doc": "data/opentitan/hw/ip/keymgr/doc/registers.md"
+}

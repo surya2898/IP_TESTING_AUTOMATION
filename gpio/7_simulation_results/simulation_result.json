@@ -1,0 +1,143 @@
+{
+  "build": {
+    "command": [
+      "verilator",
+      "--binary",
+      "-sv",
+      "--timing",
+      "--top-module",
+      "tb_top",
+      "-Wno-fatal",
+      "-Wno-DECLFILENAME",
+      "-Wno-UNUSEDSIGNAL",
+      "-Wno-UNDRIVEN",
+      "-Wno-WIDTH",
+      "--Mdir",
+      "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/obj_dir",
+      "--coverage",
+      "-f",
+      "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/verilator_filelist.f"
+    ],
+    "log_path": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/build.log",
+    "passed": true,
+    "returncode": 0
+  },
+  "build_passed": true,
+  "coverage": {
+    "branch_percent": 59.8,
+    "coverage_dat": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/coverage.dat",
+    "coverage_info": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/coverage.info",
+    "coverage_summary_log": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/coverage_summary.log",
+    "enabled": true,
+    "expression_percent": 48.4,
+    "fsm_arc_percent": 0.0,
+    "fsm_state_percent": 0.0,
+    "line_percent": 77.1,
+    "notes": [],
+    "toggle_percent": 57.5
+  },
+  "failed_test_count": 4,
+  "failure_reasons": [
+    "test_008_intent_ai_register_data_in_basic: reset_read_error",
+    "test_010_intent_ai_register_direct_out_basic: readback_mismatch",
+    "test_011_intent_ai_register_hw_straps_data_in_basic: tlul_error",
+    "test_015_intent_ai_register_masked_out_upper_basic: direct_out_write_err"
+  ],
+  "notes": [],
+  "overall_passed": false,
+  "passed_test_count": 5,
+  "run": {
+    "command": [
+      "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/obj_dir/Vtb_top"
+    ],
+    "log_path": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run/sim.log",
+    "passed": true,
+    "returncode": 0
+  },
+  "sim_dir": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2/sim_run",
+  "simulation_passed": false,
+  "tb_dir": "outputs/runs/gpio_20261218_140124/tb_runs/generated_tb_9tasks_v2",
+  "test_count": 9,
+  "tests": [
+    {
+      "end_line": 1,
+      "failure_reasons": [],
+      "name": "test_002_intent_ai_register_hw_straps_data_in_valid_basic",
+      "reason": null,
+      "start_line": 1,
+      "status": "pass"
+    },
+    {
+      "end_line": 2,
+      "failure_reasons": [],
+      "name": "test_003_intent_ai_register_intr_ctrl_en_falling_basic",
+      "reason": null,
+      "start_line": 2,
+      "status": "pass"
+    },
+    {
+      "end_line": 3,
+      "failure_reasons": [
+        "reset_read_error"
+      ],
+      "name": "test_008_intent_ai_register_data_in_basic",
+      "reason": "reset_read_error",
+      "start_line": 3,
+      "status": "fail"
+    },
+    {
+      "end_line": 4,
+      "failure_reasons": [
+        "readback_mismatch"
+      ],
+      "name": "test_010_intent_ai_register_direct_out_basic",
+      "reason": "readback_mismatch",
+      "start_line": 4,
+      "status": "fail"
+    },
+    {
+      "end_line": 5,
+      "failure_reasons": [
+        "tlul_error"
+      ],
+      "name": "test_011_intent_ai_register_hw_straps_data_in_basic",
+      "reason": "tlul_error",
+      "start_line": 5,
+      "status": "fail"
+    },
+    {
+      "end_line": 6,
+      "failure_reasons": [],
+      "name": "test_012_intent_ai_register_masked_oe_lower_basic",
+      "reason": null,
+      "start_line": 6,
+      "status": "pass"
+    },
+    {
+      "end_line": 7,
+      "failure_reasons": [],
+      "name": "test_013_intent_ai_register_masked_oe_upper_basic",
+      "reason": null,
+      "start_line": 7,
+      "status": "pass"
+    },
+    {
+      "end_line": 8,
+      "failure_reasons": [],
+      "name": "test_014_intent_ai_register_masked_out_lower_basic",
+      "reason": null,
+      "start_line": 8,
+      "status": "pass"
+    },
+    {
+      "end_line": 9,
+      "failure_reasons": [
+        "direct_out_write_err"
+      ],
+      "name": "test_015_intent_ai_register_masked_out_upper_basic",
+      "reason": "direct_out_write_err",
+      "start_line": 9,
+      "status": "fail"
+    }
+  ]
+}

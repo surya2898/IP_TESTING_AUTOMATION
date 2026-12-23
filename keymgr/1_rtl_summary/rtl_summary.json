@@ -1,0 +1,3370 @@
+{
+  "ip_name": "keymgr",
+  "modules": [
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr.sv",
+      "header_comment": null,
+      "module_name": "keymgr",
+      "parameters": [
+        {
+          "name": "logic",
+          "value": null
+        },
+        {
+          "name": "unsigned",
+          "value": null
+        },
+        {
+          "name": "UseOtpSeedsInsteadOfFlash",
+          "value": "1'b0"
+        },
+        {
+          "name": "KmacEnMasking",
+          "value": "1'b1"
+        },
+        {
+          "name": "RndCnstLfsrSeed",
+          "value": "RndCnstLfsrSeedDefault"
+        },
+        {
+          "name": "RndCnstLfsrPerm",
+          "value": "RndCnstLfsrPermDefault"
+        },
+        {
+          "name": "RndCnstRandPerm",
+          "value": "RndCnstRandPermDefault"
+        },
+        {
+          "name": "RndCnstRevisionSeed",
+          "value": "RndCnstRevisionSeedDefault"
+        },
+        {
+          "name": "RndCnstCreatorIdentitySeed",
+          "value": "RndCnstCreatorIdentitySeedDefault"
+        },
+        {
+          "name": "RndCnstOwnerIntIdentitySeed",
+          "value": "RndCnstOwnerIntIdentitySeedDefault"
+        },
+        {
+          "name": "RndCnstOwnerIdentitySeed",
+          "value": "RndCnstOwnerIdentitySeedDefault"
+        },
+        {
+          "name": "RndCnstSoftOutputSeed",
+          "value": "RndCnstSoftOutputSeedDefault"
+        },
+        {
+          "name": "RndCnstHardOutputSeed",
+          "value": "RndCnstHardOutputSeedDefault"
+        },
+        {
+          "name": "RndCnstNoneSeed",
+          "value": "RndCnstNoneSeedDefault"
+        },
+        {
+          "name": "RndCnstAesSeed",
+          "value": "RndCnstAesSeedDefault"
+        },
+        {
+          "name": "RndCnstOtbnSeed",
+          "value": "RndCnstOtbnSeedDefault"
+        },
+        {
+          "name": "RndCnstKmacSeed",
+          "value": "RndCnstKmacSeedDefault"
+        },
+        {
+          "name": "RndCnstCdi",
+          "value": "RndCnstCdiDefault"
+        }
+      ],
+      "ports": [
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_shadowed_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_edn_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_edn_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "tlul_pkg::tl_h2d_t",
+          "direction": "input",
+          "name": "tl_i",
+          "resolved_type": "tlul_pkg::tl_h2d_t",
+          "width": "1"
+        },
+        {
+          "data_type": "tlul_pkg::tl_d2h_t",
+          "direction": "output",
+          "name": "tl_o",
+          "resolved_type": "tlul_pkg::tl_d2h_t",
+          "width": "1"
+        },
+        {
+          "data_type": "hw_key_req_t",
+          "direction": "output",
+          "name": "aes_key_o",
+          "resolved_type": "keymgr_pkg::hw_key_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": "hw_key_req_t",
+          "direction": "output",
+          "name": "kmac_key_o",
+          "resolved_type": "keymgr_pkg::hw_key_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": "otbn_key_req_t",
+          "direction": "output",
+          "name": "otbn_key_o",
+          "resolved_type": "keymgr_pkg::otbn_key_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": "kmac_pkg::app_req_t",
+          "direction": "output",
+          "name": "kmac_data_o",
+          "resolved_type": "kmac_pkg::app_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": "kmac_pkg::app_rsp_t",
+          "direction": "input",
+          "name": "kmac_data_i",
+          "resolved_type": "kmac_pkg::app_rsp_t",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_en_masking_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "lc_ctrl_pkg::lc_tx_t",
+          "direction": "input",
+          "name": "lc_keymgr_en_i",
+          "resolved_type": "lc_ctrl_pkg::lc_tx_t",
+          "width": "1"
+        },
+        {
+          "data_type": "lc_ctrl_pkg::lc_keymgr_div_t",
+          "direction": "input",
+          "name": "lc_keymgr_div_i",
+          "resolved_type": "lc_ctrl_pkg::lc_keymgr_div_t",
+          "width": "1"
+        },
+        {
+          "data_type": "otp_ctrl_pkg::otp_keymgr_key_t",
+          "direction": "input",
+          "name": "otp_key_i",
+          "resolved_type": "otp_ctrl_pkg::otp_keymgr_key_t",
+          "width": "1"
+        },
+        {
+          "data_type": "otp_ctrl_pkg::otp_device_id_t",
+          "direction": "input",
+          "name": "otp_device_id_i",
+          "resolved_type": "otp_ctrl_pkg::otp_device_id_t",
+          "width": "1"
+        },
+        {
+          "data_type": "flash_ctrl_pkg::keymgr_flash_t",
+          "direction": "input",
+          "name": "flash_i",
+          "resolved_type": "flash_ctrl_pkg::keymgr_flash_t",
+          "width": "1"
+        },
+        {
+          "data_type": "edn_pkg::edn_req_t",
+          "direction": "output",
+          "name": "edn_o",
+          "resolved_type": "edn_pkg::edn_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": "edn_pkg::edn_rsp_t",
+          "direction": "input",
+          "name": "edn_i",
+          "resolved_type": "edn_pkg::edn_rsp_t",
+          "width": "1"
+        },
+        {
+          "data_type": "rom_ctrl_pkg::keymgr_data_t",
+          "direction": "input",
+          "name": "rom_digest_i",
+          "resolved_type": "rom_ctrl_pkg::keymgr_data_t",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "intr_op_done_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "prim_alert_pkg::alert_rx_t [keymgr_reg_pkg::NumAlerts-1:0]",
+          "direction": "input",
+          "name": "alert_rx_i",
+          "resolved_type": "prim_alert_pkg::alert_rx_t",
+          "width": "[keymgr_reg_pkg::NumAlerts-1:0]"
+        },
+        {
+          "data_type": "prim_alert_pkg::alert_tx_t [keymgr_reg_pkg::NumAlerts-1:0]",
+          "direction": "output",
+          "name": "alert_tx_o",
+          "resolved_type": "prim_alert_pkg::alert_tx_t",
+          "width": "[keymgr_reg_pkg::NumAlerts-1:0]"
+        }
+      ],
+      "submodule_instances": [
+        {
+          "instance_name": "u_seed_anchor_const",
+          "module_name": "prim_sec_anchor_const"
+        },
+        {
+          "instance_name": "u_reg",
+          "module_name": "keymgr_reg_top"
+        },
+        {
+          "instance_name": "u_lc_keymgr_en_sync",
+          "module_name": "prim_lc_sync"
+        },
+        {
+          "instance_name": "u_reseed_ctrl",
+          "module_name": "keymgr_reseed_ctrl"
+        },
+        {
+          "instance_name": "u_lfsr",
+          "module_name": "prim_lfsr"
+        },
+        {
+          "instance_name": "u_ctrl",
+          "module_name": "keymgr_ctrl"
+        },
+        {
+          "instance_name": "u_cfgen",
+          "module_name": "keymgr_cfg_en"
+        },
+        {
+          "instance_name": "u_sw_binding_regwen",
+          "module_name": "keymgr_cfg_en"
+        },
+        {
+          "instance_name": "u_checks",
+          "module_name": "keymgr_input_checks"
+        },
+        {
+          "instance_name": "u_kmac_if",
+          "module_name": "keymgr_kmac_if"
+        },
+        {
+          "instance_name": "u_sideload_ctrl",
+          "module_name": "keymgr_sideload_key_ctrl"
+        },
+        {
+          "instance_name": "u_mubi_buf",
+          "module_name": "prim_mubi4_sync"
+        },
+        {
+          "instance_name": "u_prim_buf_share0_d",
+          "module_name": "prim_sec_anchor_buf"
+        },
+        {
+          "instance_name": "u_prim_buf_share1_d",
+          "module_name": "prim_sec_anchor_buf"
+        },
+        {
+          "instance_name": "u_prim_buf_share0_de",
+          "module_name": "prim_sec_anchor_buf"
+        },
+        {
+          "instance_name": "u_prim_buf_share1_de",
+          "module_name": "prim_sec_anchor_buf"
+        },
+        {
+          "instance_name": "u_intr_op_done",
+          "module_name": "prim_intr_hw"
+        },
+        {
+          "instance_name": "u_fault_alert",
+          "module_name": "prim_alert_sender"
+        },
+        {
+          "instance_name": "u_op_err_alert",
+          "module_name": "prim_alert_sender"
+        }
+      ]
+    },
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_cfg_en.sv",
+      "header_comment": null,
+      "module_name": "keymgr_cfg_en",
+      "parameters": [
+        {
+          "name": "NonInitClr",
+          "value": "1'b1"
+        }
+      ],
+      "ports": [
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "init_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "set_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clr_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "out_o",
+          "resolved_type": null,
+          "width": "1"
+        }
+      ],
+      "submodule_instances": []
+    },
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_ctrl.sv",
+      "header_comment": null,
+      "module_name": "keymgr_ctrl",
+      "parameters": [
+        {
+          "name": "KmacEnMasking",
+          "value": "1'b1"
+        }
+      ],
+      "ports": [
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "regfile_intg_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "shadowed_update_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "shadowed_storage_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "reseed_cnt_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "sideload_sel_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "sideload_fsm_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "op_start_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "keymgr_ops_e",
+          "direction": "input",
+          "name": "op_i",
+          "resolved_type": "keymgr_pkg::keymgr_ops_e",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "op_cdi_sel_i",
+          "resolved_type": null,
+          "width": "[CdiWidth-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "op_done_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "keymgr_op_status_e",
+          "direction": "output",
+          "name": "status_o",
+          "resolved_type": "keymgr_pkg::keymgr_op_status_e",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "error_o",
+          "resolved_type": null,
+          "width": "[ErrLastPos-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "fault_o",
+          "resolved_type": null,
+          "width": "[FaultLastPos-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "data_hw_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "data_sw_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "data_valid_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "wipe_key_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "keymgr_working_state_e",
+          "direction": "output",
+          "name": "working_state_o",
+          "resolved_type": "keymgr_pkg::keymgr_working_state_e",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "sw_binding_unlock_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "init_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "otp_ctrl_pkg::otp_keymgr_key_t",
+          "direction": "input",
+          "name": "root_key_i",
+          "resolved_type": "otp_ctrl_pkg::otp_keymgr_key_t",
+          "width": "1"
+        },
+        {
+          "data_type": "prim_mubi_pkg::mubi4_t",
+          "direction": "output",
+          "name": "hw_sel_o",
+          "resolved_type": "prim_mubi_pkg::mubi4_t",
+          "width": "1"
+        },
+        {
+          "data_type": "keymgr_stage_e",
+          "direction": "output",
+          "name": "stage_sel_o",
+          "resolved_type": "keymgr_pkg::keymgr_stage_e",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "invalid_stage_sel_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "cdi_sel_o",
+          "resolved_type": null,
+          "width": "[CdiWidth-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "adv_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "id_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "gen_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "hw_key_req_t",
+          "direction": "output",
+          "name": "key_o",
+          "resolved_type": "keymgr_pkg::hw_key_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_done_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_input_invalid_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_fsm_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_op_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_done_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_cmd_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_data_i",
+          "resolved_type": null,
+          "width": "[Shares-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "entropy_i",
+          "resolved_type": null,
+          "width": "[Shares-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "prng_reseed_done_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "prng_reseed_ack_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "prng_reseed_req_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "prng_en_o",
+          "resolved_type": null,
+          "width": "1"
+        }
+      ],
+      "submodule_instances": [
+        {
+          "instance_name": "u_dec",
+          "module_name": "prim_secded_inv_72_64_dec"
+        },
+        {
+          "instance_name": "u_key_valid_sync",
+          "module_name": "prim_flop_2sync"
+        },
+        {
+          "instance_name": "u_cnt",
+          "module_name": "prim_count"
+        },
+        {
+          "instance_name": "u_hw_sel",
+          "module_name": "prim_mubi4_sender"
+        },
+        {
+          "instance_name": "u_op_state",
+          "module_name": "keymgr_op_state_ctrl"
+        },
+        {
+          "instance_name": "u_data_en",
+          "module_name": "keymgr_data_en_state"
+        },
+        {
+          "instance_name": "u_err",
+          "module_name": "keymgr_err"
+        }
+      ]
+    },
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_data_en_state.sv",
+      "header_comment": null,
+      "module_name": "keymgr_data_en_state",
+      "parameters": [],
+      "ports": [
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "prim_mubi_pkg::mubi4_t",
+          "direction": "input",
+          "name": "hw_sel_i",
+          "resolved_type": "prim_mubi_pkg::mubi4_t",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "adv_en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "id_en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "gen_en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "op_done_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "op_start_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "data_hw_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "data_sw_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "fsm_err_o",
+          "resolved_type": null,
+          "width": "1"
+        }
+      ],
+      "submodule_instances": []
+    },
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_err.sv",
+      "header_comment": null,
+      "module_name": "keymgr_err",
+      "parameters": [],
+      "ports": [
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "invalid_op_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "disabled_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "invalid_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_input_invalid_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "shadowed_update_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_op_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "invalid_kmac_out_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "sideload_sel_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_cmd_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_fsm_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_done_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "regfile_intg_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "shadowed_storage_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "ctrl_fsm_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "data_fsm_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "op_fsm_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "ecc_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "state_change_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "op_state_cmd_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "cnt_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "reseed_cnt_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "sideload_fsm_err_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "op_update_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "op_done_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "sync_err_o",
+          "resolved_type": null,
+          "width": "[SyncErrLastIdx-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "async_err_o",
+          "resolved_type": null,
+          "width": "[AsyncErrLastIdx-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "sync_fault_o",
+          "resolved_type": null,
+          "width": "[SyncFaultLastIdx-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "async_fault_o",
+          "resolved_type": null,
+          "width": "[AsyncFaultLastIdx-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "error_o",
+          "resolved_type": null,
+          "width": "[ErrLastPos-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "fault_o",
+          "resolved_type": null,
+          "width": "[FaultLastPos-1:0]"
+        }
+      ],
+      "submodule_instances": []
+    },
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_input_checks.sv",
+      "header_comment": "We should also check for input validity",
+      "module_name": "keymgr_input_checks",
+      "parameters": [
+        {
+          "name": "KmacEnMasking",
+          "value": "1'b1"
+        },
+        {
+          "name": "unsigned",
+          "value": null
+        }
+      ],
+      "ports": [
+        {
+          "data_type": "rom_ctrl_pkg::keymgr_data_t [NumRomDigestInputs-1:0]",
+          "direction": "input",
+          "name": "rom_digest_i",
+          "resolved_type": "rom_ctrl_pkg::keymgr_data_t",
+          "width": "[NumRomDigestInputs-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "cur_max_key_version_i",
+          "resolved_type": null,
+          "width": "[KeyVersionWidth-1:0]"
+        },
+        {
+          "data_type": "hw_key_req_t",
+          "direction": "input",
+          "name": "key_i",
+          "resolved_type": "keymgr_pkg::hw_key_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "key_version_i",
+          "resolved_type": null,
+          "width": "[31:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "creator_seed_i",
+          "resolved_type": null,
+          "width": "[KeyWidth-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "owner_seed_i",
+          "resolved_type": null,
+          "width": "[KeyWidth-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "devid_i",
+          "resolved_type": null,
+          "width": "[DevIdWidth-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "health_state_i",
+          "resolved_type": null,
+          "width": "[HealthStateWidth-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "creator_seed_vld_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "owner_seed_vld_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "devid_vld_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "health_state_vld_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "key_version_vld_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "key_vld_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "rom_digest_vld_o",
+          "resolved_type": null,
+          "width": "1"
+        }
+      ],
+      "submodule_instances": [
+        {
+          "instance_name": "u_creator_seed",
+          "module_name": "prim_msb_extend"
+        },
+        {
+          "instance_name": "u_owner_seed",
+          "module_name": "prim_msb_extend"
+        },
+        {
+          "instance_name": "u_devid",
+          "module_name": "prim_msb_extend"
+        },
+        {
+          "instance_name": "u_health_state",
+          "module_name": "prim_msb_extend"
+        },
+        {
+          "instance_name": "u_key_pad",
+          "module_name": "prim_msb_extend"
+        },
+        {
+          "instance_name": "u_rom_digest_pad",
+          "module_name": "prim_msb_extend"
+        }
+      ]
+    },
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_kmac_if.sv",
+      "header_comment": null,
+      "module_name": "keymgr_kmac_if",
+      "parameters": [
+        {
+          "name": "RndCnstRandPerm",
+          "value": "RndCnstRandPermDefault"
+        },
+        {
+          "name": "MaxAdvDataWidth",
+          "value": "AdvDataWidth"
+        }
+      ],
+      "ports": [
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "adv_data_i",
+          "resolved_type": null,
+          "width": "[MaxAdvDataWidth-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "id_data_i",
+          "resolved_type": null,
+          "width": "[IdDataWidth-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "gen_data_i",
+          "resolved_type": null,
+          "width": "[GenDataWidth-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "inputs_invalid_i",
+          "resolved_type": null,
+          "width": "[3:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "inputs_invalid_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "adv_en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "id_en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "gen_en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "done_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "data_o",
+          "resolved_type": null,
+          "width": "[Shares-1:0]"
+        },
+        {
+          "data_type": "kmac_pkg::app_req_t",
+          "direction": "output",
+          "name": "kmac_data_o",
+          "resolved_type": "kmac_pkg::app_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": "kmac_pkg::app_rsp_t",
+          "direction": "input",
+          "name": "kmac_data_i",
+          "resolved_type": "kmac_pkg::app_rsp_t",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "prng_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "entropy_i",
+          "resolved_type": null,
+          "width": "[Shares-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "fsm_error_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "kmac_error_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "kmac_done_error_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "cmd_error_o",
+          "resolved_type": null,
+          "width": "1"
+        }
+      ],
+      "submodule_instances": [
+        {
+          "instance_name": "u_cnt",
+          "module_name": "prim_count"
+        }
+      ]
+    },
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_op_state_ctrl.sv",
+      "header_comment": null,
+      "module_name": "keymgr_op_state_ctrl",
+      "parameters": [],
+      "ports": [
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "adv_req_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "dis_req_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "id_req_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "gen_req_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "cnt_i",
+          "resolved_type": null,
+          "width": "[CdiWidth-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "op_ack_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "op_busy_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "op_update_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "kmac_done_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "adv_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "id_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "gen_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "op_fsm_err_o",
+          "resolved_type": null,
+          "width": "1"
+        }
+      ],
+      "submodule_instances": []
+    },
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_top.sv",
+      "header_comment": null,
+      "module_name": "keymgr_reg_top",
+      "parameters": [],
+      "ports": [
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_shadowed_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "tlul_pkg::tl_h2d_t",
+          "direction": "input",
+          "name": "tl_i",
+          "resolved_type": "tlul_pkg::tl_h2d_t",
+          "width": "1"
+        },
+        {
+          "data_type": "tlul_pkg::tl_d2h_t",
+          "direction": "output",
+          "name": "tl_o",
+          "resolved_type": "tlul_pkg::tl_d2h_t",
+          "width": "1"
+        },
+        {
+          "data_type": "keymgr_reg_pkg::keymgr_reg2hw_t",
+          "direction": "output",
+          "name": "reg2hw",
+          "resolved_type": "keymgr_reg_pkg::keymgr_reg2hw_t",
+          "width": "1"
+        },
+        {
+          "data_type": "keymgr_reg_pkg::keymgr_hw2reg_t",
+          "direction": "input",
+          "name": "hw2reg",
+          "resolved_type": "keymgr_reg_pkg::keymgr_hw2reg_t",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "shadowed_storage_err_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "shadowed_update_err_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "intg_err_o",
+          "resolved_type": null,
+          "width": "1"
+        }
+      ],
+      "submodule_instances": [
+        {
+          "instance_name": "u_chk",
+          "module_name": "tlul_cmd_intg_chk"
+        },
+        {
+          "instance_name": "u_prim_reg_we_check",
+          "module_name": "prim_reg_we_check"
+        },
+        {
+          "instance_name": "u_rsp_intg_gen",
+          "module_name": "tlul_rsp_intg_gen"
+        },
+        {
+          "instance_name": "u_reg_if",
+          "module_name": "tlul_adapter_reg"
+        },
+        {
+          "instance_name": "u_intr_state",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_intr_enable",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_intr_test",
+          "module_name": "prim_subreg_ext"
+        },
+        {
+          "instance_name": "u_alert_test_recov_operation_err",
+          "module_name": "prim_subreg_ext"
+        },
+        {
+          "instance_name": "u_alert_test_fatal_fault_err",
+          "module_name": "prim_subreg_ext"
+        },
+        {
+          "instance_name": "u_cfg_regwen",
+          "module_name": "prim_subreg_ext"
+        },
+        {
+          "instance_name": "u_start",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_control_shadowed_operation",
+          "module_name": "prim_subreg_shadow"
+        },
+        {
+          "instance_name": "u_control_shadowed_cdi_sel",
+          "module_name": "prim_subreg_shadow"
+        },
+        {
+          "instance_name": "u_control_shadowed_dest_sel",
+          "module_name": "prim_subreg_shadow"
+        },
+        {
+          "instance_name": "u_sideload_clear",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_reseed_interval_regwen",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_reseed_interval_shadowed",
+          "module_name": "prim_subreg_shadow"
+        },
+        {
+          "instance_name": "u_sw_binding_regwen",
+          "module_name": "prim_subreg_ext"
+        },
+        {
+          "instance_name": "u_sealing_sw_binding_0",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sealing_sw_binding_1",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sealing_sw_binding_2",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sealing_sw_binding_3",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sealing_sw_binding_4",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sealing_sw_binding_5",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sealing_sw_binding_6",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sealing_sw_binding_7",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_attest_sw_binding_0",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_attest_sw_binding_1",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_attest_sw_binding_2",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_attest_sw_binding_3",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_attest_sw_binding_4",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_attest_sw_binding_5",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_attest_sw_binding_6",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_attest_sw_binding_7",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_salt_0",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_salt_1",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_salt_2",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_salt_3",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_salt_4",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_salt_5",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_salt_6",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_salt_7",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_key_version",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_max_creator_key_ver_regwen",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_max_creator_key_ver_shadowed",
+          "module_name": "prim_subreg_shadow"
+        },
+        {
+          "instance_name": "u_max_owner_int_key_ver_regwen",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_max_owner_int_key_ver_shadowed",
+          "module_name": "prim_subreg_shadow"
+        },
+        {
+          "instance_name": "u_max_owner_key_ver_regwen",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_max_owner_key_ver_shadowed",
+          "module_name": "prim_subreg_shadow"
+        },
+        {
+          "instance_name": "u_sw_share0_output_0",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share0_output_1",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share0_output_2",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share0_output_3",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share0_output_4",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share0_output_5",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share0_output_6",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share0_output_7",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share1_output_0",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share1_output_1",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share1_output_2",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share1_output_3",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share1_output_4",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share1_output_5",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share1_output_6",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_sw_share1_output_7",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_working_state",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_op_status",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_err_code_invalid_op",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_err_code_invalid_kmac_input",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_err_code_invalid_shadow_update",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_cmd",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_kmac_fsm",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_kmac_done",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_kmac_op",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_kmac_out",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_regfile_intg",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_shadow",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_ctrl_fsm_intg",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_ctrl_fsm_chk",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_ctrl_fsm_cnt",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_reseed_cnt",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_side_ctrl_fsm",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_side_ctrl_sel",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_fault_status_key_ecc",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_debug_invalid_creator_seed",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_debug_invalid_owner_seed",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_debug_invalid_dev_id",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_debug_invalid_health_state",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_debug_invalid_key_version",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_debug_invalid_key",
+          "module_name": "prim_subreg"
+        },
+        {
+          "instance_name": "u_debug_invalid_digest",
+          "module_name": "prim_subreg"
+        }
+      ]
+    },
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reseed_ctrl.sv",
+      "header_comment": null,
+      "module_name": "keymgr_reseed_ctrl",
+      "parameters": [],
+      "ports": [
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_edn_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_edn_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "reseed_req_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "reseed_ack_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "reseed_done_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "reseed_interval_i",
+          "resolved_type": null,
+          "width": "[15:0]"
+        },
+        {
+          "data_type": "edn_pkg::edn_req_t",
+          "direction": "output",
+          "name": "edn_o",
+          "resolved_type": "edn_pkg::edn_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": "edn_pkg::edn_rsp_t",
+          "direction": "input",
+          "name": "edn_i",
+          "resolved_type": "edn_pkg::edn_rsp_t",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "lfsr_en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "seed_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "seed_o",
+          "resolved_type": null,
+          "width": "[LfsrWidth-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "cnt_err_o",
+          "resolved_type": null,
+          "width": "1"
+        }
+      ],
+      "submodule_instances": [
+        {
+          "instance_name": "u_edn_req",
+          "module_name": "prim_edn_req"
+        },
+        {
+          "instance_name": "u_reseed_cnt",
+          "module_name": "prim_count"
+        }
+      ]
+    },
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_sideload_key.sv",
+      "header_comment": null,
+      "module_name": "keymgr_sideload_key",
+      "parameters": [
+        {
+          "name": "Width",
+          "value": "KeyWidth"
+        }
+      ],
+      "ports": [
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "set_en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "set_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clr_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "entropy_i",
+          "resolved_type": null,
+          "width": "[Shares-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "key_i",
+          "resolved_type": null,
+          "width": "[Shares-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "valid_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "key_o",
+          "resolved_type": null,
+          "width": "[Shares-1:0]"
+        }
+      ],
+      "submodule_instances": []
+    },
+    {
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_sideload_key_ctrl.sv",
+      "header_comment": null,
+      "module_name": "keymgr_sideload_key_ctrl",
+      "parameters": [],
+      "ports": [
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "clk_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "rst_ni",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "init_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "keymgr_sideload_clr_e",
+          "direction": "input",
+          "name": "clr_key_i",
+          "resolved_type": "keymgr_pkg::keymgr_sideload_clr_e",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "wipe_key_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "entropy_i",
+          "resolved_type": null,
+          "width": "[Shares-1:0]"
+        },
+        {
+          "data_type": "keymgr_key_dest_e",
+          "direction": "input",
+          "name": "dest_sel_i",
+          "resolved_type": "keymgr_pkg::keymgr_key_dest_e",
+          "width": "1"
+        },
+        {
+          "data_type": "prim_mubi_pkg::mubi4_t",
+          "direction": "input",
+          "name": "hw_key_sel_i",
+          "resolved_type": "prim_mubi_pkg::mubi4_t",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "data_en_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "data_valid_i",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "hw_key_req_t",
+          "direction": "input",
+          "name": "key_i",
+          "resolved_type": "keymgr_pkg::hw_key_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "input",
+          "name": "data_i",
+          "resolved_type": null,
+          "width": "[Shares-1:0]"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "prng_en_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": "hw_key_req_t",
+          "direction": "output",
+          "name": "aes_key_o",
+          "resolved_type": "keymgr_pkg::hw_key_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": "hw_key_req_t",
+          "direction": "output",
+          "name": "kmac_key_o",
+          "resolved_type": "keymgr_pkg::hw_key_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": "otbn_key_req_t",
+          "direction": "output",
+          "name": "otbn_key_o",
+          "resolved_type": "keymgr_pkg::otbn_key_req_t",
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "sideload_sel_err_o",
+          "resolved_type": null,
+          "width": "1"
+        },
+        {
+          "data_type": null,
+          "direction": "output",
+          "name": "fsm_err_o",
+          "resolved_type": null,
+          "width": "1"
+        }
+      ],
+      "submodule_instances": [
+        {
+          "instance_name": "u_mubi_buf",
+          "module_name": "prim_mubi4_sync"
+        },
+        {
+          "instance_name": "u_aes_key",
+          "module_name": "keymgr_sideload_key"
+        },
+        {
+          "instance_name": "u_otbn_key",
+          "module_name": "keymgr_sideload_key"
+        },
+        {
+          "instance_name": "u_kmac_key",
+          "module_name": "keymgr_sideload_key"
+        }
+      ]
+    }
+  ],
+  "package_sources": {
+    "edn_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/edn/rtl/edn_pkg.sv",
+      "reason": "only match"
+    },
+    "flash_ctrl_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/flash_ctrl/rtl/flash_ctrl_pkg.sv",
+      "reason": "only match"
+    },
+    "keymgr_dpe_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/keymgr_dpe/rtl/keymgr_dpe_pkg.sv",
+      "reason": "only match"
+    },
+    "keymgr_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_pkg.sv",
+      "reason": "only match"
+    },
+    "keymgr_reg_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "reason": "only match"
+    },
+    "kmac_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/kmac/rtl/kmac_pkg.sv",
+      "reason": "only match"
+    },
+    "lc_ctrl_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/lc_ctrl/rtl/lc_ctrl_pkg.sv",
+      "reason": "only match"
+    },
+    "otp_ctrl_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/otp_ctrl/rtl/otp_ctrl_pkg.sv",
+      "reason": "only match"
+    },
+    "prim_alert_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/prim/rtl/prim_alert_pkg.sv",
+      "reason": "only match"
+    },
+    "prim_mubi_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/prim/rtl/prim_mubi_pkg.sv",
+      "reason": "only match"
+    },
+    "rom_ctrl_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/rom_ctrl/rtl/rom_ctrl_pkg.sv",
+      "reason": "only match"
+    },
+    "tlul_pkg": {
+      "alternatives": [],
+      "file": "data/opentitan/hw/ip/tlul/rtl/tlul_pkg.sv",
+      "reason": "only match"
+    },
+    "top_pkg": {
+      "alternatives": [
+        "data/opentitan/hw/top_darjeeling/rtl/top_pkg.sv"
+      ],
+      "file": "data/opentitan/hw/top_earlgrey/rtl/top_pkg.sv",
+      "reason": "preferred folder top_earlgrey"
+    }
+  },
+  "type_definitions": {
+    "edn_pkg::edn_req_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/edn/rtl/edn_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "edn_req"
+      ],
+      "name": "edn_pkg::edn_req_t",
+      "package": "edn_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic edn_req; } edn_req_t;"
+    },
+    "edn_pkg::edn_rsp_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/edn/rtl/edn_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "edn_ack",
+        "edn_fips",
+        "edn_bus"
+      ],
+      "name": "edn_pkg::edn_rsp_t",
+      "package": "edn_pkg",
+      "params": {
+        "ENDPOINT_BUS_WIDTH": "32"
+      },
+      "text": "typedef struct packed { logic edn_ack; logic edn_fips; logic [ENDPOINT_BUS_WIDTH-1:0] edn_bus; } edn_rsp_t;"
+    },
+    "flash_ctrl_pkg::keymgr_flash_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/flash_ctrl/rtl/flash_ctrl_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "seeds"
+      ],
+      "name": "flash_ctrl_pkg::keymgr_flash_t",
+      "package": "flash_ctrl_pkg",
+      "params": {
+        "NumSeeds": "2",
+        "SeedWidth": "256"
+      },
+      "text": "typedef struct packed { logic [NumSeeds-1:0][SeedWidth-1:0] seeds; } keymgr_flash_t;"
+    },
+    "keymgr_pkg::hw_key_req_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "valid",
+        "key"
+      ],
+      "name": "keymgr_pkg::hw_key_req_t",
+      "package": "keymgr_pkg",
+      "params": {
+        "KeyWidth": "256",
+        "Shares": "2"
+      },
+      "text": "typedef struct packed { logic valid; logic [Shares-1:0][KeyWidth-1:0] key; } hw_key_req_t;"
+    },
+    "keymgr_pkg::keymgr_key_dest_e": {
+      "depends_on": [],
+      "enum_values": [
+        "None",
+        "Aes",
+        "Kmac",
+        "Otbn"
+      ],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_pkg.sv",
+      "kind": "enum",
+      "members": [
+        "None",
+        "Aes",
+        "Kmac",
+        "Otbn"
+      ],
+      "name": "keymgr_pkg::keymgr_key_dest_e",
+      "package": "keymgr_pkg",
+      "params": {},
+      "text": "typedef enum logic [1:0] { None, Aes, Kmac, Otbn } keymgr_key_dest_e;"
+    },
+    "keymgr_pkg::keymgr_op_status_e": {
+      "depends_on": [],
+      "enum_values": [
+        "OpIdle = 0",
+        "OpWip = 1",
+        "OpDoneSuccess = 2",
+        "OpDoneFail = 3"
+      ],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_pkg.sv",
+      "kind": "enum",
+      "members": [
+        "OpIdle",
+        "OpWip",
+        "OpDoneSuccess",
+        "OpDoneFail"
+      ],
+      "name": "keymgr_pkg::keymgr_op_status_e",
+      "package": "keymgr_pkg",
+      "params": {},
+      "text": "typedef enum logic [1:0] { OpIdle = 0, OpWip = 1, OpDoneSuccess = 2, OpDoneFail = 3 } keymgr_op_status_e;"
+    },
+    "keymgr_pkg::keymgr_ops_e": {
+      "depends_on": [],
+      "enum_values": [
+        "OpAdvance = 0",
+        "OpGenId = 1",
+        "OpGenSwOut = 2",
+        "OpGenHwOut = 3",
+        "OpDisable = 4"
+      ],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_pkg.sv",
+      "kind": "enum",
+      "members": [
+        "OpAdvance",
+        "OpGenId",
+        "OpGenSwOut",
+        "OpGenHwOut",
+        "OpDisable"
+      ],
+      "name": "keymgr_pkg::keymgr_ops_e",
+      "package": "keymgr_pkg",
+      "params": {},
+      "text": "typedef enum logic [2:0] { OpAdvance = 0, OpGenId = 1, OpGenSwOut = 2, OpGenHwOut = 3, OpDisable = 4 } keymgr_ops_e;"
+    },
+    "keymgr_pkg::keymgr_sideload_clr_e": {
+      "depends_on": [],
+      "enum_values": [
+        "SideLoadClrIdle",
+        "SideLoadClrAes",
+        "SideLoadClrKmac",
+        "SideLoadClrOtbn"
+      ],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_pkg.sv",
+      "kind": "enum",
+      "members": [
+        "SideLoadClrIdle",
+        "SideLoadClrAes",
+        "SideLoadClrKmac",
+        "SideLoadClrOtbn"
+      ],
+      "name": "keymgr_pkg::keymgr_sideload_clr_e",
+      "package": "keymgr_pkg",
+      "params": {},
+      "text": "typedef enum logic [2:0] { SideLoadClrIdle, SideLoadClrAes, SideLoadClrKmac, SideLoadClrOtbn } keymgr_sideload_clr_e;"
+    },
+    "keymgr_pkg::keymgr_stage_e": {
+      "depends_on": [],
+      "enum_values": [
+        "Creator",
+        "OwnerInt",
+        "Owner",
+        "Disable"
+      ],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_pkg.sv",
+      "kind": "enum",
+      "members": [
+        "Creator",
+        "OwnerInt",
+        "Owner",
+        "Disable"
+      ],
+      "name": "keymgr_pkg::keymgr_stage_e",
+      "package": "keymgr_pkg",
+      "params": {},
+      "text": "typedef enum logic [1:0] { Creator, OwnerInt, Owner, Disable } keymgr_stage_e;"
+    },
+    "keymgr_pkg::keymgr_working_state_e": {
+      "depends_on": [],
+      "enum_values": [
+        "StReset",
+        "StInit",
+        "StCreatorRootKey",
+        "StOwnerIntKey",
+        "StOwnerKey",
+        "StDisabled",
+        "StInvalid"
+      ],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_pkg.sv",
+      "kind": "enum",
+      "members": [
+        "StReset",
+        "StInit",
+        "StCreatorRootKey",
+        "StOwnerIntKey",
+        "StOwnerKey",
+        "StDisabled",
+        "StInvalid"
+      ],
+      "name": "keymgr_pkg::keymgr_working_state_e",
+      "package": "keymgr_pkg",
+      "params": {},
+      "text": "typedef enum logic [2:0] { StReset, StInit, StCreatorRootKey, StOwnerIntKey, StOwnerKey, StDisabled, StInvalid } keymgr_working_state_e;"
+    },
+    "keymgr_pkg::otbn_key_req_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "valid",
+        "key"
+      ],
+      "name": "keymgr_pkg::otbn_key_req_t",
+      "package": "keymgr_pkg",
+      "params": {
+        "OtbnKeyWidth": "384",
+        "Shares": "2"
+      },
+      "text": "typedef struct packed { logic valid; logic [Shares-1:0][OtbnKeyWidth-1:0] key; } otbn_key_req_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_cfg_regwen_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "d"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_cfg_regwen_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic d; } keymgr_hw2reg_cfg_regwen_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_debug_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "invalid_digest",
+        "invalid_key",
+        "invalid_key_version",
+        "invalid_health_state",
+        "invalid_dev_id",
+        "invalid_owner_seed",
+        "invalid_creator_seed"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_debug_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { struct packed { logic d; logic de; } invalid_digest; struct packed { logic d; logic de; } invalid_key; struct packed { logic d; logic de; } invalid_key_version; struct packed { logic d; logic de; } invalid_health_state; struct packed { logic d; logic de; } invalid_dev_id; struct packed { logic d; logic de; } invalid_owner_seed; struct packed { logic d; logic de; } invalid_creator_seed; } keymgr_hw2reg_debug_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_err_code_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "invalid_shadow_update",
+        "invalid_kmac_input",
+        "invalid_op"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_err_code_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { struct packed { logic d; logic de; } invalid_shadow_update; struct packed { logic d; logic de; } invalid_kmac_input; struct packed { logic d; logic de; } invalid_op; } keymgr_hw2reg_err_code_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_fault_status_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "key_ecc",
+        "side_ctrl_sel",
+        "side_ctrl_fsm",
+        "reseed_cnt",
+        "ctrl_fsm_cnt",
+        "ctrl_fsm_chk",
+        "ctrl_fsm_intg",
+        "shadow",
+        "regfile_intg",
+        "kmac_out",
+        "kmac_op",
+        "kmac_done",
+        "kmac_fsm",
+        "cmd"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_fault_status_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { struct packed { logic d; logic de; } key_ecc; struct packed { logic d; logic de; } side_ctrl_sel; struct packed { logic d; logic de; } side_ctrl_fsm; struct packed { logic d; logic de; } reseed_cnt; struct packed { logic d; logic de; } ctrl_fsm_cnt; struct packed { logic d; logic de; } ctrl_fsm_chk; struct packed { logic d; logic de; } ctrl_fsm_intg; struct packed { logic d; logic de; } shadow; struct packed { logic d; logic de; } regfile_intg; struct packed { logic d; logic de; } kmac_out; struct packed { logic d; logic de; } kmac_op; struct packed { logic d; logic de; } kmac_done; struct packed { logic d; logic de; } kmac_fsm; struct packed { logic d; logic de; } cmd; } keymgr_hw2reg_fault_status_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_intr_state_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "d",
+        "de"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_intr_state_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic d; logic de; } keymgr_hw2reg_intr_state_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_op_status_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "d",
+        "de"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_op_status_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [1:0] d; logic de; } keymgr_hw2reg_op_status_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_start_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "d",
+        "de"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_start_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic d; logic de; } keymgr_hw2reg_start_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_sw_binding_regwen_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "d"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_sw_binding_regwen_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic d; } keymgr_hw2reg_sw_binding_regwen_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_sw_share0_output_mreg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "d",
+        "de"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_sw_share0_output_mreg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [31:0] d; logic de; } keymgr_hw2reg_sw_share0_output_mreg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_sw_share1_output_mreg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "d",
+        "de"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_sw_share1_output_mreg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [31:0] d; logic de; } keymgr_hw2reg_sw_share1_output_mreg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_t": {
+      "depends_on": [
+        "keymgr_reg_pkg::keymgr_hw2reg_intr_state_reg_t",
+        "keymgr_reg_pkg::keymgr_hw2reg_cfg_regwen_reg_t",
+        "keymgr_reg_pkg::keymgr_hw2reg_start_reg_t",
+        "keymgr_reg_pkg::keymgr_hw2reg_sw_binding_regwen_reg_t",
+        "keymgr_reg_pkg::keymgr_hw2reg_sw_share0_output_mreg_t",
+        "keymgr_reg_pkg::keymgr_hw2reg_sw_share1_output_mreg_t",
+        "keymgr_reg_pkg::keymgr_hw2reg_working_state_reg_t",
+        "keymgr_reg_pkg::keymgr_hw2reg_op_status_reg_t",
+        "keymgr_reg_pkg::keymgr_hw2reg_err_code_reg_t",
+        "keymgr_reg_pkg::keymgr_hw2reg_fault_status_reg_t",
+        "keymgr_reg_pkg::keymgr_hw2reg_debug_reg_t"
+      ],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "intr_state",
+        "cfg_regwen",
+        "start",
+        "sw_binding_regwen",
+        "sw_share0_output",
+        "sw_share1_output",
+        "working_state",
+        "op_status",
+        "err_code",
+        "fault_status",
+        "debug"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { keymgr_hw2reg_intr_state_reg_t intr_state; keymgr_hw2reg_cfg_regwen_reg_t cfg_regwen; keymgr_hw2reg_start_reg_t start; keymgr_hw2reg_sw_binding_regwen_reg_t sw_binding_regwen; keymgr_hw2reg_sw_share0_output_mreg_t [7:0] sw_share0_output; keymgr_hw2reg_sw_share1_output_mreg_t [7:0] sw_share1_output; keymgr_hw2reg_working_state_reg_t working_state; keymgr_hw2reg_op_status_reg_t op_status; keymgr_hw2reg_err_code_reg_t err_code; keymgr_hw2reg_fault_status_reg_t fault_status; keymgr_hw2reg_debug_reg_t debug; } keymgr_hw2reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_hw2reg_working_state_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "d",
+        "de"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_hw2reg_working_state_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [2:0] d; logic de; } keymgr_hw2reg_working_state_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_alert_test_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "fatal_fault_err",
+        "recov_operation_err"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_alert_test_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { struct packed { logic q; logic qe; } fatal_fault_err; struct packed { logic q; logic qe; } recov_operation_err; } keymgr_reg2hw_alert_test_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_attest_sw_binding_mreg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_attest_sw_binding_mreg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [31:0] q; } keymgr_reg2hw_attest_sw_binding_mreg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_control_shadowed_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "dest_sel",
+        "cdi_sel",
+        "operation"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_control_shadowed_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { struct packed { logic [1:0] q; } dest_sel; struct packed { logic q; } cdi_sel; struct packed { logic [2:0] q; } operation; } keymgr_reg2hw_control_shadowed_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_fault_status_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "key_ecc",
+        "side_ctrl_sel",
+        "side_ctrl_fsm",
+        "reseed_cnt",
+        "ctrl_fsm_cnt",
+        "ctrl_fsm_chk",
+        "ctrl_fsm_intg",
+        "shadow",
+        "regfile_intg",
+        "kmac_out",
+        "kmac_op",
+        "kmac_done",
+        "kmac_fsm",
+        "cmd"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_fault_status_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { struct packed { logic q; } key_ecc; struct packed { logic q; } side_ctrl_sel; struct packed { logic q; } side_ctrl_fsm; struct packed { logic q; } reseed_cnt; struct packed { logic q; } ctrl_fsm_cnt; struct packed { logic q; } ctrl_fsm_chk; struct packed { logic q; } ctrl_fsm_intg; struct packed { logic q; } shadow; struct packed { logic q; } regfile_intg; struct packed { logic q; } kmac_out; struct packed { logic q; } kmac_op; struct packed { logic q; } kmac_done; struct packed { logic q; } kmac_fsm; struct packed { logic q; } cmd; } keymgr_reg2hw_fault_status_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_intr_enable_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_intr_enable_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic q; } keymgr_reg2hw_intr_enable_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_intr_state_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_intr_state_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic q; } keymgr_reg2hw_intr_state_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_intr_test_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q",
+        "qe"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_intr_test_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic q; logic qe; } keymgr_reg2hw_intr_test_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_key_version_mreg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_key_version_mreg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [31:0] q; } keymgr_reg2hw_key_version_mreg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_max_creator_key_ver_shadowed_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_max_creator_key_ver_shadowed_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [31:0] q; } keymgr_reg2hw_max_creator_key_ver_shadowed_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_max_owner_int_key_ver_shadowed_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_max_owner_int_key_ver_shadowed_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [31:0] q; } keymgr_reg2hw_max_owner_int_key_ver_shadowed_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_max_owner_key_ver_shadowed_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_max_owner_key_ver_shadowed_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [31:0] q; } keymgr_reg2hw_max_owner_key_ver_shadowed_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_reseed_interval_shadowed_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_reseed_interval_shadowed_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [15:0] q; } keymgr_reg2hw_reseed_interval_shadowed_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_salt_mreg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_salt_mreg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [31:0] q; } keymgr_reg2hw_salt_mreg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_sealing_sw_binding_mreg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_sealing_sw_binding_mreg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [31:0] q; } keymgr_reg2hw_sealing_sw_binding_mreg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_sideload_clear_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_sideload_clear_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [2:0] q; } keymgr_reg2hw_sideload_clear_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_start_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_start_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic q; } keymgr_reg2hw_start_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_sw_binding_regwen_reg_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "q",
+        "qe"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_sw_binding_regwen_reg_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic q; logic qe; } keymgr_reg2hw_sw_binding_regwen_reg_t;"
+    },
+    "keymgr_reg_pkg::keymgr_reg2hw_t": {
+      "depends_on": [
+        "keymgr_reg_pkg::keymgr_reg2hw_intr_state_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_intr_enable_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_intr_test_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_alert_test_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_start_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_control_shadowed_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_sideload_clear_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_reseed_interval_shadowed_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_sw_binding_regwen_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_sealing_sw_binding_mreg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_attest_sw_binding_mreg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_salt_mreg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_key_version_mreg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_max_creator_key_ver_shadowed_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_max_owner_int_key_ver_shadowed_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_max_owner_key_ver_shadowed_reg_t",
+        "keymgr_reg_pkg::keymgr_reg2hw_fault_status_reg_t"
+      ],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/keymgr/rtl/keymgr_reg_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "intr_state",
+        "intr_enable",
+        "intr_test",
+        "alert_test",
+        "start",
+        "control_shadowed",
+        "sideload_clear",
+        "reseed_interval_shadowed",
+        "sw_binding_regwen",
+        "sealing_sw_binding",
+        "attest_sw_binding",
+        "salt",
+        "key_version",
+        "max_creator_key_ver_shadowed",
+        "max_owner_int_key_ver_shadowed",
+        "max_owner_key_ver_shadowed",
+        "fault_status"
+      ],
+      "name": "keymgr_reg_pkg::keymgr_reg2hw_t",
+      "package": "keymgr_reg_pkg",
+      "params": {},
+      "text": "typedef struct packed { keymgr_reg2hw_intr_state_reg_t intr_state; keymgr_reg2hw_intr_enable_reg_t intr_enable; keymgr_reg2hw_intr_test_reg_t intr_test; keymgr_reg2hw_alert_test_reg_t alert_test; keymgr_reg2hw_start_reg_t start; keymgr_reg2hw_control_shadowed_reg_t control_shadowed; keymgr_reg2hw_sideload_clear_reg_t sideload_clear; keymgr_reg2hw_reseed_interval_shadowed_reg_t reseed_interval_shadowed; keymgr_reg2hw_sw_binding_regwen_reg_t sw_binding_regwen; keymgr_reg2hw_sealing_sw_binding_mreg_t [7:0] sealing_sw_binding; keymgr_reg2hw_attest_sw_binding_mreg_t [7:0] attest_sw_binding; keymgr_reg2hw_salt_mreg_t [7:0] salt; keymgr_reg2hw_key_version_mreg_t [0:0] key_version; keymgr_reg2hw_max_creator_key_ver_shadowed_reg_t max_creator_key_ver_shadowed; keymgr_reg2hw_max_owner_int_key_ver_shadowed_reg_t max_owner_int_key_ver_shadowed; keymgr_reg2hw_max_owner_key_ver_shadowed_reg_t max_owner_key_ver_shadowed; keymgr_reg2hw_fault_status_reg_t fault_status; } keymgr_reg2hw_t;"
+    },
+    "kmac_pkg::app_req_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/kmac/rtl/kmac_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "req_valid",
+        "data_s0",
+        "data_s1",
+        "strb",
+        "req_last",
+        "rsp_ready"
+      ],
+      "name": "kmac_pkg::app_req_t",
+      "package": "kmac_pkg",
+      "params": {
+        "MsgStrbW": "sha3_pkg::MsgStrbW",
+        "MsgWidth": "sha3_pkg::MsgWidth"
+      },
+      "text": "typedef struct packed { logic req_valid; logic [MsgWidth-1:0] data_s0; logic [MsgWidth-1:0] data_s1; logic [MsgStrbW-1:0] strb; logic req_last; logic rsp_ready; } app_req_t;"
+    },
+    "kmac_pkg::app_rsp_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/kmac/rtl/kmac_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "req_ready",
+        "rsp_valid",
+        "digest_s0",
+        "digest_s1",
+        "error",
+        "rsp_finish"
+      ],
+      "name": "kmac_pkg::app_rsp_t",
+      "package": "kmac_pkg",
+      "params": {
+        "AppDigestW": "384"
+      },
+      "text": "typedef struct packed { logic req_ready; logic rsp_valid; logic [AppDigestW-1:0] digest_s0; logic [AppDigestW-1:0] digest_s1; logic error; logic rsp_finish; } app_rsp_t;"
+    },
+    "lc_ctrl_pkg::lc_keymgr_div_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/lc_ctrl/rtl/lc_ctrl_pkg.sv",
+      "kind": "alias",
+      "members": [],
+      "name": "lc_ctrl_pkg::lc_keymgr_div_t",
+      "package": "lc_ctrl_pkg",
+      "params": {
+        "LcKeymgrDivWidth": "128"
+      },
+      "text": "typedef logic [LcKeymgrDivWidth-1:0] lc_keymgr_div_t;"
+    },
+    "lc_ctrl_pkg::lc_tx_t": {
+      "depends_on": [],
+      "enum_values": [
+        "On = 4'b0101",
+        "Off = 4'b1010"
+      ],
+      "file": "data/opentitan/hw/ip/lc_ctrl/rtl/lc_ctrl_pkg.sv",
+      "kind": "enum",
+      "members": [
+        "On",
+        "Off"
+      ],
+      "name": "lc_ctrl_pkg::lc_tx_t",
+      "package": "lc_ctrl_pkg",
+      "params": {
+        "TxWidth": "4"
+      },
+      "text": "typedef enum logic [TxWidth-1:0] { On = 4'b0101, Off = 4'b1010 } lc_tx_t;"
+    },
+    "otp_ctrl_pkg::otp_device_id_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/otp_ctrl/rtl/otp_ctrl_pkg.sv",
+      "kind": "alias",
+      "members": [],
+      "name": "otp_ctrl_pkg::otp_device_id_t",
+      "package": "otp_ctrl_pkg",
+      "params": {
+        "DeviceIdWidth": "256"
+      },
+      "text": "typedef logic [DeviceIdWidth-1:0] otp_device_id_t;"
+    },
+    "otp_ctrl_pkg::otp_keymgr_key_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/otp_ctrl/rtl/otp_ctrl_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "creator_root_key_share0",
+        "creator_root_key_share0_valid",
+        "creator_root_key_share1",
+        "creator_root_key_share1_valid",
+        "creator_seed",
+        "creator_seed_valid",
+        "owner_seed",
+        "owner_seed_valid"
+      ],
+      "name": "otp_ctrl_pkg::otp_keymgr_key_t",
+      "package": "otp_ctrl_pkg",
+      "params": {
+        "keymgr_dpe_pkg::KeyMgrKeyWidth": "256"
+      },
+      "text": "typedef struct packed { logic [keymgr_dpe_pkg::KeyMgrKeyWidth-1:0] creator_root_key_share0; logic creator_root_key_share0_valid; logic [keymgr_dpe_pkg::KeyMgrKeyWidth-1:0] creator_root_key_share1; logic creator_root_key_share1_valid; logic [keymgr_dpe_pkg::KeyMgrKeyWidth-1:0] creator_seed; logic creator_seed_valid; logic [keymgr_dpe_pkg::KeyMgrKeyWidth-1:0] owner_seed; logic owner_seed_valid; } otp_keymgr_key_t;"
+    },
+    "prim_alert_pkg::alert_rx_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/prim/rtl/prim_alert_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "ping_p",
+        "ping_n",
+        "ack_p",
+        "ack_n"
+      ],
+      "name": "prim_alert_pkg::alert_rx_t",
+      "package": "prim_alert_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic ping_p; logic ping_n; logic ack_p; logic ack_n; } alert_rx_t;"
+    },
+    "prim_alert_pkg::alert_tx_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/prim/rtl/prim_alert_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "alert_p",
+        "alert_n"
+      ],
+      "name": "prim_alert_pkg::alert_tx_t",
+      "package": "prim_alert_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic alert_p; logic alert_n; } alert_tx_t;"
+    },
+    "prim_mubi_pkg::mubi4_t": {
+      "depends_on": [],
+      "enum_values": [
+        "MuBi4True = 4'h6",
+        "MuBi4False = 4'h9"
+      ],
+      "file": "data/opentitan/hw/ip/prim/rtl/prim_mubi_pkg.sv",
+      "kind": "enum",
+      "members": [
+        "MuBi4True",
+        "MuBi4False"
+      ],
+      "name": "prim_mubi_pkg::mubi4_t",
+      "package": "prim_mubi_pkg",
+      "params": {
+        "MuBi4Width": "4"
+      },
+      "text": "typedef enum logic [MuBi4Width-1:0] { MuBi4True = 4'h6, MuBi4False = 4'h9 } mubi4_t;"
+    },
+    "rom_ctrl_pkg::keymgr_data_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/rom_ctrl/rtl/rom_ctrl_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "data",
+        "valid"
+      ],
+      "name": "rom_ctrl_pkg::keymgr_data_t",
+      "package": "rom_ctrl_pkg",
+      "params": {},
+      "text": "typedef struct packed { logic [255:0] data; logic valid; } keymgr_data_t;"
+    },
+    "tlul_pkg::tl_a_op_e": {
+      "depends_on": [],
+      "enum_values": [
+        "PutFullData = 3'h 0",
+        "PutPartialData = 3'h 1",
+        "Get = 3'h 4"
+      ],
+      "file": "data/opentitan/hw/ip/tlul/rtl/tlul_pkg.sv",
+      "kind": "enum",
+      "members": [
+        "PutFullData",
+        "PutPartialData",
+        "Get"
+      ],
+      "name": "tlul_pkg::tl_a_op_e",
+      "package": "tlul_pkg",
+      "params": {},
+      "text": "typedef enum logic [2:0] { PutFullData = 3'h 0, PutPartialData = 3'h 1, Get = 3'h 4 } tl_a_op_e;"
+    },
+    "tlul_pkg::tl_a_user_t": {
+      "depends_on": [
+        "prim_mubi_pkg::mubi4_t"
+      ],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/tlul/rtl/tlul_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "rsvd",
+        "instr_type",
+        "cmd_intg",
+        "data_intg"
+      ],
+      "name": "tlul_pkg::tl_a_user_t",
+      "package": "tlul_pkg",
+      "params": {
+        "DataIntgWidth": "7",
+        "H2DCmdIntgWidth": "7",
+        "RsvdWidth": "top_pkg::TL_AUW - prim_mubi_pkg::MuBi4Width - H2DCmdIntgWidth - DataIntgWidth"
+      },
+      "text": "typedef struct packed { logic [RsvdWidth-1:0] rsvd; prim_mubi_pkg::mubi4_t instr_type; logic [H2DCmdIntgWidth-1:0] cmd_intg; logic [DataIntgWidth-1:0] data_intg; } tl_a_user_t;"
+    },
+    "tlul_pkg::tl_d2h_t": {
+      "depends_on": [
+        "tlul_pkg::tl_d_op_e",
+        "tlul_pkg::tl_d_user_t"
+      ],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/tlul/rtl/tlul_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "d_valid",
+        "d_opcode",
+        "d_param",
+        "d_size",
+        "d_source",
+        "d_sink",
+        "d_data",
+        "d_user",
+        "d_error",
+        "a_ready"
+      ],
+      "name": "tlul_pkg::tl_d2h_t",
+      "package": "tlul_pkg",
+      "params": {
+        "top_pkg::TL_AIW": "8",
+        "top_pkg::TL_DIW": "1",
+        "top_pkg::TL_DW": "32",
+        "top_pkg::TL_SZW": "$clog2($clog2(TL_DBW)+1)"
+      },
+      "text": "typedef struct packed { logic d_valid; tl_d_op_e d_opcode; logic [2:0] d_param; logic [top_pkg::TL_SZW-1:0] d_size; logic [top_pkg::TL_AIW-1:0] d_source; logic [top_pkg::TL_DIW-1:0] d_sink; logic [top_pkg::TL_DW-1:0] d_data; tl_d_user_t d_user; logic d_error; logic a_ready; } tl_d2h_t;"
+    },
+    "tlul_pkg::tl_d_op_e": {
+      "depends_on": [],
+      "enum_values": [
+        "AccessAck = 3'h 0",
+        "AccessAckData = 3'h 1"
+      ],
+      "file": "data/opentitan/hw/ip/tlul/rtl/tlul_pkg.sv",
+      "kind": "enum",
+      "members": [
+        "AccessAck",
+        "AccessAckData"
+      ],
+      "name": "tlul_pkg::tl_d_op_e",
+      "package": "tlul_pkg",
+      "params": {},
+      "text": "typedef enum logic [2:0] { AccessAck = 3'h 0, AccessAckData = 3'h 1 } tl_d_op_e;"
+    },
+    "tlul_pkg::tl_d_user_t": {
+      "depends_on": [],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/tlul/rtl/tlul_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "rsp_intg",
+        "data_intg"
+      ],
+      "name": "tlul_pkg::tl_d_user_t",
+      "package": "tlul_pkg",
+      "params": {
+        "D2HRspIntgWidth": "7",
+        "DataIntgWidth": "7"
+      },
+      "text": "typedef struct packed { logic [D2HRspIntgWidth-1:0] rsp_intg; logic [DataIntgWidth-1:0] data_intg; } tl_d_user_t;"
+    },
+    "tlul_pkg::tl_h2d_t": {
+      "depends_on": [
+        "tlul_pkg::tl_a_op_e",
+        "tlul_pkg::tl_a_user_t"
+      ],
+      "enum_values": [],
+      "file": "data/opentitan/hw/ip/tlul/rtl/tlul_pkg.sv",
+      "kind": "struct",
+      "members": [
+        "a_valid",
+        "a_opcode",
+        "a_param",
+        "a_size",
+        "a_source",
+        "a_address",
+        "a_mask",
+        "a_data",
+        "a_user",
+        "d_ready"
+      ],
+      "name": "tlul_pkg::tl_h2d_t",
+      "package": "tlul_pkg",
+      "params": {
+        "top_pkg::TL_AIW": "8",
+        "top_pkg::TL_AW": "32",
+        "top_pkg::TL_DBW": "(TL_DW>>3)",
+        "top_pkg::TL_DW": "32",
+        "top_pkg::TL_SZW": "$clog2($clog2(TL_DBW)+1)"
+      },
+      "text": "typedef struct packed { logic a_valid; tl_a_op_e a_opcode; logic [2:0] a_param; logic [top_pkg::TL_SZW-1:0] a_size; logic [top_pkg::TL_AIW-1:0] a_source; logic [top_pkg::TL_AW-1:0] a_address; logic [top_pkg::TL_DBW-1:0] a_mask; logic [top_pkg::TL_DW-1:0] a_data; tl_a_user_t a_user; logic d_ready; } tl_h2d_t;"
+    }
+  },
+  "unresolved_types": []
+}

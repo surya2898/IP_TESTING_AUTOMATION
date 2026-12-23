@@ -1,0 +1,172 @@
+{
+  "ip_name": "gpio",
+  "model": "qwen3.5:9b",
+  "nodes": [
+    {
+      "id": "Gpio",
+      "properties": {},
+      "type": "Module"
+    },
+    {
+      "id": "Clk_I",
+      "properties": {
+        "role": "Primary Clock"
+      },
+      "type": "Clock"
+    },
+    {
+      "id": "Tl",
+      "properties": {
+        "act": "rsp",
+        "package": "tlul_pkg::tl",
+        "type": "Bus Device Interfaces (TL-UL)",
+        "type_enum": "req_rsp",
+        "width": "default"
+      },
+      "type": "Interface"
+    },
+    {
+      "id": "Gpio[31:0]",
+      "properties": {
+        "description": "GPIO inout to/from PAD",
+        "direction": "inout"
+      },
+      "type": "Pin"
+    },
+    {
+      "id": "Strap_En",
+      "properties": {
+        "act": "rcv",
+        "description": "The strap enable signal tells gpio to take a snapshot of the input pins. The behaviour of this signal after that event will have no effect.",
+        "package": "logic",
+        "type_enum": "uni",
+        "width": "default"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Sampled_Straps",
+      "properties": {
+        "act": "req",
+        "description": "This vector contains the sampled strap values.",
+        "package": "gpio_pkg::gpio_straps",
+        "type_enum": "uni",
+        "width": "default"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Racl_Policies",
+      "properties": {
+        "act": "rcv",
+        "description": "Incoming RACL policy vector from a racl_ctrl instance. The policy selection vector (parameter) selects the policy for each register.",
+        "package": "top_racl_pkg::racl_policy_vec",
+        "type_enum": "uni",
+        "width": "default"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Racl_Error",
+      "properties": {
+        "act": "req",
+        "description": "RACL error log information of this module.",
+        "package": "top_racl_pkg::racl_error_log",
+        "type_enum": "uni",
+        "width": "default"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Fatal_Fault",
+      "properties": {
+        "description": "This fatal alert is triggered when a fatal TL-UL bus integrity fault is detected."
+      },
+      "type": "Alert"
+    },
+    {
+      "id": "Gpio.Bus.Integrity",
+      "properties": {
+        "description": "End-to-end bus integrity scheme."
+      },
+      "type": "Countermeasure"
+    }
+  ],
+  "relationships": [
+    {
+      "properties": {},
+      "source": "Gpio",
+      "source_type": "Module",
+      "target": "Clk_I",
+      "target_type": "Clock",
+      "type": "HAS_CLOCK"
+    },
+    {
+      "properties": {
+        "role": "Bus Device Interfaces (TL-UL)"
+      },
+      "source": "Gpio",
+      "source_type": "Module",
+      "target": "Tl",
+      "target_type": "Interface",
+      "type": "HAS_INTERFACE"
+    },
+    {
+      "properties": {},
+      "source": "Gpio",
+      "source_type": "Module",
+      "target": "Gpio[31:0]",
+      "target_type": "Pin",
+      "type": "HAS_PIN"
+    },
+    {
+      "properties": {},
+      "source": "Gpio",
+      "source_type": "Module",
+      "target": "Strap_En",
+      "target_type": "Signal",
+      "type": "HAS_SIGNAL"
+    },
+    {
+      "properties": {},
+      "source": "Gpio",
+      "source_type": "Module",
+      "target": "Sampled_Straps",
+      "target_type": "Signal",
+      "type": "HAS_SIGNAL"
+    },
+    {
+      "properties": {},
+      "source": "Gpio",
+      "source_type": "Module",
+      "target": "Racl_Policies",
+      "target_type": "Signal",
+      "type": "HAS_SIGNAL"
+    },
+    {
+      "properties": {},
+      "source": "Gpio",
+      "source_type": "Module",
+      "target": "Racl_Error",
+      "target_type": "Signal",
+      "type": "HAS_SIGNAL"
+    },
+    {
+      "properties": {},
+      "source": "Gpio",
+      "source_type": "Module",
+      "target": "Fatal_Fault",
+      "target_type": "Alert",
+      "type": "HAS_ALERT"
+    },
+    {
+      "properties": {},
+      "source": "Gpio",
+      "source_type": "Module",
+      "target": "Gpio.Bus.Integrity",
+      "target_type": "Countermeasure",
+      "type": "HAS_COUNTERMEASURE"
+    }
+  ],
+  "source_doc": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/interfaces.md"
+}

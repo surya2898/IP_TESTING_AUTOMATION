@@ -1,0 +1,3 @@
+- V e r i l a t i o n   R e p o r t: Verilator 5.050 2026-07-01 rev conda-forge build 0
+- Verilator: Built from 20.550 MB sources in 67 modules, into 1.418 MB in 7 C++ files needing 0.000 MB
+- Verilator: Walltime 0.180 s (elab=0.032, cvt=0.096, bld=0.000); cpu 0.180 s on 1 threads; allocated 46.578 MB

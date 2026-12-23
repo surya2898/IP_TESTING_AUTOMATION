@@ -1,0 +1,691 @@
+{
+  "error": null,
+  "generated_files": [
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_pkg.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_if.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/driver.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/monitor.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/scoreboard.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_01.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_02.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_03.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_04.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_05.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_06.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_07.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_08.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_09.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_10.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_11.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/test_cases_part_12.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/tb_top.sv",
+    "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/README.md"
+  ],
+  "lint_attempts": [
+    {
+      "attempt": 1,
+      "command": [
+        "verilator",
+        "--lint-only",
+        "-sv",
+        "--timing",
+        "--top-module",
+        "tb_top",
+        "-Wno-fatal",
+        "-Wno-DECLFILENAME",
+        "-Wno-UNUSEDSIGNAL",
+        "-Wno-UNDRIVEN",
+        "-Wno-WIDTH",
+        "-f",
+        "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/verilator_filelist.f"
+      ],
+      "log_path": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/lint_attempt_1.log",
+      "passed": true,
+      "returncode": 0
+    }
+  ],
+  "lint_passed": true,
+  "llm_calls": [
+    {
+      "error": null,
+      "estimated_cost_usd": 0.04031,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 10.76,
+      "max_tokens": "12000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"tb_pkg.sv\">\npackage tb_pkg;\n\n  // Register offsets\n  localparam int unsigned UART_INTR_STATE_OFFSET   = 32'h0;\n  localparam int unsigned UART_INTR_ENABLE_OFFSET  = 32'h4;\n  localparam int unsigned UART_INTR_TEST_OFFSET    = 32'h8;\n  localparam int unsigned UART_ALERT_TEST_OFFSET   = 32'hc;\n  localparam int unsigned UART_CTRL_OFFSET         = 32'h10;\n  localparam int unsigned UART_STATUS_OFFSET       = 32'h14;\n  localparam int unsigned UART_RDATA_OFFSET        = 32'h18;\n  localparam int unsigned UART_WDATA_OFFSET        = 32'h1c;\n  localparam int unsigned UART_FIFO_CTRL_OFFSET    = 32'h20;\n  localparam int unsigned UART_FIFO_STATUS_OFFSET  = 32'h24;\n  localparam int unsigned UART_OVRD_OFFSET         = 32'h28;\n  localparam int unsigned UART_VAL_OFFSET          = 32'h2c;\n  localparam int unsigned UART_TIMEOUT_CTRL_OFFSET = 32'h30;\n\n  // Reset defaults\n  localparam logic [31:0] UART_INTR_STATE_RESET_DEFAULT   = 32'h101;\n  localparam logic [31:0] UART_INTR_ENABLE_RESET_DEFAULT  = 32'h0;\n  localparam logic [31:0] UART_INTR_TEST_RESET_DEFAULT    = 32'h0;\n  localparam logic [31:0] UART_ALERT_TEST_RESET_DEFAULT   = 32'h0;\n  localparam logic [31:0] UART_CTRL_RESET_DEFAULT        ",
+      "role": "tb_generation",
+      "split_stage": "package",
+      "target_files": [
+        "tb_pkg.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 10265,
+        "output_tokens": 1978,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 12243
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.03425,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 3.391,
+      "max_tokens": "8000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"tb_if.sv\">\ninterface tb_if (\n  input logic clk_i\n);\n  import uart_reg_pkg::*;\n\n  logic                                   rst_ni;\n  tlul_pkg::tl_h2d_t                      tl_i;\n  tlul_pkg::tl_d2h_t                      tl_o;\n  prim_alert_pkg::alert_rx_t [NumAlerts-1:0] alert_rx_i;\n  prim_alert_pkg::alert_tx_t [NumAlerts-1:0] alert_tx_o;\n  top_racl_pkg::racl_policy_vec_t         racl_policies_i;\n  top_racl_pkg::racl_error_log_t          racl_error_o;\n  logic                                   lsio_trigger_o;\n  logic                                   cio_rx_i;\n  logic                                   cio_tx_o;\n  logic                                   cio_tx_en_o;\n  logic                                   intr_tx_watermark_o;\n  logic                                   intr_tx_empty_o;\n  logic                                   intr_rx_watermark_o;\n  logic                                   intr_tx_done_o;\n  logic                                   intr_rx_overflow_o;\n  logic                                   intr_rx_frame_err_o;\n  logic                                   intr_rx_break_err_o;\n  logic                                   intr_rx_timeout_o;\n  logic                  ",
+      "role": "tb_generation",
+      "split_stage": "interfaces",
+      "target_files": [
+        "tb_if.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 14190,
+        "output_tokens": 587,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 14777
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.06253,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 15.205,
+      "max_tokens": "9000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"driver.sv\">\nmodule driver (\n  tb_if vif\n);\n\n  // Apply reset for a number of cycles and release.\n  task automatic apply_reset(input int unsigned cycles);\n    vif.rst_ni   = 1'b0;\n    vif.cio_rx_i = 1'b1;\n    vif.tl_i     = tlul_pkg::TL_H2D_DEFAULT;\n    vif.alert_rx_i = '0;\n    vif.racl_policies_i = '0;\n    repeat (cycles) @(posedge vif.clk_i);\n    vif.rst_ni = 1'b1;\n    repeat (2) @(posedge vif.clk_i);\n  endtask\n\n  // Wait for the given number of clock cycles.\n  task automatic wait_clks(input int unsigned n);\n    repeat (n) @(posedge vif.clk_i);\n  endtask\n\n  // Issue a TL-UL request (one outstanding), return response data.\n  task automatic tl_access(input logic write, input logic [31:0] addr,\n                           input logic [31:0] wdata, output logic [31:0] rdata);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  ",
+      "role": "tb_generation",
+      "split_stage": "driver",
+      "target_files": [
+        "driver.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 19645,
+        "output_tokens": 2324,
+        "output_tokens_details": {
+          "thinking_tokens": 860
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 21969
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.06539,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 14.711,
+      "max_tokens": "7000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"monitor.sv\">\nmodule monitor (\n  tb_if vif\n);\n\n  // Event counters\n  int unsigned cnt_tx_watermark;\n  int unsigned cnt_tx_empty;\n  int unsigned cnt_rx_watermark;\n  int unsigned cnt_tx_done;\n  int unsigned cnt_rx_overflow;\n  int unsigned cnt_rx_frame_err;\n  int unsigned cnt_rx_break_err;\n  int unsigned cnt_rx_timeout;\n  int unsigned cnt_rx_parity_err;\n  int unsigned cnt_tx_bits;\n  int unsigned cnt_rsp;\n  int unsigned cnt_alert;\n  int unsigned cnt_lsio;\n  int unsigned cnt_x_errors;\n\n  // Sticky seen flags\n  logic seen_rx_break_err;\n  logic seen_rx_timeout;\n  logic seen_rx_frame_err;\n\n  // Last observed response\n  logic [31:0] last_rdata;\n  logic        last_rsp_error;\n\n  logic prev_tx_watermark, prev_tx_empty, prev_rx_watermark, prev_tx_done;\n  logic prev_rx_overflow, prev_rx_frame_err, prev_rx_break_err;\n  logic prev_rx_timeout, prev_rx_parity_err, prev_tx, prev_lsio;\n\n  initial begin\n    cnt_tx_watermark  = 0;\n    cnt_tx_empty      = 0;\n    cnt_rx_watermark  = 0;\n    cnt_tx_done       = 0;\n    cnt_rx_overflow   = 0;\n    cnt_rx_frame_err  = 0;\n    cnt_rx_break_err  = 0;\n    cnt_rx_timeout    = 0;\n    cnt_rx_parity_err = 0;\n    cnt_tx_bits       = 0;\n    cnt_rsp           ",
+      "role": "tb_generation",
+      "split_stage": "monitor",
+      "target_files": [
+        "monitor.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 17805,
+        "output_tokens": 2978,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 20783
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.108172,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 14.917,
+      "max_tokens": "7000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"scoreboard.sv\">\nmodule scoreboard (\n  tb_if vif\n);\n\n  int unsigned error_count;\n  int unsigned check_count;\n\n  logic [31:0] shadow_ctrl;\n  logic [31:0] shadow_ovrd;\n  logic [31:0] shadow_fifo_ctrl;\n  logic [31:0] shadow_timeout;\n\n  logic        prev_break;\n\n  initial begin\n    error_count      = 0;\n    check_count      = 0;\n    shadow_ctrl      = 32'h0;\n    shadow_ovrd      = 32'h0;\n    shadow_fifo_ctrl = 32'h0;\n    shadow_timeout   = 32'h0;\n    prev_break       = 1'b0;\n  end\n\n  task automatic report_error(input string msg);\n    error_count++;\n    $display(\"[SCB] ERROR: %s\", msg);\n  endtask\n\n  task automatic check_eq32(input string name, input logic [31:0] actual,\n                            input logic [31:0] expected, input logic [31:0] mask);\n    check_count++;\n    if ((actual & mask) !== (expected & mask)) begin\n      error_count++;\n      $display(\"[SCB] ERROR: %s actual=%08h expected=%08h mask=%08h\",\n               name, actual, expected, mask);\n    end\n  endtask\n\n  task automatic check_bit(input string name, input logic actual, input logic expected);\n    check_count++;\n    if (actual !== expected) begin\n      error_count++;\n      $display(\"[SCB] ERROR: %s actual=%",
+      "role": "tb_generation",
+      "split_stage": "scoreboard",
+      "target_files": [
+        "scoreboard.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 41541,
+        "output_tokens": 2509,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 44050
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.069402,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 17.244,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_01.sv\">\nmodule test_cases_part_01 (\n  tb_if vif\n);\n  import tb_pkg::*;\n\n  task automatic p01_access(input logic write, input logic [31:0] addr,\n                            input logic [31:0] wdata, output logic [31:0] rdata);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    vif.tl_i.a_valid = 1'b0;\n    guard = 0;\n    while (!vif.tl_o.d_valid && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    rdata = vif.tl_o.d_data;\n    @(posedge vif.clk_i);\n    vif.tl_i = tlul_pkg::TL_H2D_DEFAULT;\n  endtask\n\n  task automatic p01_wr(inpu",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_01.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 20351,
+        "output_tokens": 2870,
+        "output_tokens_details": {
+          "thinking_tokens": 765
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 23221
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.078662,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 21.715,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_02.sv\">\nmodule test_cases_part_02 (\n  tb_if vif\n);\n\n  task automatic tl_xfer(input logic write, input logic [31:0] addr,\n                         input logic [31:0] wdata, output logic [31:0] rdata);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    vif.tl_i.a_valid = 1'b0;\n    guard = 0;\n    while (!vif.tl_o.d_valid && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    rdata = vif.tl_o.d_data;\n    @(posedge vif.clk_i);\n    vif.tl_i = tlul_pkg::TL_H2D_DEFAULT;\n  endtask\n\n  task automatic wr(input logic [31:0] addr, input log",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_02.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 20521,
+        "output_tokens": 3762,
+        "output_tokens_details": {
+          "thinking_tokens": 991
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 24283
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.072884,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 19.907,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_03.sv\">\nmodule test_cases_part_03 (\n  tb_if vif\n);\n\n  task automatic tl_access(input logic write, input logic [31:0] addr,\n                           input logic [31:0] wdata, output logic [31:0] rdata);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    vif.tl_i.a_valid = 1'b0;\n    guard = 0;\n    while (!vif.tl_o.d_valid && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    rdata = vif.tl_o.d_data;\n    @(posedge vif.clk_i);\n    vif.tl_i = tlul_pkg::TL_H2D_DEFAULT;\n  endtask\n\n  task automatic rx_bit(input logic b, input int u",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_03.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 20312,
+        "output_tokens": 3226,
+        "output_tokens_details": {
+          "thinking_tokens": 920
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 23538
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.078126,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 23.32,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_04.sv\">\nmodule test_cases_part_04 (\n  tb_if vif\n);\n\n  task automatic tl_access(input logic write, input logic [31:0] addr,\n                           input logic [31:0] wdata, output logic [31:0] rdata);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    vif.tl_i.a_valid = 1'b0;\n    guard = 0;\n    while (!vif.tl_o.d_valid && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    rdata = vif.tl_o.d_data;\n    @(posedge vif.clk_i);\n    vif.tl_i = tlul_pkg::TL_H2D_DEFAULT;\n  endtask\n\n  task automatic wr(input logic [31:0] addr, input",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_04.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 20343,
+        "output_tokens": 3744,
+        "output_tokens_details": {
+          "thinking_tokens": 971
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 24087
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.080866,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 25.224,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_05.sv\">\nmodule test_cases_part_05 (\n  tb_if vif\n);\n\n  task automatic apply_rst();\n    vif.rst_ni          = 1'b0;\n    vif.cio_rx_i        = 1'b1;\n    vif.tl_i            = tlul_pkg::TL_H2D_DEFAULT;\n    vif.alert_rx_i      = '0;\n    vif.racl_policies_i = '0;\n    repeat (8) @(posedge vif.clk_i);\n    vif.rst_ni = 1'b1;\n    repeat (4) @(posedge vif.clk_i);\n  endtask\n\n  task automatic tl_acc(input logic write, input logic [31:0] addr,\n                        input logic [31:0] wdata, output logic [31:0] rdata);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    ",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_05.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 20293,
+        "output_tokens": 4028,
+        "output_tokens_details": {
+          "thinking_tokens": 1538
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 24321
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.088452,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 23.781,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_06.sv\">\nmodule test_cases_part_06 (\n  tb_if vif\n);\n\n  task automatic tl_access(input logic write, input logic [31:0] addr,\n                           input logic [31:0] wdata, output logic [31:0] rdata);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    vif.tl_i.a_valid = 1'b0;\n    guard = 0;\n    while (!vif.tl_o.d_valid && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    rdata = vif.tl_o.d_data;\n    @(posedge vif.clk_i);\n    vif.tl_i = tlul_pkg::TL_H2D_DEFAULT;\n  endtask\n\n  task automatic wr(input logic [31:0] addr, input",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_06.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 24346,
+        "output_tokens": 3976,
+        "output_tokens_details": {
+          "thinking_tokens": 1022
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 28322
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.07532,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 19.197,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_07.sv\">\nmodule test_cases_part_07 (\n  tb_if vif\n);\n\n  task automatic do_reset();\n    vif.rst_ni   = 1'b0;\n    vif.cio_rx_i = 1'b1;\n    vif.tl_i     = tlul_pkg::TL_H2D_DEFAULT;\n    repeat (5) @(posedge vif.clk_i);\n    vif.rst_ni = 1'b1;\n    repeat (3) @(posedge vif.clk_i);\n  endtask\n\n  task automatic tl_access(input logic write, input logic [31:0] addr,\n                           input logic [31:0] wdata, output logic [31:0] rdata);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    vif.tl_i.a_valid = 1'b0;\n    guard = 0;\n    while (!vif.tl_o.d_valid",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_07.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 21360,
+        "output_tokens": 3260,
+        "output_tokens_details": {
+          "thinking_tokens": 790
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 24620
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.07541,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 19.772,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_08.sv\">\nmodule test_cases_part_08 (\n  tb_if vif\n);\n\n  task automatic tl_xfer(input logic write, input logic [31:0] addr,\n                         input logic [31:0] wdata, output logic [31:0] rdata);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    vif.tl_i.a_valid = 1'b0;\n    guard = 0;\n    while (!vif.tl_o.d_valid && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    rdata = vif.tl_o.d_data;\n    @(posedge vif.clk_i);\n    vif.tl_i = tlul_pkg::TL_H2D_DEFAULT;\n  endtask\n\n  task automatic test_008_intent_ai_register_timeout_c",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_08.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 21105,
+        "output_tokens": 3320,
+        "output_tokens_details": {
+          "thinking_tokens": 811
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 24425
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.076596,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 19.261,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_09.sv\">\nmodule test_cases_part_09 (\n  tb_if vif\n);\n\n  logic        t_fail;\n  string       t_reason;\n\n  task automatic tl_access(input logic write, input logic [31:0] addr,\n                           input logic [31:0] wdata, output logic [31:0] rdata,\n                           output logic err);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    vif.tl_i.a_valid = 1'b0;\n    guard = 0;\n    while (!vif.tl_o.d_valid && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    rdata = vif.tl_o.d_data;\n    err   = vif.tl_o.d_error;\n    ",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_09.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 22193,
+        "output_tokens": 3221,
+        "output_tokens_details": {
+          "thinking_tokens": 592
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 25414
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.070568,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 15.661,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_10.sv\">\nmodule test_cases_part_10 (\n  tb_if vif\n);\n\n  localparam logic [31:0] OVRD_ADDR = 32'h28;\n\n  task automatic tl_xfer(input logic write, input logic [31:0] addr,\n                         input logic [31:0] wdata, output logic [31:0] rdata,\n                         output logic err);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    vif.tl_i.a_valid = 1'b0;\n    guard = 0;\n    while (!vif.tl_o.d_valid && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    rdata = vif.tl_o.d_data;\n    err   = vif.tl_o.d_error || (guard >= ",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_10.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 21029,
+        "output_tokens": 2851,
+        "output_tokens_details": {
+          "thinking_tokens": 472
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 23880
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.067742,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 14.419,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_11.sv\">\nmodule test_cases_part_11 (\n  tb_if vif\n);\n\n  task automatic tl_xfer(input logic write, input logic [31:0] addr,\n                         input logic [31:0] wdata, output logic [31:0] rdata,\n                         output logic err);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    vif.tl_i.a_valid = 1'b0;\n    guard = 0;\n    while (!vif.tl_o.d_valid && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    rdata = vif.tl_o.d_data;\n    err   = vif.tl_o.d_error;\n    @(posedge vif.clk_i);\n    vif.tl_i = tlul_pkg::TL_H2D_D",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_11.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 20446,
+        "output_tokens": 2685,
+        "output_tokens_details": {
+          "thinking_tokens": 595
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 23131
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.065776,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 15.211,
+      "max_tokens": "10000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases_part_12.sv\">\nmodule test_cases_part_12 (\n  tb_if vif\n);\n\n  task automatic tl_rw(input logic write, input logic [31:0] addr,\n                       input logic [31:0] wdata, output logic [31:0] rdata,\n                       output logic err);\n    tlul_pkg::tl_h2d_t req;\n    int unsigned guard;\n    req = tlul_pkg::TL_H2D_DEFAULT;\n    req.a_valid   = 1'b1;\n    req.a_opcode  = write ? tlul_pkg::PutFullData : tlul_pkg::Get;\n    req.a_param   = 3'h0;\n    req.a_size    = 2'd2;\n    req.a_source  = 8'h0;\n    req.a_address = addr;\n    req.a_mask    = 4'hf;\n    req.a_data    = write ? wdata : 32'h0;\n    req.d_ready   = 1'b1;\n    req.a_user.cmd_intg  = tlul_pkg::get_cmd_intg(req);\n    req.a_user.data_intg = tlul_pkg::get_data_intg(req.a_data);\n    vif.tl_i = req;\n    @(posedge vif.clk_i);\n    guard = 0;\n    while (!vif.tl_o.a_ready && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    vif.tl_i.a_valid = 1'b0;\n    guard = 0;\n    while (!vif.tl_o.d_valid && guard < 1000) begin\n      @(posedge vif.clk_i);\n      guard++;\n    end\n    rdata = vif.tl_o.d_data;\n    err   = vif.tl_o.d_error | (guard >= 1000);\n    @(posedge vif.clk_i);\n    vif.tl_i = tlul_p",
+      "role": "tb_generation",
+      "split_stage": "test_cases_chunk",
+      "target_files": [
+        "test_cases_part_12.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 20298,
+        "output_tokens": 2518,
+        "output_tokens_details": {
+          "thinking_tokens": 717
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 22816
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.053824,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 9.161,
+      "max_tokens": "7000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"test_cases.sv\">\nmodule test_cases (\n  tb_if vif\n);\n\n  test_cases_part_01 u_part_01 (.vif(vif));\n  test_cases_part_02 u_part_02 (.vif(vif));\n  test_cases_part_03 u_part_03 (.vif(vif));\n  test_cases_part_04 u_part_04 (.vif(vif));\n  test_cases_part_05 u_part_05 (.vif(vif));\n  test_cases_part_06 u_part_06 (.vif(vif));\n  test_cases_part_07 u_part_07 (.vif(vif));\n  test_cases_part_08 u_part_08 (.vif(vif));\n  test_cases_part_09 u_part_09 (.vif(vif));\n  test_cases_part_10 u_part_10 (.vif(vif));\n  test_cases_part_11 u_part_11 (.vif(vif));\n  test_cases_part_12 u_part_12 (.vif(vif));\n\n  task automatic run_all(output int pass_count, output int fail_count);\n    pass_count = 0;\n    fail_count = 0;\n    u_part_01.run_all(pass_count, fail_count);\n    u_part_02.run_all(pass_count, fail_count);\n    u_part_03.run_all(pass_count, fail_count);\n    u_part_04.run_all(pass_count, fail_count);\n    u_part_05.run_all(pass_count, fail_count);\n    u_part_06.run_all(pass_count, fail_count);\n    u_part_07.run_all(pass_count, fail_count);\n    u_part_08.run_all(pass_count, fail_count);\n    u_part_09.run_all(pass_count, fail_count);\n    u_part_10.run_all(pass_count, fail_count);\n    u_part_11.run_all(pas",
+      "role": "tb_generation",
+      "split_stage": "test_cases_runner",
+      "target_files": [
+        "test_cases.sv"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 20202,
+        "output_tokens": 1342,
+        "output_tokens_details": {
+          "thinking_tokens": 644
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 21544
+      }
+    },
+    {
+      "error": null,
+      "estimated_cost_usd": 0.103184,
+      "first_token_latency_seconds": null,
+      "latency_seconds": 8.627,
+      "max_tokens": "9000",
+      "model": "claude-sonnet-5-5",
+      "ok": true,
+      "response_preview": "<file path=\"tb_top.sv\">\n`timescale 1ns/1ps\n\nmodule tb_top;\n\n  logic clk_i;\n\n  tb_if vif (.clk_i(clk_i));\n\n  uart #(\n    .EnableRacl(1'b0),\n    .RaclErrorRsp(1'b0)\n  ) dut (\n    .clk_i                (clk_i),\n    .rst_ni               (vif.rst_ni),\n    .tl_i                 (vif.tl_i),\n    .tl_o                 (vif.tl_o),\n    .alert_rx_i           (vif.alert_rx_i),\n    .alert_tx_o           (vif.alert_tx_o),\n    .racl_policies_i      (vif.racl_policies_i),\n    .racl_error_o         (vif.racl_error_o),\n    .lsio_trigger_o       (vif.lsio_trigger_o),\n    .cio_rx_i             (vif.cio_rx_i),\n    .cio_tx_o             (vif.cio_tx_o),\n    .cio_tx_en_o          (vif.cio_tx_en_o),\n    .intr_tx_watermark_o  (vif.intr_tx_watermark_o),\n    .intr_tx_empty_o      (vif.intr_tx_empty_o),\n    .intr_rx_watermark_o  (vif.intr_rx_watermark_o),\n    .intr_tx_done_o       (vif.intr_tx_done_o),\n    .intr_rx_overflow_o   (vif.intr_rx_overflow_o),\n    .intr_rx_frame_err_o  (vif.intr_rx_frame_err_o),\n    .intr_rx_break_err_o  (vif.intr_rx_break_err_o),\n    .intr_rx_timeout_o    (vif.intr_rx_timeout_o),\n    .intr_rx_parity_err_o (vif.intr_rx_parity_err_o)\n  );\n\n  monitor    u_monitor    (.vif(vif));\n  scor",
+      "role": "tb_generation",
+      "split_stage": "top_readme",
+      "target_files": [
+        "tb_top.sv",
+        "README.md"
+      ],
+      "truncated": false,
+      "usage": {
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 0
+        },
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "inference_geo": "global",
+        "input_tokens": 44372,
+        "output_tokens": 1444,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "speed": "standard",
+        "total_tokens": 45816
+      }
+    }
+  ],
+  "mode": "split",
+  "model": "claude-sonnet-5-5",
+  "notes": [],
+  "package_reference_sources": [
+    "tlul_pkg"
+  ],
+  "provider": "anthropic",
+  "register_table_rows": 13,
+  "register_table_source": "outputs/KG/uart/KGforRegisters.json",
+  "repair_attempts": 0,
+  "run_dir": "outputs/runs/uart_20261217_103348",
+  "tb_dir": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb"
+}

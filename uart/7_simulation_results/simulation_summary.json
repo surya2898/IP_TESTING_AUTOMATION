@@ -1,0 +1,139 @@
+{
+  "artifact_paths": {
+    "build_log": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/build.log",
+    "coverage_info": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/coverage.info",
+    "coverage_summary_log": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/coverage_summary.log",
+    "sim_log": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/sim.log",
+    "simulation_result": "outputs/runs/uart_20261217_103348/tb_runs/hitl_generated_tb/hitl_sim_run/simulation_result.json"
+  },
+  "build_passed": true,
+  "coverage": {
+    "branch_percent": 68.8,
+    "enabled": true,
+    "expression_percent": 57.2,
+    "fsm_arc_percent": 0.0,
+    "fsm_state_percent": 0.0,
+    "line_percent": 81.5,
+    "notes": [],
+    "toggle_percent": 60.6
+  },
+  "coverage_note": "Coverage is reported for the full simulation run across all generated tests, not per individual test case.",
+  "coverage_scope": "suite_combined",
+  "failed_test_count": 4,
+  "failed_tests": [
+    {
+      "failure_reasons": [
+        "intr_state_parity_bit_not_set"
+      ],
+      "name": "test_005_intent_ai_interrupt_rx_parity_err_basic",
+      "reason": "intr_state_parity_bit_not_set"
+    },
+    {
+      "failure_reasons": [
+        "rxlvl_after_read_mismatch"
+      ],
+      "name": "test_007_intent_ai_register_fifo_status_basic",
+      "reason": "rxlvl_after_read_mismatch"
+    },
+    {
+      "failure_reasons": [
+        "bus_error_initial_read"
+      ],
+      "name": "test_010_intent_ai_register_ovrd_basic",
+      "reason": "bus_error_initial_read"
+    },
+    {
+      "failure_reasons": [
+        "read error at reset"
+      ],
+      "name": "test_012_intent_ai_register_val_basic",
+      "reason": "read error at reset"
+    }
+  ],
+  "overall_passed": false,
+  "passed_test_count": 8,
+  "simulation_passed": false,
+  "test_count": 12,
+  "tests": [
+    {
+      "failure_reasons": [],
+      "name": "test_001_intent_ai_interrupt_rx_break_err_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_002_intent_ai_interrupt_rx_timeout_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_003_intent_ai_interrupt_rx_frame_err_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_004_intent_ai_interrupt_rx_overflow_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [
+        "intr_state_parity_bit_not_set"
+      ],
+      "name": "test_005_intent_ai_interrupt_rx_parity_err_basic",
+      "reason": "intr_state_parity_bit_not_set",
+      "status": "fail"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_006_intent_ai_register_fifo_ctrl_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [
+        "rxlvl_after_read_mismatch"
+      ],
+      "name": "test_007_intent_ai_register_fifo_status_basic",
+      "reason": "rxlvl_after_read_mismatch",
+      "status": "fail"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_008_intent_ai_register_timeout_ctrl_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_009_intent_ai_register_ctrl_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [
+        "bus_error_initial_read"
+      ],
+      "name": "test_010_intent_ai_register_ovrd_basic",
+      "reason": "bus_error_initial_read",
+      "status": "fail"
+    },
+    {
+      "failure_reasons": [],
+      "name": "test_011_intent_ai_register_rdata_basic",
+      "reason": null,
+      "status": "pass"
+    },
+    {
+      "failure_reasons": [
+        "read error at reset"
+      ],
+      "name": "test_012_intent_ai_register_val_basic",
+      "reason": "read error at reset",
+      "status": "fail"
+    }
+  ]
+}

@@ -1,0 +1,709 @@
+{
+  "ip_name": "gpio",
+  "model": "qwen3.5:9b",
+  "nodes": [
+    {
+      "id": "Intr_State",
+      "properties": {
+        "description": "Interrupt State Register",
+        "length": "4",
+        "offset": "0x0",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_Enable",
+      "properties": {
+        "description": "Interrupt Enable Register",
+        "length": "4",
+        "offset": "0x4",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_Test",
+      "properties": {
+        "description": "Interrupt Test Register",
+        "length": "4",
+        "offset": "0x8",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Alert_Test",
+      "properties": {
+        "description": "Alert Test Register",
+        "length": "4",
+        "offset": "0xc",
+        "reset_default": "0x0",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Data_In",
+      "properties": {
+        "description": "GPIO Input data read value",
+        "length": "4",
+        "offset": "0x10",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Direct_Out",
+      "properties": {
+        "description": "GPIO direct output data write value",
+        "length": "4",
+        "offset": "0x14",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Masked_Out_Lower",
+      "properties": {
+        "description": "GPIO write data lower with mask. Masked write for DATA_OUT[15:0]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OUT[15:0] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OUT[15:0].",
+        "length": "4",
+        "offset": "0x18",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Masked_Out_Upper",
+      "properties": {
+        "description": "GPIO write data upper with mask. Masked write for DATA_OUT[31:16]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OUT[31:16] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OUT[31:16].",
+        "length": "4",
+        "offset": "0x1c",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Direct_Oe",
+      "properties": {
+        "description": "GPIO Output Enable. Setting direct_oe[i] to 1 enables output mode for GPIO[i]",
+        "length": "4",
+        "offset": "0x20",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Masked_Oe_Lower",
+      "properties": {
+        "description": "GPIO write Output Enable lower with mask. Masked write for DATA_OE[15:0], the register that controls output mode for GPIO pins [15:0]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OE[15:0] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OE[15:0].",
+        "length": "4",
+        "offset": "0x24",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Masked_Oe_Upper",
+      "properties": {
+        "description": "GPIO write Output Enable upper with mask. Masked write for DATA_OE[31:16], the register that controls output mode for GPIO pins [31:16]. Upper 16 bits of this register are used as mask. Writing lower 16 bits of the register changes DATA_OE[31:16] value if mask bits are set. Read-back of this register returns upper 16 bits as zero and lower 16 bits as DATA_OE[31:16].",
+        "length": "4",
+        "offset": "0x28",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_Ctrl_En_Rising",
+      "properties": {
+        "description": "GPIO interrupt enable for GPIO, rising edge. If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_RISING[i] enables rising-edge interrupt detection on GPIO[i].",
+        "length": "4",
+        "offset": "0x2c",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_Ctrl_En_Falling",
+      "properties": {
+        "description": "GPIO interrupt enable for GPIO, falling edge. If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_FALLING[i] enables falling-edge interrupt detection on GPIO[i].",
+        "length": "4",
+        "offset": "0x30",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_Ctrl_En_Lvlhigh",
+      "properties": {
+        "description": "GPIO interrupt enable for GPIO, level high. If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_LVLHIGH[i] enables level high interrupt detection on GPIO[i].",
+        "length": "4",
+        "offset": "0x34",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_Ctrl_En_Lvllow",
+      "properties": {
+        "description": "GPIO interrupt enable for GPIO, level low. If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_LVLLOW[i] enables level low interrupt detection on GPIO[i].",
+        "length": "4",
+        "offset": "0x38",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Ctrl_En_Input_Filter",
+      "properties": {
+        "description": "filter enable for GPIO input bits. If CTRL_EN_INPUT_FILTER[i] is true, a value of input bit [i] must be stable for 16 cycles before transitioning.",
+        "length": "4",
+        "offset": "0x3c",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Hw_Straps_Data_In_Valid",
+      "properties": {
+        "description": "Indicates whether the data in HW_STRAPS_DATA_IN is valid.",
+        "length": "4",
+        "offset": "0x40",
+        "reset_default": "0x0",
+        "reset_mask": "0x1"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Hw_Straps_Data_In",
+      "properties": {
+        "description": "GPIO input data that was sampled as straps at most once after the block came out of reset. The behavior of this register depends on the GpioAsHwStrapsEn parameter. - If the parameter is false then the register reads as zero. - If the parameter is true then GPIO input data is sampled after reset on the first cycle where the strap_en_i input is high. The sampled data is then stored in this register.",
+        "length": "4",
+        "offset": "0x44",
+        "reset_default": "0x0",
+        "reset_mask": "0xffffffff"
+      },
+      "type": "Register"
+    },
+    {
+      "id": "Intr_State_Gpio",
+      "properties": {
+        "bits": "31:0",
+        "description": "raised if any of GPIO pin detects configured interrupt mode",
+        "reset": "0x0",
+        "type": "rw1c"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Enable_Gpio",
+      "properties": {
+        "bits": "31:0",
+        "description": "Enable interrupt when corresponding bit in INTR_STATE.gpio is set.",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Test_Gpio",
+      "properties": {
+        "bits": "31:0",
+        "description": "Write 1 to force corresponding bit in INTR_STATE.gpio to 1.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Alert_Test_Fatal_Fault",
+      "properties": {
+        "bits": "0",
+        "description": "Write 1 to trigger one alert event of this kind.",
+        "reset": "0x0",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Alert_Test_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Data_In_Data_In",
+      "properties": {
+        "bits": "31:0",
+        "description": "",
+        "reset": "x",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Direct_Out_Direct_Out",
+      "properties": {
+        "bits": "31:0",
+        "description": "",
+        "reset": "x",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Masked_Out_Lower_Mask",
+      "properties": {
+        "bits": "31:16",
+        "description": "Write data mask[15:0]. A value of 1 in mask[i] allows the updating of DATA_OUT[i], 0 <= i <= 15",
+        "reset": "x",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Masked_Out_Lower_Data",
+      "properties": {
+        "bits": "15:0",
+        "description": "Write data value[15:0]. Value to write into DATA_OUT[i], valid in the presence of mask[i]==1",
+        "reset": "x",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Masked_Out_Upper_Mask",
+      "properties": {
+        "bits": "31:16",
+        "description": "Write data mask[31:16]. A value of 1 in mask[i] allows the updating of DATA_OUT[i], 16 <= i <= 31",
+        "reset": "x",
+        "type": "wo"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Masked_Out_Upper_Data",
+      "properties": {
+        "bits": "15:0",
+        "description": "Write data value[31:16]. Value to write into DATA_OUT[i], valid in the presence of mask[i]==1",
+        "reset": "x",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Direct_Oe_Direct_Oe",
+      "properties": {
+        "bits": "31:0",
+        "description": "",
+        "reset": "x",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Masked_Oe_Lower_Mask",
+      "properties": {
+        "bits": "31:16",
+        "description": "Write OE mask[15:0]. A value of 1 in mask[i] allows the updating of DATA_OE[i], 0 <= i <= 15",
+        "reset": "x",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Masked_Oe_Lower_Data",
+      "properties": {
+        "bits": "15:0",
+        "description": "Write OE value[15:0]. Value to write into DATA_OE[i], valid in the presence of mask[i]==1",
+        "reset": "x",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Masked_Oe_Upper_Mask",
+      "properties": {
+        "bits": "31:16",
+        "description": "Write OE mask[31:16]. A value of 1 in mask[i] allows the updating of DATA_OE[i], 16 <= i <= 31",
+        "reset": "x",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Masked_Oe_Upper_Data",
+      "properties": {
+        "bits": "15:0",
+        "description": "Write OE value[31:16]. Value to write into DATA_OE[i], valid in the presence of mask[i]==1",
+        "reset": "x",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Ctrl_En_Rising_Intr_Ctrl_En_Rising",
+      "properties": {
+        "bits": "31:0",
+        "description": "",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Ctrl_En_Falling_Intr_Ctrl_En_Falling",
+      "properties": {
+        "bits": "31:0",
+        "description": "",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Ctrl_En_Lvlhigh_Intr_Ctrl_En_Lvlhigh",
+      "properties": {
+        "bits": "31:0",
+        "description": "",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Intr_Ctrl_En_Lvllow_Intr_Ctrl_En_Lvllow",
+      "properties": {
+        "bits": "31:0",
+        "description": "",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Ctrl_En_Input_Filter_Ctrl_En_Input_Filter",
+      "properties": {
+        "bits": "31:0",
+        "description": "",
+        "reset": "0x0",
+        "type": "rw"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Hw_Straps_Data_In_Valid_Hw_Straps_Data_In_Valid",
+      "properties": {
+        "bits": "0",
+        "description": "",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Hw_Straps_Data_In_Valid_Reserved",
+      "properties": {
+        "bits": "31:1",
+        "description": "Reserved",
+        "reset": "",
+        "type": ""
+      },
+      "type": "Field"
+    },
+    {
+      "id": "Hw_Straps_Data_In_Hw_Straps_Data_In",
+      "properties": {
+        "bits": "31:0",
+        "description": "",
+        "reset": "0x0",
+        "type": "ro"
+      },
+      "type": "Field"
+    }
+  ],
+  "relationships": [
+    {
+      "properties": {},
+      "source": "Intr_State",
+      "source_type": "Register",
+      "target": "Intr_State_Gpio",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_Enable_Gpio",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_Test_Gpio",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Alert_Test",
+      "source_type": "Register",
+      "target": "Alert_Test_Fatal_Fault",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Alert_Test",
+      "source_type": "Register",
+      "target": "Alert_Test_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Data_In",
+      "source_type": "Register",
+      "target": "Data_In_Data_In",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Direct_Out",
+      "source_type": "Register",
+      "target": "Direct_Out_Direct_Out",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Masked_Out_Lower",
+      "source_type": "Register",
+      "target": "Masked_Out_Lower_Mask",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Masked_Out_Lower",
+      "source_type": "Register",
+      "target": "Masked_Out_Lower_Data",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Masked_Out_Upper",
+      "source_type": "Register",
+      "target": "Masked_Out_Upper_Mask",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Masked_Out_Upper",
+      "source_type": "Register",
+      "target": "Masked_Out_Upper_Data",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Direct_Oe",
+      "source_type": "Register",
+      "target": "Direct_Oe_Direct_Oe",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Masked_Oe_Lower",
+      "source_type": "Register",
+      "target": "Masked_Oe_Lower_Mask",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Masked_Oe_Lower",
+      "source_type": "Register",
+      "target": "Masked_Oe_Lower_Data",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Masked_Oe_Upper",
+      "source_type": "Register",
+      "target": "Masked_Oe_Upper_Mask",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Masked_Oe_Upper",
+      "source_type": "Register",
+      "target": "Masked_Oe_Upper_Data",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Ctrl_En_Rising",
+      "source_type": "Register",
+      "target": "Intr_Ctrl_En_Rising_Intr_Ctrl_En_Rising",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Ctrl_En_Falling",
+      "source_type": "Register",
+      "target": "Intr_Ctrl_En_Falling_Intr_Ctrl_En_Falling",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Ctrl_En_Lvlhigh",
+      "source_type": "Register",
+      "target": "Intr_Ctrl_En_Lvlhigh_Intr_Ctrl_En_Lvlhigh",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Intr_Ctrl_En_Lvllow",
+      "source_type": "Register",
+      "target": "Intr_Ctrl_En_Lvllow_Intr_Ctrl_En_Lvllow",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Ctrl_En_Input_Filter",
+      "source_type": "Register",
+      "target": "Ctrl_En_Input_Filter_Ctrl_En_Input_Filter",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Hw_Straps_Data_In_Valid",
+      "source_type": "Register",
+      "target": "Hw_Straps_Data_In_Valid_Hw_Straps_Data_In_Valid",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Hw_Straps_Data_In_Valid",
+      "source_type": "Register",
+      "target": "Hw_Straps_Data_In_Valid_Reserved",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {},
+      "source": "Hw_Straps_Data_In",
+      "source_type": "Register",
+      "target": "Hw_Straps_Data_In_Hw_Straps_Data_In",
+      "target_type": "Field",
+      "type": "HAS_FIELD"
+    },
+    {
+      "properties": {
+        "description": "Enable interrupt when corresponding bit in INTR_STATE.gpio is set."
+      },
+      "source": "Intr_Enable",
+      "source_type": "Register",
+      "target": "Intr_State",
+      "target_type": "Register",
+      "type": "DEPENDS_ON"
+    },
+    {
+      "properties": {
+        "description": "Write 1 to force corresponding bit in INTR_STATE.gpio to 1."
+      },
+      "source": "Intr_Test",
+      "source_type": "Register",
+      "target": "Intr_State",
+      "target_type": "Register",
+      "type": "AFFECTS"
+    },
+    {
+      "properties": {
+        "description": "If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_RISING[i] enables rising-edge interrupt detection on GPIO[i]."
+      },
+      "source": "Intr_Ctrl_En_Rising",
+      "source_type": "Register",
+      "target": "Intr_Enable",
+      "target_type": "Register",
+      "type": "DEPENDS_ON"
+    },
+    {
+      "properties": {
+        "description": "If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_FALLING[i] enables falling-edge interrupt detection on GPIO[i]."
+      },
+      "source": "Intr_Ctrl_En_Falling",
+      "source_type": "Register",
+      "target": "Intr_Enable",
+      "target_type": "Register",
+      "type": "DEPENDS_ON"
+    },
+    {
+      "properties": {
+        "description": "If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_LVLHIGH[i] enables level high interrupt detection on GPIO[i]."
+      },
+      "source": "Intr_Ctrl_En_Lvlhigh",
+      "source_type": "Register",
+      "target": "Intr_Enable",
+      "target_type": "Register",
+      "type": "DEPENDS_ON"
+    },
+    {
+      "properties": {
+        "description": "If INTR_ENABLE[i] is true, a value of 1 on INTR_CTRL_EN_LVLLOW[i] enables level low interrupt detection on GPIO[i]."
+      },
+      "source": "Intr_Ctrl_En_Lvllow",
+      "source_type": "Register",
+      "target": "Intr_Enable",
+      "target_type": "Register",
+      "type": "DEPENDS_ON"
+    },
+    {
+      "properties": {
+        "description": "Indicates whether the data in HW_STRAPS_DATA_IN is valid."
+      },
+      "source": "Hw_Straps_Data_In_Valid",
+      "source_type": "Register",
+      "target": "Hw_Straps_Data_In",
+      "target_type": "Register",
+      "type": "DEPENDS_ON"
+    }
+  ],
+  "source_doc": "data/opentitan/hw/top_earlgrey/ip_autogen/gpio/doc/registers.md"
+}

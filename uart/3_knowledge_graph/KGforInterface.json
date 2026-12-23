@@ -1,0 +1,311 @@
+{
+  "ip_name": "uart",
+  "model": "qwen3.5:9b",
+  "nodes": [
+    {
+      "id": "Uart",
+      "properties": {},
+      "type": "Module"
+    },
+    {
+      "id": "Clk_I",
+      "properties": {},
+      "type": "Clock"
+    },
+    {
+      "id": "Rx",
+      "properties": {
+        "description": "Serial receive bit",
+        "direction": "input"
+      },
+      "type": "Pin"
+    },
+    {
+      "id": "Tx",
+      "properties": {
+        "description": "Serial transmit bit",
+        "direction": "output"
+      },
+      "type": "Pin"
+    },
+    {
+      "id": "Lsio_Trigger",
+      "properties": {
+        "act": "req",
+        "description": "Self-clearing status trigger for the DMA. Set when RX or TX FIFOs are past their configured watermarks matching watermark interrupt behaviour.",
+        "package::struct": "logic",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Racl_Policies",
+      "properties": {
+        "act": "rcv",
+        "description": "Incoming RACL policy vector from a racl_ctrl instance. The policy selection vector (parameter) selects the policy for each register.",
+        "package::struct": "top_racl_pkg::racl_policy_vec",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Racl_Error",
+      "properties": {
+        "act": "req",
+        "description": "RACL error log information of this module.",
+        "package::struct": "top_racl_pkg::racl_error_log",
+        "type": "uni",
+        "width": "1"
+      },
+      "type": "Signal"
+    },
+    {
+      "id": "Tl",
+      "properties": {
+        "act": "rsp",
+        "bus_device_interface": "TL-UL",
+        "package::struct": "tlul_pkg::tl",
+        "type": "req_rsp",
+        "width": "1"
+      },
+      "type": "Interface"
+    },
+    {
+      "id": "Tx_Watermark",
+      "properties": {
+        "description": "raised if the transmit FIFO is past the high-water mark.",
+        "type": "Status"
+      },
+      "type": "Interrupt"
+    },
+    {
+      "id": "Rx_Watermark",
+      "properties": {
+        "description": "raised if the receive FIFO is past the high-water mark.",
+        "type": "Status"
+      },
+      "type": "Interrupt"
+    },
+    {
+      "id": "Tx_Done",
+      "properties": {
+        "description": "raised if the transmit FIFO has emptied and no transmit is ongoing.",
+        "type": "Event"
+      },
+      "type": "Interrupt"
+    },
+    {
+      "id": "Rx_Overflow",
+      "properties": {
+        "description": "raised if the receive FIFO has overflowed.",
+        "type": "Event"
+      },
+      "type": "Interrupt"
+    },
+    {
+      "id": "Rx_Frame_Err",
+      "properties": {
+        "description": "raised if a framing error has been detected on receive.",
+        "type": "Event"
+      },
+      "type": "Interrupt"
+    },
+    {
+      "id": "Rx_Break_Err",
+      "properties": {
+        "description": "raised if break condition has been detected on receive.",
+        "type": "Event"
+      },
+      "type": "Interrupt"
+    },
+    {
+      "id": "Rx_Timeout",
+      "properties": {
+        "description": "raised if RX FIFO has characters remaining in the FIFO without being retrieved for the programmed time period.",
+        "type": "Event"
+      },
+      "type": "Interrupt"
+    },
+    {
+      "id": "Rx_Parity_Err",
+      "properties": {
+        "description": "raised if the receiver has detected a parity error.",
+        "type": "Event"
+      },
+      "type": "Interrupt"
+    },
+    {
+      "id": "Tx_Empty",
+      "properties": {
+        "description": "raised if the transmit FIFO is empty.",
+        "type": "Status"
+      },
+      "type": "Interrupt"
+    },
+    {
+      "id": "Fatal_Fault",
+      "properties": {
+        "description": "This fatal alert is triggered when a fatal TL-UL bus integrity fault is detected."
+      },
+      "type": "Alert"
+    },
+    {
+      "id": "Uart.Bus.Integrity",
+      "properties": {
+        "description": "End-to-end bus integrity scheme."
+      },
+      "type": "Countermeasure"
+    }
+  ],
+  "relationships": [
+    {
+      "properties": {
+        "is_primary": "true"
+      },
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Clk_I",
+      "target_type": "Clock",
+      "type": "HAS_CLOCK"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Rx",
+      "target_type": "Pin",
+      "type": "HAS_PIN"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Tx",
+      "target_type": "Pin",
+      "type": "HAS_PIN"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Lsio_Trigger",
+      "target_type": "Signal",
+      "type": "HAS_SIGNAL"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Racl_Policies",
+      "target_type": "Signal",
+      "type": "HAS_SIGNAL"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Racl_Error",
+      "target_type": "Signal",
+      "type": "HAS_SIGNAL"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Tl",
+      "target_type": "Interface",
+      "type": "HAS_INTERFACE"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Tx_Watermark",
+      "target_type": "Interrupt",
+      "type": "HAS_INTERRUPT"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Rx_Watermark",
+      "target_type": "Interrupt",
+      "type": "HAS_INTERRUPT"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Tx_Done",
+      "target_type": "Interrupt",
+      "type": "HAS_INTERRUPT"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Rx_Overflow",
+      "target_type": "Interrupt",
+      "type": "HAS_INTERRUPT"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Rx_Frame_Err",
+      "target_type": "Interrupt",
+      "type": "HAS_INTERRUPT"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Rx_Break_Err",
+      "target_type": "Interrupt",
+      "type": "HAS_INTERRUPT"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Rx_Timeout",
+      "target_type": "Interrupt",
+      "type": "HAS_INTERRUPT"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Rx_Parity_Err",
+      "target_type": "Interrupt",
+      "type": "HAS_INTERRUPT"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Tx_Empty",
+      "target_type": "Interrupt",
+      "type": "HAS_INTERRUPT"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Fatal_Fault",
+      "target_type": "Alert",
+      "type": "HAS_ALERT"
+    },
+    {
+      "properties": {},
+      "source": "Uart",
+      "source_type": "Module",
+      "target": "Uart.Bus.Integrity",
+      "target_type": "Countermeasure",
+      "type": "HAS_COUNTERMEASURE"
+    }
+  ],
+  "source_doc": "data/opentitan/hw/ip/uart/doc/interfaces.md"
+}

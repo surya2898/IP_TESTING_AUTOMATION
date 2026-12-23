@@ -1,0 +1,237 @@
+{
+  "assumptions": [
+    "This deterministic extracted summary uses local docs, HJSON metadata, and keyword extraction.",
+    "No simulation or formal verification has been run.",
+    "Optional gated spec enrichment can clarify this summary when PIPELINE_SPEC_ENRICH_PROVIDER is set."
+  ],
+  "base_generation_mode": "deterministic_extracted",
+  "beginner_summary": "Universal Asynchronous Receiver/Transmitter (UART) provides industry standard serial communication with external devices via two wires at a programmable baud rate. It supports simultaneous transmission and reception with a full duplex design. Flow control can be implemented using software handshaking. Hardware FIFOs reduce software load and generate interrupts when FIFO levels reach programmable thresholds. The baud rate is software programmable up to 1 Mbit/s. Data format is fixed at 8 bits with optional even or odd parity for error detection. The UART uses a 2-pin interface with a 64-byte RX buffer and 32-byte TX buffer, and supports interrupts for various FIFO and error conditions.",
+  "clocks_resets": [
+    "clk_i",
+    "rst_ni"
+  ],
+  "confidence": "medium",
+  "data_paths": [
+    "rx",
+    "tx",
+    "lsio_trigger",
+    "racl_policies",
+    "racl_error"
+  ],
+  "enrichment": {
+    "accepted_claims": [
+      {
+        "field": "beginner_summary",
+        "reason": "valid_citations_present",
+        "value": "Universal Asynchronous Receiver/Transmitter (UART) provides industry standard serial communication with external devices via two wires at a programmable baud rate. It supports simultaneous transmission and reception with a full duplex design. Flow control can be implemented using software handshaking. Hardware FIFOs reduce software load and generate interrupts when FIFO levels reach programmable thresholds. The baud rate is software programmable up to 1 Mbit/s. Data format is fixed at 8 bits with optional even or odd parity for error detection. The UART uses a 2-pin interface with a 64-byte RX buffer and 32-byte TX buffer, and supports interrupts for various FIFO and error conditions."
+      }
+    ],
+    "attempted": true,
+    "model_used": "gpt-4.1-mini",
+    "note": "LLM enrichment is accepted only for citation-backed narrative fields; structural fields remain deterministic.",
+    "provider": "openai",
+    "rejected_claims": [
+      {
+        "field": "features",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "UART.BUS.INTEGRITY"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "rx"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "tx"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "lsio_trigger"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "racl_policies"
+      },
+      {
+        "field": "interfaces",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "racl_error"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "INTR_STATE"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "INTR_ENABLE"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "INTR_TEST"
+      },
+      {
+        "field": "registers",
+        "reason": "structural_additions_disabled_for_v1_3",
+        "value": "ALERT_TEST"
+      }
+    ],
+    "status": "accepted"
+  },
+  "features": [
+    "alert",
+    "clock",
+    "control",
+    "error",
+    "fifo",
+    "interrupt",
+    "parity",
+    "register",
+    "reset",
+    "status",
+    "timeout",
+    "trigger",
+    "watermark",
+    "UART.PARITY",
+    "UART.LINE_LOOPBACK",
+    "UART.SYSTEM_LOOPBACK",
+    "UART.BAUD_RATE_CONTROL",
+    "UART.LINE_BREAK",
+    "UART.FIFO_INTERRUPTS"
+  ],
+  "generation_mode": "openai_enriched",
+  "interfaces": [
+    "tlul",
+    "device"
+  ],
+  "interrupts": [
+    "tx_watermark",
+    "rx_watermark",
+    "tx_done",
+    "rx_overflow",
+    "rx_frame_err",
+    "rx_break_err",
+    "rx_timeout",
+    "rx_parity_err",
+    "tx_empty"
+  ],
+  "ip_name": "uart",
+  "model_used": "gpt-4.1-mini",
+  "purpose": "Full duplex serial communication interface, supports bit rates of up to 1 Mbit/s",
+  "registers": [
+    "CTRL",
+    "STATUS",
+    "RDATA",
+    "WDATA",
+    "FIFO_CTRL",
+    "FIFO_STATUS",
+    "OVRD",
+    "VAL",
+    "TIMEOUT_CTRL"
+  ],
+  "source_citations": [
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/uart/data/uart.hjson",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/uart/README.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/uart/doc/interfaces.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/uart/doc/programmers_guide.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/uart/doc/registers.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/uart/doc/theory_of_operation.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/uart/doc/checklist.md",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/uart/data/uart_testplan.hjson",
+      "section": null
+    },
+    {
+      "note": "Local documentation or metadata source used for deterministic summary.",
+      "path": "data/opentitan/hw/ip/uart/data/uart_sec_cm_testplan.hjson",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/uart/README.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/uart/data/uart.hjson",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/uart/doc/interfaces.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/uart/doc/programmers_guide.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/uart/doc/registers.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/uart/doc/theory_of_operation.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/uart/doc/checklist.md",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/uart/data/uart_testplan.hjson",
+      "section": null
+    },
+    {
+      "note": "LLM enrichment citation.",
+      "path": "data/opentitan/hw/ip/uart/data/uart_sec_cm_testplan.hjson",
+      "section": null
+    }
+  ],
+  "source_inventory": {
+    "has_docs": true,
+    "has_official_testplan": false,
+    "has_rtl": true,
+    "path": "outputs/runs/uart_20261217_103348/source_inventory.json",
+    "source_mode": "ignored"
+  }
+}
